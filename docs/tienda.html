@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tienda" />
+  <title>Tienda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } };</script>
+  <style>
+    body { font-feature-settings: "tnum" 1; -webkit-tap-highlight-color: transparent; min-height: 100dvh; }
+    input, select, textarea { font-size: 16px !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
+    .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 12px); }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen">
+  <!--
+    WhatsApp y nombre del negocio llegan por el link: tienda.html?wa=5959XXXXXXXX&n=Nombre
+    Si preferís dejarlos fijos, completá estas dos constantes:
+  -->
+  <script>
+    const WHATSAPP_FIJO = '';   // ej: '595981123456'
+    const NOMBRE_FIJO = '';     // ej: 'MiTreinta'
+  </script>
+
+  <header class="bg-slate-900 text-white">
+    <div class="max-w-3xl mx-auto px-4 pt-6 pb-5">
+      <div class="flex items-center gap-3">
+        <div id="logo" class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-900 grid place-items-center font-black text-lg">MT</div>
+        <div>
+          <h1 id="nombre" class="text-xl font-black leading-tight">Tienda</h1>
+          <p class="text-xs text-slate-400">Pedí por WhatsApp · Pagás al recibir o por transferencia</p>
+        </div>
+      </div>
+      <div class="relative mt-4">
+        <input id="buscar" type="search" placeholder="¿Qué estás buscando?" class="w-full bg-white/10 text-white placeholder:text-slate-400 rounded-2xl pl-10 pr-3 py-3 text-sm outline-none focus:bg-white/15" />
+        <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pt-4 pb-32 space-y-3">
+    <div id="chips" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+    <div id="aviso-edad" class="hidden bg-slate-200 text-slate-700 text-xs font-semibold rounded-2xl px-4 py-2.5">🔞 Los productos de vapeo son solo para mayores de 18 años.</div>
+    <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+  </main>
+
+  <!-- barra carrito -->
+  <div id="barra" class="hidden fixed bottom-0 inset-x-0 z-30 px-4 safe-bottom">
+    <button onclick="abrirCarrito()" class="max-w-3xl mx-auto w-full bg-slate-900 text-white rounded-2xl px-5 py-4 flex items-center justify-between shadow-2xl">
+      <span class="flex items-center gap-2 font-extrabold"><span id="barra-n" class="bg-amber-400 text-slate-900 rounded-full min-w-[26px] h-[26px] grid place-items-center text-sm">0</span> Ver pedido</span>
+      <span id="barra-total" class="font-black">Gs. 0</span>
+    </button>
+  </div>
+
+  <!-- hoja carrito -->
+  <div id="sheet" class="hidden fixed inset-0 z-40">
+    <div onclick="cerrarCarrito()" class="absolute inset-0 bg-slate-900/50"></div>
+    <div class="absolute bottom-0 inset-x-0 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:bottom-6 sm:w-[28rem] bg-white rounded-t-3xl sm:rounded-3xl max-h-[88vh] overflow-y-auto safe-bottom">
+      <div class="p-5 space-y-4">
+        <div class="flex items-center justify-between"><h2 class="text-lg font-black">Tu pedido</h2><button onclick="cerrarCarrito()" class="text-slate-400 font-bold">Cerrar</button></div>
+        <ul id="carrito-items" class="divide-y divide-slate-100"></ul>
+        <div class="flex justify-between items-center border-t border-slate-200 pt-3"><span class="font-bold text-slate-500">Total</span><span id="carrito-total" class="text-2xl font-black">Gs. 0</span></div>
+        <div class="space-y-2">
+          <input id="c-nombre" type="text" placeholder="Tu nombre" class="w-full bg-slate-100 rounded-2xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-amber-400" />
+          <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-2xl text-sm font-bold">
+            <button id="op-retiro" onclick="setEntrega('Retiro en el local')" class="py-2 rounded-xl">Retiro</button>
+            <button id="op-delivery" onclick="setEntrega('Delivery')" class="py-2 rounded-xl">Delivery</button>
+          </div>
+          <input id="c-dir" type="text" placeholder="Dirección / referencia" class="hidden w-full bg-slate-100 rounded-2xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-amber-400" />
+          <input id="c-nota" type="text" placeholder="Nota (opcional)" class="w-full bg-slate-100 rounded-2xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-amber-400" />
+        </div>
+        <button onclick="enviarPedido()" class="w-full bg-[#25D366] text-white font-extrabold py-4 rounded-2xl flex items-center justify-center gap-2">Enviar pedido por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 bottom-28 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-2xl text-sm font-bold shadow-xl whitespace-nowrap"></div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const WA = (params.get('wa') || WHATSAPP_FIJO).replace(/\D/g, '');
+    const NOMBRE = params.get('n') || NOMBRE_FIJO || 'Nuestra tienda';
+    const RUBROS = {
+      'Productos': { nombre: 'Productos', emoji: '📦', bg: 'from-indigo-100 to-indigo-200' },
+      'Servicios': { nombre: 'Servicios', emoji: '🛠️', bg: 'from-slate-100 to-slate-300' },
+      'Otros': { nombre: 'Otros', emoji: '💼', bg: 'from-emerald-100 to-emerald-200' }
+    };
+    let productos = [], carrito = {}, filtro = 'TODOS', entrega = 'Retiro en el local';
+
+    const $ = (id) => document.getElementById(id);
+    const fmtGs = (n) => 'Gs. ' + Math.round(Number(n || 0)).toLocaleString('es-PY');
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function toast(t) { const el = $('toast'); el.textContent = t; el.classList.remove('hidden'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add('hidden'), 2000); }
+
+    $('nombre').textContent = NOMBRE;
+    $('logo').textContent = NOMBRE.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    document.title = NOMBRE + ' · Tienda';
+
+    async function cargar() {
+      try {
+        const r = await fetch('/api/productos');
+        if (!r.ok) throw new Error();
+        productos = (await r.json())
+          
+          .map(p => ({ id: String(p.id), nombre: p.nombre, rubro: p.rubro, precio: Number(p.precio_venta) || 0, stock: Number(p.stock) || 0 }))
+          .sort((a, b) => (b.stock > 0) - (a.stock > 0) || a.nombre.localeCompare(b.nombre));
+        render();
+      } catch (e) {
+        $('grid').innerHTML = '<p class="col-span-full text-center text-slate-500 py-10">No pudimos cargar el catálogo. Probá de nuevo en un rato.</p>';
+      }
+    }
+
+    function render() {
+      const hay = Object.keys(RUBROS).filter(k => productos.some(p => p.rubro === k));
+      $('chips').innerHTML = [['TODOS', 'Todo'], ...hay.map(k => [k, RUBROS[k].emoji + ' ' + RUBROS[k].nombre])].map(([v, l]) =>
+        `<button data-v="${v}" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold border ${filtro === v ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200'}">${l}</button>`).join('');
+      $('chips').querySelectorAll('button').forEach(b => b.onclick = () => { filtro = b.dataset.v; render(); });
+      const q = $('buscar').value.trim().toLowerCase();
+      const lista = productos.filter(p => (filtro === 'TODOS' || p.rubro === filtro) && (!q || p.nombre.toLowerCase().includes(q)));
+      $('aviso-edad').classList.toggle('hidden', !false);
+      $('grid').innerHTML = lista.length ? lista.map(p => {
+        const r = RUBROS[p.rubro] || { nombre: p.rubro || 'General', emoji: '📦', bg: 'from-slate-100 to-slate-200' }, n = carrito[p.id] || 0, agotado = p.stock <= 0;
+        return `<div class="bg-white rounded-3xl shadow-sm overflow-hidden flex flex-col ${agotado ? 'opacity-60' : ''}">
+          <div class="aspect-square bg-gradient-to-br ${r.bg} grid place-items-center text-5xl relative">${r.emoji}
+            ${agotado ? '<span class="absolute top-2 left-2 text-[10px] font-bold bg-slate-900 text-white px-2 py-0.5 rounded-full">Agotado</span>' : p.stock <= 3 ? `<span class="absolute top-2 left-2 text-[10px] font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">¡Quedan ${p.stock}!</span>` : ''}
+          </div>
+          <div class="p-3 flex-1 flex flex-col">
+            <p class="text-sm font-semibold leading-snug line-clamp-2 flex-1">${esc(p.nombre)}</p>
+            <p class="font-black mt-1">${fmtGs(p.precio)}</p>
+            ${agotado ? '<div class="mt-2 h-10"></div>' : n ? `
+              <div class="mt-2 flex items-center justify-between bg-slate-900 text-white rounded-xl h-10">
+                <button onclick="cambiar('${esc(p.id)}',-1)" class="w-10 h-10 text-lg font-bold">−</button><span class="font-extrabold">${n}</span><button onclick="cambiar('${esc(p.id)}',1)" class="w-10 h-10 text-lg font-bold">+</button>
+              </div>` : `<button onclick="cambiar('${esc(p.id)}',1)" class="mt-2 h-10 bg-amber-400 font-extrabold rounded-xl text-sm">Agregar</button>`}
+          </div>
+        </div>`;
+      }).join('') : '<p class="col-span-full text-center text-slate-500 py-10">No encontramos productos.</p>';
+      renderBarra();
+    }
+
+    function cambiar(id, d) {
+      const p = productos.find(x => x.id === id);
+      const n = (carrito[id] || 0) + d;
+      if (n > p.stock) return toast(`Solo hay ${p.stock} disponibles`);
+      if (n <= 0) delete carrito[id]; else carrito[id] = n;
+      render();
+      if (!$('sheet').classList.contains('hidden')) renderCarrito();
+    }
+    const itemsCarrito = () => Object.entries(carrito).map(([id, n]) => ({ ...productos.find(p => p.id === id), n })).filter(x => x.nombre);
+    const totalCarrito = () => itemsCarrito().reduce((s, x) => s + x.n * x.precio, 0);
+    function renderBarra() {
+      const n = itemsCarrito().reduce((s, x) => s + x.n, 0);
+      $('barra').classList.toggle('hidden', !n);
+      $('barra-n').textContent = n;
+      $('barra-total').textContent = fmtGs(totalCarrito());
+    }
+    function renderCarrito() {
+      const it = itemsCarrito();
+      if (!it.length) return cerrarCarrito();
+      $('carrito-items').innerHTML = it.map(x => `
+        <li class="py-2.5 flex items-center gap-2">
+          <span class="text-xl">${(RUBROS[x.rubro]?.emoji || '📦')}</span>
+          <div class="flex-1 min-w-0"><p class="text-sm font-semibold truncate">${esc(x.nombre)}</p><p class="text-xs text-slate-500">${fmtGs(x.precio)} c/u</p></div>
+          <div class="flex items-center bg-slate-100 rounded-xl"><button onclick="cambiar('${esc(x.id)}',-1)" class="w-8 h-8 font-bold">−</button><span class="w-6 text-center text-sm font-extrabold">${x.n}</span><button onclick="cambiar('${esc(x.id)}',1)" class="w-8 h-8 font-bold">+</button></div>
+        </li>`).join('');
+      $('carrito-total').textContent = fmtGs(totalCarrito());
+    }
+    function abrirCarrito() { renderCarrito(); setEntrega(entrega); $('sheet').classList.remove('hidden'); }
+    function cerrarCarrito() { $('sheet').classList.add('hidden'); }
+    function setEntrega(e) {
+      entrega = e;
+      $('op-retiro').className = 'py-2 rounded-xl ' + (e !== 'Delivery' ? 'bg-white shadow' : 'text-slate-500');
+      $('op-delivery').className = 'py-2 rounded-xl ' + (e === 'Delivery' ? 'bg-white shadow' : 'text-slate-500');
+      $('c-dir').classList.toggle('hidden', e !== 'Delivery');
+    }
+    function enviarPedido() {
+      const nombre = $('c-nombre').value.trim();
+      if (!nombre) { $('c-nombre').focus(); return toast('Escribí tu nombre'); }
+      if (entrega === 'Delivery' && !$('c-dir').value.trim()) { $('c-dir').focus(); return toast('Escribí la dirección'); }
+      const msg = `¡Hola ${NOMBRE}! Quiero hacer un pedido:\n\n` +
+        itemsCarrito().map(x => `• ${x.n} × ${x.nombre} — ${fmtGs(x.n * x.precio)}`).join('\n') +
+        `\n\n*Total: ${fmtGs(totalCarrito())}*\n\nNombre: ${nombre}\nEntrega: ${entrega}` +
+        (entrega === 'Delivery' ? `\nDirección: ${$('c-dir').value.trim()}` : '') +
+        ($('c-nota').value.trim() ? `\nNota: ${$('c-nota').value.trim()}` : '');
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    $('buscar').addEventListener('input', render);
+    cargar();
+    setInterval(cargar, 120000);
+  </script>
+</body>
+</html>
