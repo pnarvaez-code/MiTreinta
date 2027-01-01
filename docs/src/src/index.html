@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiTreinta — Caja y Negocio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen pb-24">
+  <header class="bg-amber-400 text-slate-950 px-4 py-4 shadow-sm sticky top-0 z-10">
+    <div class="max-w-xl mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="text-xl font-extrabold tracking-tight">MiTreinta</h1>
+        <p class="text-xs font-medium opacity-80">Control de caja, stock y fiados (Gs.)</p>
+      </div>
+      <span id="estado-api" class="text-xs bg-slate-950 text-amber-300 px-2.5 py-1 rounded-full font-semibold">Conectando...</span>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+    <!-- Resumen / Balance -->
+    <section id="tab-balance" class="space-y-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <p class="text-xs text-slate-500 font-semibold uppercase">Utilidad neta (ingresos - egresos)</p>
+        <p id="utilidad" class="text-3xl font-black text-slate-900 mt-1">Gs. 0</p>
+        <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-100 text-center">
+          <div>
+            <p class="text-[11px] text-slate-500">Ventas pagadas</p>
+            <p id="ingresos" class="text-sm font-bold text-emerald-600">Gs. 0</p>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-500">Gastos</p>
+            <p id="egresos" class="text-sm font-bold text-rose-600">Gs. 0</p>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-500">Por cobrar (fiado)</p>
+            <p id="por-cobrar" class="text-sm font-bold text-amber-600">Gs. 0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <h2 class="text-sm font-bold mb-3">Últimos movimientos</h2>
+        <ul id="lista-movimientos" class="divide-y divide-slate-100 text-sm"></ul>
+      </div>
+    </section>
+
+    <!-- Registrar Venta / Gasto -->
+    <section id="tab-movimiento" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+      <h2 class="text-base font-bold">Registrar movimiento</h2>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="setTipo('venta')" id="btn-venta" class="py-2 rounded-xl font-bold bg-emerald-600 text-white">Venta (+)</button>
+        <button type="button" onclick="setTipo('gasto')" id="btn-gasto" class="py-2 rounded-xl font-bold bg-slate-200 text-slate-700">Gasto (-)</button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Producto del stock (opcional)</label>
+        <select id="select-producto" onchange="seleccionarProducto()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
+          <option value="">-- Movimiento manual / sin producto --</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Concepto / Detalle</label>
+        <input id="concepto" type="text" placeholder="Ej: Venta del día, mercadería, etc." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Monto (Gs.)</label>
+          <input id="monto" type="number" placeholder="50000" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Cantidad (si hay stock)</label>
+          <input id="cantidad" type="number" value="1" min="1" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Método de pago</label>
+          <select id="metodo-pago" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia">Transferencia / QR</option>
+            <option value="Tarjeta">Tarjeta</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Estado</label>
+          <select id="estado-pago" onchange="toggleCliente()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white">
+            <option value="pagado">Pagado</option>
+            <option value="fiado">Fiado (Por cobrar)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="campo-cliente" class="hidden">
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Nombre del cliente (para fiados)</label>
+        <input id="cliente" type="text" placeholder="Ej: Juan Pérez" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+      </div>
+
+      <button type="button" onclick="guardarMovimiento()" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold py-3 rounded-xl shadow-sm">
+        Guardar movimiento
+      </button>
+    </section>
+
+    <!-- Inventario -->
+    <section id="tab-inventario" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <h2 class="text-base font-bold">Nuevo producto</h2>
+        <input id="prod-nombre" type="text" placeholder="Nombre del producto" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        <div class="grid grid-cols-3 gap-2">
+          <input id="prod-venta" type="number" placeholder="Precio venta" class="border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          <input id="prod-costo" type="number" placeholder="Precio costo" class="border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+          <input id="prod-stock" type="number" placeholder="Stock inicial" class="border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+        </div>
+        <button type="button" onclick="guardarProducto()" class="w-full bg-slate-900 text-white font-bold py-2.5 rounded-xl">
+          Agregar al inventario
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <h2 class="text-sm font-bold mb-3">Productos registrados</h2>
+        <ul id="lista-productos" class="divide-y divide-slate-100 text-sm"></ul>
+      </div>
+    </section>
+
+    <!-- Fiados -->
+    <section id="tab-fiados" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+      <h2 class="text-base font-bold mb-3">Cuentas por cobrar (Fiados)</h2>
+      <ul id="lista-fiados" class="divide-y divide-slate-100 text-sm"></ul>
+    </section>
+  </main>
+
+  <!-- Barra inferior estilo app móvil -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-20">
+    <div class="max-w-xl mx-auto grid grid-cols-4 text-center py-2 text-xs font-bold">
+      <button onclick="mostrarTab('balance')" class="py-1 text-slate-900">Balance</button>
+      <button onclick="mostrarTab('movimiento')" class="py-1 text-amber-600">+ Registrar</button>
+      <button onclick="mostrarTab('inventario')" class="py-1 text-slate-700">Stock</button>
+      <button onclick="mostrarTab('fiados')" class="py-1 text-slate-700">Fiados</button>
+    </div>
+  </nav>
+
+  <script>
+    const API = window.location.port === '8085'
+      ? `${window.location.protocol}//${window.location.hostname}:8005/api`
+      : '/api';
+
+    let tipoActual = 'venta';
+    let productosCache = [];
+
+    const fmtGs = (n) => 'Gs. ' + Number(n || 0).toLocaleString('es-PY');
+
+    function mostrarTab(tab) {
+      ['balance', 'movimiento', 'inventario', 'fiados'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      cargarTodo();
+    }
+
+    function setTipo(t) {
+      tipoActual = t;
+      document.getElementById('btn-venta').className = t === 'venta'
+        ? 'py-2 rounded-xl font-bold bg-emerald-600 text-white'
+        : 'py-2 rounded-xl font-bold bg-slate-200 text-slate-700';
+      document.getElementById('btn-gasto').className = t === 'gasto'
+        ? 'py-2 rounded-xl font-bold bg-rose-600 text-white'
+        : 'py-2 rounded-xl font-bold bg-slate-200 text-slate-700';
+    }
+
+    function toggleCliente() {
+      const esFiado = document.getElementById('estado-pago').value === 'fiado';
+      document.getElementById('campo-cliente').classList.toggle('hidden', !esFiado);
+    }
+
+    function seleccionarProducto() {
+      const id = Number(document.getElementById('select-producto').value);
+      const prod = productosCache.find(p => p.id === id);
+      if (prod) {
+        document.getElementById('concepto').value = prod.nombre;
+        document.getElementById('monto').value = prod.precio_venta;
+      }
+    }
+
+    async function cargarTodo() {
+      try {
+        const res = await fetch(`${API}/resumen`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        document.getElementById('estado-api').textContent = 'En línea';
+        document.getElementById('utilidad').textContent = fmtGs(data.utilidad);
+        document.getElementById('ingresos').textContent = fmtGs(data.ingresos);
+        document.getElementById('egresos').textContent = fmtGs(data.egresos);
+        document.getElementById('por-cobrar').textContent = fmtGs(data.por_cobrar);
+
+        const ulMov = document.getElementById('lista-movimientos');
+        ulMov.innerHTML = data.movimientos.length ? data.movimientos.map(m => `
+          <li class="py-2.5 flex items-center justify-between">
+            <div>
+              <p class="font-semibold">${m.concepto} ${m.cliente ? `(${m.cliente})` : ''}</p>
+              <p class="text-xs text-slate-500">${m.metodo_pago} · ${!m.pagado ? 'Pendiente de cobro' : 'Pagado'}</p>
+            </div>
+            <span class="font-bold ${m.tipo === 'venta' ? 'text-emerald-600' : 'text-rose-600'}">
+              ${m.tipo === 'venta' ? '+' : '-'} ${fmtGs(m.monto)}
+            </span>
+          </li>
+        `).join('') : '<li class="py-4 text-center text-slate-400">Sin movimientos todavía</li>';
+
+        const ulFiados = document.getElementById('lista-fiados');
+        const pendientes = data.movimientos.filter(m => m.tipo === 'venta' && !m.pagado);
+        ulFiados.innerHTML = pendientes.length ? pendientes.map(m => `
+          <li class="py-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold">${m.cliente || 'Cliente sin nombre'}</p>
+              <p class="text-xs text-slate-500">${m.concepto} — ${fmtGs(m.monto)}</p>
+            </div>
+            <button onclick="saldar(${m.id})" class="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+              Marcar pagado
+            </button>
+          </li>
+        `).join('') : '<li class="py-4 text-center text-slate-400">No hay fiados pendientes</li>';
+
+        const prodRes = await fetch(`${API}/productos`);
+        productosCache = await prodRes.json();
+        const selectProd = document.getElementById('select-producto');
+        selectProd.innerHTML = '<option value="">-- Movimiento manual / sin producto --</option>' +
+          productosCache.map(p => `<option value="${p.id}">${p.nombre} (Stock: ${p.stock} — ${fmtGs(p.precio_venta)})</option>`).join('');
+
+        const ulProd = document.getElementById('lista-productos');
+        ulProd.innerHTML = productosCache.length ? productosCache.map(p => `
+          <li class="py-2.5 flex items-center justify-between">
+            <div>
+              <p class="font-semibold">${p.nombre}</p>
+              <p class="text-xs text-slate-500">Costo: ${fmtGs(p.precio_costo)} · Stock: <b>${p.stock}</b></p>
+            </div>
+            <span class="font-bold text-slate-900">${fmtGs(p.precio_venta)}</span>
+          </li>
+        `).join('') : '<li class="py-4 text-center text-slate-400">Sin productos cargados</li>';
+      } catch {
+        document.getElementById('estado-api').textContent = 'Sin conexión API';
+      }
+    }
+
+    async function guardarMovimiento() {
+      const concepto = document.getElementById('concepto').value.trim();
+      const monto = Number(document.getElementById('monto').value);
+      if (!concepto || !monto) return alert('Completa concepto y monto');
+
+      const esFiado = document.getElementById('estado-pago').value === 'fiado';
+      const prodId = Number(document.getElementById('select-producto').value) || null;
+      const cantidad = Number(document.getElementById('cantidad').value) || 1;
+
+      await fetch(`${API}/movimientos`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tipo: tipoActual,
+          concepto,
+          monto: prodId ? monto * cantidad : monto,
+          metodo_pago: document.getElementById('metodo-pago').value,
+          pagado: !esFiado,
+          cliente: esFiado ? (document.getElementById('cliente').value.trim() || 'Cliente') : null,
+          producto_id: prodId,
+          cantidad
+        })
+      });
+
+      document.getElementById('concepto').value = '';
+      document.getElementById('monto').value = '';
+      document.getElementById('cliente').value = '';
+      mostrarTab('balance');
+    }
+
+    async function guardarProducto() {
+      const nombre = document.getElementById('prod-nombre').value.trim();
+      const precio_venta = Number(document.getElementById('prod-venta').value);
+      const precio_costo = Number(document.getElementById('prod-costo').value) || 0;
+      const stock = Number(document.getElementById('prod-stock').value) || 0;
+      if (!nombre || !precio_venta) return alert('Completa nombre y precio de venta');
+
+      await fetch(`${API}/productos`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, precio_venta, precio_costo, stock })
+      });
+
+      document.getElementById('prod-nombre').value = '';
+      document.getElementById('prod-venta').value = '';
+      document.getElementById('prod-costo').value = '';
+      document.getElementById('prod-stock').value = '';
+      cargarTodo();
+    }
+
+    async function saldar(id) {
+      await fetch(`${API}/movimientos/${id}/saldar`, { method: 'PATCH' });
+      cargarTodo();
+    }
+
+    cargarTodo();
+  </script>
+</body>
+</html>
