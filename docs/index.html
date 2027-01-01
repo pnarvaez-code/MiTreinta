@@ -2465,7 +2465,7 @@
 
     try {
       const headers = (typeof authHeaders === 'function') ? authHeaders() : {};
-      const res = await fetch("https://treinta.duckdns.org/api/ruc/consultar?q=' + encodeURIComponent(limpio), { headers });
+      const res = await fetch("https://treinta.duckdns.org/api/ruc/consultar?q=" + encodeURIComponent(limpio), { headers });
       const data = await res.json();
       if (res.ok && data && data.encontrado) {
         if (data.ruc) rucEl.value = data.ruc;
