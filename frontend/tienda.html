@@ -22,7 +22,8 @@
 </head>
 <body class="bg-slate-100 text-slate-900 font-sans antialiased min-h-screen">
   <!--
-    WhatsApp y nombre del negocio llegan por el link: tienda.html?wa=5959XXXXXXXX&n=Nombre
+    El link lo genera la app en "Tienda virtual": tienda.html?t=CODIGO&wa=5959XXXXXXXX&n=Nombre
+    (t identifica de quién es el catálogo).
     Si preferís dejarlos fijos, completá estas dos constantes:
   -->
   <script>
@@ -48,8 +49,7 @@
 
   <main class="max-w-3xl mx-auto px-4 pt-4 pb-32 space-y-3">
     <div id="chips" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
-    <div id="aviso-edad" class="hidden bg-slate-200 text-slate-700 text-xs font-semibold rounded-2xl px-4 py-2.5">🔞 Los productos de vapeo son solo para mayores de 18 años.</div>
-    <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      <div id="grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
   </main>
 
   <!-- barra carrito -->
@@ -84,9 +84,11 @@
 
   <div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 bottom-28 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-2xl text-sm font-bold shadow-xl whitespace-nowrap"></div>
 
+  <script src="js/config.js?v=3.0"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const WA = (params.get('wa') || WHATSAPP_FIJO).replace(/\D/g, '');
+    const CODIGO = params.get('t') || '';
     const NOMBRE = params.get('n') || NOMBRE_FIJO || 'Nuestra tienda';
     const RUBROS = {
       'Productos': { nombre: 'Productos', emoji: '📦', bg: 'from-indigo-100 to-indigo-200' },
@@ -104,17 +106,25 @@
     $('logo').textContent = NOMBRE.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
     document.title = NOMBRE + ' · Tienda';
 
+    const aviso = (t) => { $('grid').innerHTML = `<p class="col-span-full text-center text-slate-500 py-10">${t}</p>`; };
     async function cargar() {
+      if (!CODIGO) return aviso('Este link no está completo. Pedile al negocio su link actualizado de la tienda.');
       try {
-        const r = await fetch('/api/productos');
+        const r = await fetch(`${API}/tienda/${encodeURIComponent(CODIGO)}`);
+        if (r.status === 404) return aviso('Esta tienda no existe o su link cambió. Pedile al negocio el link actualizado.');
         if (!r.ok) throw new Error();
         productos = (await r.json())
-          
           .map(p => ({ id: String(p.id), nombre: p.nombre, rubro: p.rubro, precio: Number(p.precio_venta) || 0, stock: Number(p.stock) || 0 }))
           .sort((a, b) => (b.stock > 0) - (a.stock > 0) || a.nombre.localeCompare(b.nombre));
+        // Si bajó el stock mientras elegía, se ajusta el pedido
+        for (const id of Object.keys(carrito)) {
+          const max = productos.find(p => p.id === id)?.stock || 0;
+          if (max <= 0) delete carrito[id]; else carrito[id] = Math.min(carrito[id], max);
+        }
         render();
+        if (!$('sheet').classList.contains('hidden')) renderCarrito();
       } catch (e) {
-        $('grid').innerHTML = '<p class="col-span-full text-center text-slate-500 py-10">No pudimos cargar el catálogo. Probá de nuevo en un rato.</p>';
+        if (!productos.length) aviso('No pudimos cargar el catálogo. Probá de nuevo en un rato.');
       }
     }
 
@@ -125,7 +135,6 @@
       $('chips').querySelectorAll('button').forEach(b => b.onclick = () => { filtro = b.dataset.v; render(); });
       const q = $('buscar').value.trim().toLowerCase();
       const lista = productos.filter(p => (filtro === 'TODOS' || p.rubro === filtro) && (!q || p.nombre.toLowerCase().includes(q)));
-      $('aviso-edad').classList.toggle('hidden', !false);
       $('grid').innerHTML = lista.length ? lista.map(p => {
         const r = RUBROS[p.rubro] || { nombre: p.rubro || 'General', emoji: '📦', bg: 'from-slate-100 to-slate-200' }, n = carrito[p.id] || 0, agotado = p.stock <= 0;
         return `<div class="bg-white rounded-3xl shadow-sm overflow-hidden flex flex-col ${agotado ? 'opacity-60' : ''}">
@@ -181,6 +190,7 @@
       $('c-dir').classList.toggle('hidden', e !== 'Delivery');
     }
     function enviarPedido() {
+      if (!itemsCarrito().length) return cerrarCarrito();
       const nombre = $('c-nombre').value.trim();
       if (!nombre) { $('c-nombre').focus(); return toast('Escribí tu nombre'); }
       if (entrega === 'Delivery' && !$('c-dir').value.trim()) { $('c-dir').focus(); return toast('Escribí la dirección'); }

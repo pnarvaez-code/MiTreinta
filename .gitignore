@@ -26,6 +26,7 @@ data/*.db-shm
 data/*.sqlite
 data/*.sqlite3
 data/*.json
+data/secret_key
 !data/.gitkeep
 
 # ===== Variables de entorno y secretos (NO subir) =====

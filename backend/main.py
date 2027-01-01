@@ -1,19 +1,84 @@
-import os, hashlib, hmac, base64, json
+import base64
+import hashlib
+import hmac
+import html as html_lib
+import json
+import logging
+import math
+import os
+import re
+import secrets
+import time
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from typing import Optional
-from fastapi import Request, FastAPI, Depends, HTTPException, Header
+
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from sqlalchemy import create_engine, Column, Integer, String, Float, Boolean, DateTime
-from sqlalchemy.orm import sessionmaker, declarative_base, Session
+from pydantic import BaseModel, Field, field_validator
+from sqlalchemy import (Boolean, Column, DateTime, Float, Integer, String, and_, create_engine,
+                        func, inspect, or_, text)
+from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
+log = logging.getLogger("uvicorn.error")
+
+# ====================== CONFIGURACIÓN ======================
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:////app/data/mitreinta.db")
-SECRET_KEY = os.getenv("SECRET_KEY", "mitreinta_clave_secreta_2026")
+ES_SQLITE = DATABASE_URL.startswith("sqlite")
+DATA_DIR = (os.path.dirname(DATABASE_URL.split("///", 1)[1]) or ".") if ES_SQLITE and "///" in DATABASE_URL else os.getenv("DATA_DIR", "/app/data")
 
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+ADMIN_EMAIL = (os.getenv("ADMIN_EMAIL") or "miki@miki.com").strip().lower()
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD") or ""
+# Clave que venía escrita en el código (repositorio público): ya no se usa para crear
+# cuentas, solo para avisar si alguien todavía la conserva.
+CLAVE_PUBLICA_ANTIGUA = "federico"
+MIN_PASSWORD = 6
+DIAS_SESION = 30
+
+
+def _cargar_secret_key() -> str:
+    """SECRET_KEY del entorno o, si falta, una aleatoria guardada junto a la base de datos."""
+    clave = (os.getenv("SECRET_KEY") or "").strip()
+    if clave:
+        return clave
+    ruta = os.path.join(DATA_DIR, "secret_key")
+    try:
+        with open(ruta, "r", encoding="utf-8") as fh:
+            clave = fh.read().strip()
+        if clave:
+            return clave
+    except FileNotFoundError:
+        pass
+    clave = secrets.token_hex(32)
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(os.open(ruta, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as fh:
+        fh.write(clave)
+    return clave
+
+
+SECRET_KEY = _cargar_secret_key()
+
+engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False} if ES_SQLITE else {})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
+
+def ahora_utc() -> datetime:
+    """Las fechas se guardan en UTC sin zona (SQLite no conserva la zona horaria)."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def fecha_iso(d: Optional[datetime]) -> Optional[str]:
+    """Devuelve la fecha con zona UTC explícita para que el navegador muestre la hora local."""
+    if d is None:
+        return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return d.isoformat()
+
+
+# ====================== MODELOS ======================
 class Usuario(Base):
     __tablename__ = "usuarios"
     id = Column(Integer, primary_key=True, index=True)
@@ -21,7 +86,9 @@ class Usuario(Base):
     email = Column(String, unique=True, index=True, nullable=False)
     password_hash = Column(String, nullable=False)
     rol = Column(String, default="usuario")
-    creado_en = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    creado_en = Column(DateTime, default=ahora_utc)
+    tienda_codigo = Column(String, nullable=True)
+
 
 class Producto(Base):
     __tablename__ = "productos"
@@ -33,6 +100,7 @@ class Producto(Base):
     precio_venta = Column(Float, nullable=False)
     precio_costo = Column(Float, default=0)
     stock = Column(Integer, default=0)
+
 
 class Movimiento(Base):
     __tablename__ = "movimientos"
@@ -48,39 +116,43 @@ class Movimiento(Base):
     cliente = Column(String, nullable=True)
     producto_id = Column(Integer, nullable=True)
     cantidad = Column(Integer, default=1)
-    fecha = Column(DateTime, default=lambda: datetime.now(timezone.utc))
-
-Base.metadata.create_all(bind=engine)
-
-try:
-    from sqlalchemy import text as _sql_text
-    with engine.begin() as _c_idx:
-        _c_idx.execute(_sql_text("CREATE INDEX IF NOT EXISTS idx_mov_usuario_email ON movimientos(usuario_email)"))
-        _c_idx.execute(_sql_text("CREATE INDEX IF NOT EXISTS idx_mov_user_id ON movimientos(user_id)"))
-        _c_idx.execute(_sql_text("CREATE INDEX IF NOT EXISTS idx_prod_usuario_email ON productos(usuario_email)"))
-        _c_idx.execute(_sql_text("CREATE INDEX IF NOT EXISTS idx_prod_user_id ON productos(user_id)"))
-except Exception:
-    pass
+    fecha = Column(DateTime, default=ahora_utc)
+    notas = Column(String, nullable=True)
+    # Unidades que este movimiento sumó (+) o restó (-) al inventario; permite revertirlas
+    # al editar o borrar. NULL en movimientos anteriores a esta columna: no se tocan.
+    stock_aplicado = Column(Integer, nullable=True)
 
 
-try:
-    from sqlalchemy import text
-    with engine.begin() as _conn:
-        for _tbl in ("movimientos", "productos"):
-            _cols = [r[1] for r in _conn.execute(text(f"PRAGMA table_info({_tbl})")).fetchall()]
-            if "usuario_email" not in _cols:
-                _conn.execute(text(f"ALTER TABLE {_tbl} ADD COLUMN usuario_email VARCHAR"))
-            if "user_id" not in _cols:
-                _conn.execute(text(f"ALTER TABLE {_tbl} ADD COLUMN user_id INTEGER"))
-except Exception:
-    pass
+def migrar_base():
+    """Crea lo que falte y corrige datos de versiones anteriores. Se puede repetir sin riesgo."""
+    Base.metadata.create_all(bind=engine)
+    nuevas = {
+        "usuarios": {"tienda_codigo": "VARCHAR"},
+        "productos": {"usuario_email": "VARCHAR", "user_id": "INTEGER"},
+        "movimientos": {"usuario_email": "VARCHAR", "user_id": "INTEGER", "notas": "VARCHAR", "stock_aplicado": "INTEGER"},
+    }
+    insp = inspect(engine)
+    with engine.begin() as con:
+        for tabla, columnas in nuevas.items():
+            existentes = {c["name"] for c in insp.get_columns(tabla)}
+            for col, tipo in columnas.items():
+                if col not in existentes:
+                    con.execute(text(f"ALTER TABLE {tabla} ADD COLUMN {col} {tipo}"))
+        for tabla, alias in (("movimientos", "mov"), ("productos", "prod")):
+            con.execute(text(f"CREATE INDEX IF NOT EXISTS idx_{alias}_usuario_email ON {tabla}(usuario_email)"))
+            con.execute(text(f"CREATE INDEX IF NOT EXISTS idx_{alias}_user_id ON {tabla}(user_id)"))
+        # "ingreso" y montos negativos no se contaban bien en los totales
+        con.execute(text("UPDATE movimientos SET tipo = 'venta' WHERE tipo <> 'venta' AND lower(tipo) IN ('venta', 'ingreso')"))
+        con.execute(text("UPDATE movimientos SET tipo = 'gasto' WHERE tipo <> 'gasto' AND lower(tipo) IN ('gasto', 'egreso')"))
+        con.execute(text("UPDATE movimientos SET monto = -monto WHERE monto < 0"))
 
 
-
+# ====================== CONTRASEÑAS Y SESIONES ======================
 def hash_password(password: str) -> str:
     salt = os.urandom(16).hex()
     dk = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 100000).hex()
     return f"{salt}${dk}"
+
 
 def verify_password(password: str, stored: str) -> bool:
     try:
@@ -90,96 +162,63 @@ def verify_password(password: str, stored: str) -> bool:
     except Exception:
         return False
 
+
+def _version_clave(user: Usuario) -> str:
+    """Cambia al cambiar la contraseña: así se cierran las sesiones abiertas con la anterior."""
+    return hashlib.sha256(user.password_hash.encode()).hexdigest()[:16]
+
+
+def _firmar(b64: str) -> str:
+    return hmac.new(SECRET_KEY.encode(), b64.encode(), hashlib.sha256).hexdigest()
+
+
 def crear_token(user: Usuario) -> str:
-    payload = json.dumps({"id": user.id, "email": user.email, "nombre": user.nombre, "rol": user.rol}).encode()
+    payload = json.dumps({"id": user.id, "v": _version_clave(user), "exp": int(time.time()) + DIAS_SESION * 86400}).encode()
     b64 = base64.urlsafe_b64encode(payload).decode()
-    sig = hmac.new(SECRET_KEY.encode(), b64.encode(), hashlib.sha256).hexdigest()
-    return f"{b64}.{sig}"
+    return f"{b64}.{_firmar(b64)}"
+
 
 def leer_token(token: str) -> Optional[dict]:
     try:
         b64, sig = token.split(".")
-        expected = hmac.new(SECRET_KEY.encode(), b64.encode(), hashlib.sha256).hexdigest()
-        if not hmac.compare_digest(sig, expected):
+        if not hmac.compare_digest(sig, _firmar(b64)):
             return None
-        return json.loads(base64.urlsafe_b64decode(b64.encode()).decode())
+        info = json.loads(base64.urlsafe_b64decode(b64.encode()).decode())
+        return info if info.get("exp", 0) > time.time() else None
     except Exception:
         return None
 
 
-def _resolver_usuario_peticion(request=None, authorization: Optional[str] = None, db=None):
-    u_id = None
-    u_email = None
-    u_rol = None
-    if authorization and authorization.startswith("Bearer "):
-        info = leer_token(authorization.split(" ", 1)[1])
-        if isinstance(info, dict):
-            u_id = info.get("id") or info.get("user_id") or info.get("sub")
-            u_email = (info.get("email") or info.get("correo") or info.get("username") or "").strip().lower() or None
-            u_rol = (info.get("rol") or info.get("role") or "").strip().lower() or None
-    if request is not None:
-        hdr_email = (request.headers.get("x-user-email") or request.headers.get("x-usuario-email") or "").strip().lower()
-        hdr_id = (request.headers.get("x-user-id") or request.headers.get("x-usuario-id") or "").strip()
-        if hdr_email:
-            u_email = hdr_email
-        if hdr_id and not u_id:
-            u_id = hdr_id
-    if not u_email and u_id is not None and db is not None and "Usuario" in globals():
-        try:
-            u_obj = db.query(Usuario).filter(Usuario.id == int(u_id)).first()
-            if u_obj and getattr(u_obj, "email", None):
-                u_email = str(u_obj.email).strip().lower()
-                if not u_rol and getattr(u_obj, "rol", None):
-                    u_rol = str(u_obj.rol).strip().lower()
-        except Exception:
-            pass
-    return u_id, u_email, u_rol
-
-def _filtrar_query_por_usuario(query, model, u_id, u_email):
-    # Si hay email definido, filtrar estrictamente por ese usuario (sin devolver registros de otros correos ni registros sin dueño cuando hay usuario autenticado)
-    if u_email and hasattr(model, "usuario_email"):
-        return query.filter(model.usuario_email == u_email)
-    if u_id is not None and str(u_id).isdigit() and hasattr(model, "user_id"):
-        return query.filter(model.user_id == int(u_id))
-    return query.filter(False)
-
 def seed_admin():
+    """Crea el administrador inicial solo si la base no tiene ninguno."""
     db = SessionLocal()
     try:
-        admin = db.query(Usuario).filter(Usuario.email == "miki@miki.com").first()
-        if not admin:
-            db.add(Usuario(
-                nombre="Admin",
-                email="miki@miki.com",
-                password_hash=hash_password("federico"),
-                rol="admin"
-            ))
-            db.commit()
+        admins = db.query(Usuario).filter(Usuario.rol == "admin").all()
+        if admins:
+            for a in admins:
+                if verify_password(CLAVE_PUBLICA_ANTIGUA, a.password_hash):
+                    log.warning("SEGURIDAD: %s conserva la contraseña de fábrica, que es pública. Cambiala ya.", a.email)
+            return
+        clave = ADMIN_PASSWORD or secrets.token_urlsafe(9)
+        existente = db.query(Usuario).filter(Usuario.email == ADMIN_EMAIL).first()
+        if existente:
+            existente.rol = "admin"
+            log.warning("No había administradores: %s ahora es administrador.", ADMIN_EMAIL)
+        else:
+            db.add(Usuario(nombre="Admin", email=ADMIN_EMAIL, password_hash=hash_password(clave), rol="admin"))
+            if not ADMIN_PASSWORD:
+                log.warning("Administrador creado: %s / contraseña: %s (cambiala al entrar)", ADMIN_EMAIL, clave)
+        db.commit()
     finally:
         db.close()
 
+
+migrar_base()
 seed_admin()
 
 app = FastAPI(title="MiTreinta API")
-
-def _usuario_filtro(request=None, current_user=None):
-    u_id = None
-    u_email = None
-    if isinstance(current_user, dict):
-        u_id = current_user.get("id") or current_user.get("user_id")
-        u_email = (current_user.get("email") or current_user.get("correo") or "").strip().lower() or None
-    elif current_user is not None:
-        u_id = getattr(current_user, "id", None) or getattr(current_user, "user_id", None)
-        u_email = (getattr(current_user, "email", None) or getattr(current_user, "correo", None) or "").strip().lower() or None
-    if request is not None:
-        hdr_email = (request.headers.get("x-user-email") or request.headers.get("x-usuario-email") or "").strip().lower()
-        hdr_id = request.headers.get("x-user-id") or request.headers.get("x-usuario-id")
-        if hdr_email and not u_email:
-            u_email = hdr_email
-        if hdr_id and not u_id:
-            u_id = hdr_id
-    return u_id, u_email
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
 
 def get_db():
     db = SessionLocal()
@@ -188,67 +227,236 @@ def get_db():
     finally:
         db.close()
 
+
+def usuario_actual(authorization: Optional[str] = Header(default=None), db: Session = Depends(get_db)) -> Usuario:
+    """Identifica al usuario únicamente por su token firmado (nunca por cabeceras X-User-*)."""
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Iniciá sesión para continuar")
+    info = leer_token(authorization.split(" ", 1)[1].strip())
+    user = db.get(Usuario, info["id"]) if info and info.get("id") else None
+    if not user or not hmac.compare_digest(str(info.get("v", "")), _version_clave(user)):
+        raise HTTPException(status_code=401, detail="Tu sesión venció. Volvé a iniciar sesión")
+    return user
+
+
+def require_admin(user: Usuario = Depends(usuario_actual)) -> Usuario:
+    if user.rol != "admin":
+        raise HTTPException(status_code=403, detail="Solo administradores")
+    return user
+
+
+def datos_usuario(u: Usuario) -> dict:
+    return {"id": u.id, "nombre": u.nombre, "email": u.email, "rol": u.rol}
+
+
+def es_propio(model, user: Usuario):
+    """Condición SQL: el registro es de la cuenta (por correo; por id en registros sin correo)."""
+    return or_(model.usuario_email == user.email, and_(model.usuario_email.is_(None), model.user_id == user.id))
+
+
+def obtener_propio(db: Session, model, id_: int, user: Usuario, detalle: str):
+    obj = db.query(model).filter(model.id == id_, es_propio(model, user)).first()
+    if not obj:
+        raise HTTPException(status_code=404, detail=detalle)
+    return obj
+
+
+# ====================== ESQUEMAS ======================
+def _validar_numero(v):
+    if v is not None and not math.isfinite(v):
+        raise ValueError("número inválido")
+    return v
+
+
+def _normalizar_tipo(v):
+    if v is None:
+        return None
+    t = str(v).strip().lower()
+    t = {"ingreso": "venta", "egreso": "gasto"}.get(t, t)
+    if t not in ("venta", "gasto"):
+        raise ValueError("el tipo debe ser venta o gasto")
+    return t
+
+
+def _normalizar_fecha(v: Optional[datetime]) -> Optional[datetime]:
+    if v is not None and v.tzinfo is not None:
+        v = v.astimezone(timezone.utc).replace(tzinfo=None)
+    return v
+
+
 class RegisterIn(BaseModel):
     nombre: str
     email: str
     password: str
 
+
 class LoginIn(BaseModel):
     email: str
     password: str
 
+
 class ProductoIn(BaseModel):
     rubro: str = "Productos"
-    nombre: str
-    precio_venta: float
-    precio_costo: float = 0
+    nombre: str = Field(min_length=1)
+    precio_venta: float = Field(ge=0)
+    precio_costo: float = Field(default=0, ge=0)
     stock: int = 0
+
+    _num = field_validator("precio_venta", "precio_costo")(_validar_numero)
+
+
+class ProductoUpdate(BaseModel):
+    rubro: Optional[str] = None
+    nombre: Optional[str] = Field(default=None, min_length=1)
+    precio_venta: Optional[float] = Field(default=None, ge=0)
+    precio_costo: Optional[float] = Field(default=None, ge=0)
+    stock: Optional[int] = None
+
+    _num = field_validator("precio_venta", "precio_costo")(_validar_numero)
+
 
 class MovimientoIn(BaseModel):
     rubro: str = "Productos"
     tipo: str
-    concepto: str
-    monto: float
+    concepto: str = Field(min_length=1)
+    monto: float = Field(gt=0)
     metodo_pago: str = "Efectivo"
     pagado: bool = True
     cliente: Optional[str] = None
     producto_id: Optional[int] = None
-    cantidad: int = 1
+    cantidad: int = Field(default=1, ge=1)
+    fecha: Optional[datetime] = None
+    notas: Optional[str] = None
 
-@app.post("/api/auth/register")
-def register(data: RegisterIn, db: Session = Depends(get_db)):
-    email = data.email.strip().lower()
-    if not email or not data.password or not data.nombre.strip():
+    _num = field_validator("monto")(_validar_numero)
+    _tipo = field_validator("tipo", mode="before")(_normalizar_tipo)
+    _fecha = field_validator("fecha")(_normalizar_fecha)
+
+
+class MovimientoUpdate(BaseModel):
+    rubro: Optional[str] = None
+    tipo: Optional[str] = None
+    concepto: Optional[str] = Field(default=None, min_length=1)
+    monto: Optional[float] = Field(default=None, gt=0)
+    metodo_pago: Optional[str] = None
+    pagado: Optional[bool] = None
+    cliente: Optional[str] = None
+    cantidad: Optional[int] = Field(default=None, ge=1)
+    fecha: Optional[datetime] = None
+    notas: Optional[str] = None
+
+    _num = field_validator("monto")(_validar_numero)
+    _tipo = field_validator("tipo", mode="before")(_normalizar_tipo)
+    _fecha = field_validator("fecha")(_normalizar_fecha)
+
+
+class AdminUserCreate(BaseModel):
+    nombre: str
+    email: str
+    password: str
+    rol: str = "usuario"
+
+
+class AdminUserUpdate(BaseModel):
+    nombre: Optional[str] = None
+    email: Optional[str] = None
+    rol: Optional[str] = None
+    password: Optional[str] = None
+
+
+class CambiarPasswordIn(BaseModel):
+    password: str
+    email: Optional[str] = None
+
+
+def cambios_validos(data: BaseModel, admiten_null=()) -> dict:
+    """Campos enviados por el cliente, sin los null que la base no acepta."""
+    return {k: v for k, v in data.model_dump(exclude_unset=True).items() if v is not None or k in admiten_null}
+
+
+# ====================== AUTENTICACIÓN ======================
+def _validar_email(email: str) -> str:
+    email = (email or "").strip().lower()
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+", email):
+        raise HTTPException(status_code=400, detail="Ingresá un correo válido")
+    return email
+
+
+def _validar_password(password: str) -> str:
+    if len(password or "") < MIN_PASSWORD:
+        raise HTTPException(status_code=400, detail=f"La contraseña debe tener al menos {MIN_PASSWORD} caracteres")
+    return password
+
+
+def _crear_usuario(db: Session, nombre: str, email: str, password: str, rol: str) -> Usuario:
+    if not (email or "").strip() or not password or not (nombre or "").strip():
         raise HTTPException(status_code=400, detail="Completa nombre, correo y contraseña")
+    email = _validar_email(email)
+    _validar_password(password)
     if db.query(Usuario).filter(Usuario.email == email).first():
         raise HTTPException(status_code=400, detail="Ese correo ya está registrado")
-    u = Usuario(nombre=data.nombre.strip(), email=email, password_hash=hash_password(data.password), rol="usuario")
+    u = Usuario(nombre=nombre.strip(), email=email, password_hash=hash_password(password), rol=rol)
     db.add(u)
     db.commit()
     db.refresh(u)
-    return {"token": crear_token(u), "usuario": {"id": u.id, "nombre": u.nombre, "email": u.email, "rol": u.rol}}
+    return u
+
+
+@app.get("/api/salud")
+def salud():
+    return {"ok": True}
+
+
+@app.post("/api/auth/register")
+def register(data: RegisterIn, db: Session = Depends(get_db)):
+    u = _crear_usuario(db, data.nombre, data.email, data.password, "usuario")
+    return {"token": crear_token(u), "usuario": datos_usuario(u)}
+
 
 @app.post("/api/auth/login")
 def login(data: LoginIn, db: Session = Depends(get_db)):
-    email = data.email.strip().lower()
-    u = db.query(Usuario).filter(Usuario.email == email).first()
+    u = db.query(Usuario).filter(Usuario.email == data.email.strip().lower()).first()
     if not u or not verify_password(data.password, u.password_hash):
         raise HTTPException(status_code=401, detail="Correo o contraseña incorrectos")
-    return {"token": crear_token(u), "usuario": {"id": u.id, "nombre": u.nombre, "email": u.email, "rol": u.rol}}
+    return {
+        "token": crear_token(u),
+        "usuario": datos_usuario(u),
+        "cambiar_clave": u.rol == "admin" and data.password == CLAVE_PUBLICA_ANTIGUA,
+    }
+
 
 @app.get("/api/auth/me")
-def me(authorization: Optional[str] = Header(default=None)):
-    if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(status_code=401, detail="No autenticado")
-    info = leer_token(authorization.split(" ", 1)[1])
-    if not info:
-        raise HTTPException(status_code=401, detail="Token inválido")
-    return info
+def me(user: Usuario = Depends(usuario_actual)):
+    return datos_usuario(user)
+
+
+# ====================== MOVIMIENTOS ======================
+def _aplicar_stock(db: Session, m: Movimiento, producto: Optional[Producto]):
+    """Descuenta (venta) o suma (compra) el stock y anota cuánto se aplicó realmente."""
+    m.stock_aplicado = 0
+    if not producto:
+        return
+    actual = producto.stock or 0
+    cantidad = m.cantidad or 1
+    nuevo = max(min(actual, 0), actual - cantidad) if m.tipo == "venta" else actual + cantidad
+    m.stock_aplicado = nuevo - actual
+    producto.stock = nuevo
+
+
+def _producto_de(db: Session, m: Movimiento, user: Usuario) -> Optional[Producto]:
+    if not m.producto_id:
+        return None
+    return db.query(Producto).filter(Producto.id == m.producto_id, es_propio(Producto, user)).first()
+
+
+def _revertir_stock(producto: Optional[Producto], m: Movimiento):
+    if producto and m.stock_aplicado:
+        producto.stock = (producto.stock or 0) - m.stock_aplicado
+
 
 @app.get("/api/resumen")
-def obtener_resumen(request: Request, authorization: Optional[str] = Header(default=None), db: Session = Depends(get_db)):
-    u_id, u_email, _ = _resolver_usuario_peticion(request, authorization, db)
-    movs = _filtrar_query_por_usuario(db.query(Movimiento), Movimiento, u_id, u_email).order_by(Movimiento.id.desc()).all()
+def obtener_resumen(user: Usuario = Depends(usuario_actual), db: Session = Depends(get_db)):
+    movs = db.query(Movimiento).filter(es_propio(Movimiento, user)).order_by(Movimiento.id.desc()).all()
     ingresos = sum(m.monto for m in movs if m.tipo == "venta" and m.pagado)
     egresos = sum(m.monto for m in movs if m.tipo == "gasto")
     por_cobrar = sum(m.monto for m in movs if m.tipo == "venta" and not m.pagado)
@@ -271,301 +479,294 @@ def obtener_resumen(request: Request, authorization: Optional[str] = Header(defa
                 "id": m.id, "rubro": m.rubro, "tipo": m.tipo, "concepto": m.concepto,
                 "monto": m.monto, "metodo_pago": m.metodo_pago, "pagado": m.pagado,
                 "cliente": m.cliente, "producto_id": m.producto_id, "cantidad": m.cantidad,
-                "fecha": m.fecha.isoformat() if m.fecha else None
+                "notas": m.notas, "fecha": fecha_iso(m.fecha)
             } for m in movs
         ]
     }
 
+
 @app.post("/api/movimientos")
-def crear_movimiento(data: MovimientoIn, request: Request, authorization: Optional[str] = Header(default=None), db: Session = Depends(get_db)):
-    u_id, u_email, _ = _resolver_usuario_peticion(request, authorization, db)
-    m = Movimiento(**data.model_dump())
-    if u_email:
-        m.usuario_email = u_email
-    if u_id is not None and str(u_id).isdigit():
-        m.user_id = int(u_id)
+def crear_movimiento(data: MovimientoIn, user: Usuario = Depends(usuario_actual), db: Session = Depends(get_db)):
+    valores = data.model_dump()
+    valores["fecha"] = valores["fecha"] or ahora_utc()
+    m = Movimiento(**valores, usuario_email=user.email, user_id=user.id)
+    producto = _producto_de(db, m, user)
+    if data.producto_id and not producto:
+        raise HTTPException(status_code=404, detail="Producto no encontrado")
+    _aplicar_stock(db, m, producto)
     db.add(m)
-    if data.producto_id:
-        p = db.query(Producto).filter(Producto.id == data.producto_id).first()
-        if p:
-            if data.tipo == "venta":
-                p.stock = max(0, (p.stock or 0) - data.cantidad)
-            else:
-                p.stock = (p.stock or 0) + data.cantidad
     db.commit()
     db.refresh(m)
     return {"id": m.id, "ok": True}
 
+
 @app.patch("/api/movimientos/{mov_id}/saldar")
-def saldar_movimiento(mov_id: int, db: Session = Depends(get_db)):
-    m = db.query(Movimiento).filter(Movimiento.id == mov_id).first()
-    if not m:
-        raise HTTPException(status_code=404, detail="No encontrado")
+def saldar_movimiento(mov_id: int, user: Usuario = Depends(usuario_actual), db: Session = Depends(get_db)):
+    m = obtener_propio(db, Movimiento, mov_id, user, "Movimiento no encontrado")
     m.pagado = True
     db.commit()
     return {"ok": True}
 
+
+@app.patch("/api/movimientos/{mov_id}")
+def editar_movimiento(mov_id: int, data: MovimientoUpdate, user: Usuario = Depends(usuario_actual), db: Session = Depends(get_db)):
+    m = obtener_propio(db, Movimiento, mov_id, user, "Movimiento no encontrado")
+    cambios = cambios_validos(data, admiten_null=("cliente", "notas"))
+    cambia_stock = m.stock_aplicado is not None and any(k in cambios and cambios[k] != getattr(m, k) for k in ("tipo", "cantidad"))
+    producto = _producto_de(db, m, user) if cambia_stock else None
+    _revertir_stock(producto, m)
+    for k, v in cambios.items():
+        setattr(m, k, v)
+    if cambia_stock:
+        _aplicar_stock(db, m, producto)
+    db.commit()
+    return {"ok": True}
+
+
+@app.delete("/api/movimientos/{mov_id}")
+def borrar_movimiento(mov_id: int, user: Usuario = Depends(usuario_actual), db: Session = Depends(get_db)):
+    m = obtener_propio(db, Movimiento, mov_id, user, "Movimiento no encontrado")
+    _revertir_stock(_producto_de(db, m, user), m)
+    db.delete(m)
+    db.commit()
+    return {"ok": True}
+
+
+# ====================== PRODUCTOS ======================
 @app.get("/api/productos")
-def listar_productos(request: Request, authorization: Optional[str] = Header(default=None), db: Session = Depends(get_db)):
-    u_id, u_email, _ = _resolver_usuario_peticion(request, authorization, db)
-    prods = _filtrar_query_por_usuario(db.query(Producto), Producto, u_id, u_email).order_by(Producto.id.desc()).all()
+def listar_productos(user: Usuario = Depends(usuario_actual), db: Session = Depends(get_db)):
+    prods = db.query(Producto).filter(es_propio(Producto, user)).order_by(Producto.id.desc()).all()
     return [{"id": p.id, "rubro": p.rubro, "nombre": p.nombre, "precio_venta": p.precio_venta, "precio_costo": p.precio_costo, "stock": p.stock} for p in prods]
 
+
 @app.post("/api/productos")
-def crear_producto(data: ProductoIn, request: Request, authorization: Optional[str] = Header(default=None), db: Session = Depends(get_db)):
-    u_id, u_email, _ = _resolver_usuario_peticion(request, authorization, db)
-    p = Producto(**data.model_dump())
-    if u_email:
-        p.usuario_email = u_email
-    if u_id is not None and str(u_id).isdigit():
-        p.user_id = int(u_id)
+def crear_producto(data: ProductoIn, user: Usuario = Depends(usuario_actual), db: Session = Depends(get_db)):
+    p = Producto(**data.model_dump(), usuario_email=user.email, user_id=user.id)
     db.add(p)
     db.commit()
     db.refresh(p)
     return {"id": p.id, "ok": True}
 
-def require_admin(authorization: Optional[str] = Header(default=None)):
-    if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(status_code=401, detail="No autenticado")
-    info = leer_token(authorization.split(" ", 1)[1])
-    if not info or info.get("rol") != "admin":
-        raise HTTPException(status_code=403, detail="Solo administradores")
-    return info
-
-class AdminUserCreate(BaseModel):
-    nombre: str
-    email: str
-    password: str
-    rol: str = "usuario"
-
-class AdminUserUpdate(BaseModel):
-    nombre: Optional[str] = None
-    email: Optional[str] = None
-    rol: Optional[str] = None
-    password: Optional[str] = None
-
-@app.get("/api/admin/usuarios")
-def admin_listar_usuarios(admin: dict = Depends(require_admin), db: Session = Depends(get_db)):
-    users = db.query(Usuario).order_by(Usuario.id.asc()).all()
-    return [
-        {
-            "id": u.id, "nombre": u.nombre, "email": u.email, "rol": u.rol,
-            "creado_en": u.creado_en.isoformat() if u.creado_en else None
-        } for u in users
-    ]
-
-@app.post("/api/admin/usuarios")
-def admin_crear_usuario(data: AdminUserCreate, admin: dict = Depends(require_admin), db: Session = Depends(get_db)):
-    email = data.email.strip().lower()
-    if not email or not data.password or not data.nombre.strip():
-        raise HTTPException(status_code=400, detail="Completa nombre, correo y contraseña")
-    if db.query(Usuario).filter(Usuario.email == email).first():
-        raise HTTPException(status_code=400, detail="Ese correo ya está registrado")
-    rol = "admin" if data.rol == "admin" else "usuario"
-    u = Usuario(nombre=data.nombre.strip(), email=email, password_hash=hash_password(data.password), rol=rol)
-    db.add(u)
-    db.commit()
-    db.refresh(u)
-    return {"id": u.id, "ok": True}
-
-@app.patch("/api/admin/usuarios/{user_id}")
-def admin_actualizar_usuario(user_id: int, data: AdminUserUpdate, admin: dict = Depends(require_admin), db: Session = Depends(get_db)):
-    u = db.query(Usuario).filter(Usuario.id == user_id).first()
-    if not u:
-        raise HTTPException(status_code=404, detail="Usuario no encontrado")
-    if data.nombre is not None and data.nombre.strip():
-        u.nombre = data.nombre.strip()
-    if data.email is not None and data.email.strip():
-        nuevo_email = data.email.strip().lower()
-        if nuevo_email != u.email:
-            existe = db.query(Usuario).filter(Usuario.email == nuevo_email, Usuario.id != user_id).first()
-            if existe:
-                raise HTTPException(status_code=400, detail="Ese correo ya está registrado")
-            u.email = nuevo_email
-    if data.rol in ("admin", "usuario"):
-        if u.email == "miki@miki.com" and data.rol != "admin":
-            raise HTTPException(status_code=400, detail="No se puede quitar rol admin al administrador principal")
-        u.rol = data.rol
-    if data.password and data.password.strip():
-        u.password_hash = hash_password(data.password.strip())
-    db.commit()
-    db.refresh(u)
-    return {"ok": True, "usuario": {"id": u.id, "nombre": u.nombre, "email": u.email, "rol": u.rol}}
-
-@app.delete("/api/admin/usuarios/{user_id}")
-def admin_eliminar_usuario(user_id: int, admin: dict = Depends(require_admin), db: Session = Depends(get_db)):
-    u = db.query(Usuario).filter(Usuario.id == user_id).first()
-    if not u:
-        raise HTTPException(status_code=404, detail="Usuario no encontrado")
-    if u.id == admin["id"] or u.email == "miki@miki.com":
-        raise HTTPException(status_code=400, detail="No puedes eliminar tu propia cuenta de administrador")
-    db.delete(u)
-    db.commit()
-    return {"ok": True}
-
-class ProductoUpdate(BaseModel):
-    rubro: Optional[str] = None
-    nombre: Optional[str] = None
-    precio_venta: Optional[float] = None
-    precio_costo: Optional[float] = None
-    stock: Optional[int] = None
-
-class MovimientoUpdate(BaseModel):
-    rubro: Optional[str] = None
-    tipo: Optional[str] = None
-    concepto: Optional[str] = None
-    monto: Optional[float] = None
-    metodo_pago: Optional[str] = None
-    pagado: Optional[bool] = None
-    cliente: Optional[str] = None
-    cantidad: Optional[int] = None
 
 @app.patch("/api/productos/{prod_id}")
-def editar_producto(prod_id: int, data: ProductoUpdate, db: Session = Depends(get_db)):
-    p = db.query(Producto).filter(Producto.id == prod_id).first()
-    if not p:
-        raise HTTPException(status_code=404, detail="Producto no encontrado")
-    for k, v in data.model_dump(exclude_unset=True).items():
+def editar_producto(prod_id: int, data: ProductoUpdate, user: Usuario = Depends(usuario_actual), db: Session = Depends(get_db)):
+    p = obtener_propio(db, Producto, prod_id, user, "Producto no encontrado")
+    for k, v in cambios_validos(data).items():
         setattr(p, k, v)
     db.commit()
     return {"ok": True}
 
+
 @app.delete("/api/productos/{prod_id}")
-def borrar_producto(prod_id: int, db: Session = Depends(get_db)):
-    p = db.query(Producto).filter(Producto.id == prod_id).first()
-    if not p:
-        raise HTTPException(status_code=404, detail="Producto no encontrado")
+def borrar_producto(prod_id: int, user: Usuario = Depends(usuario_actual), db: Session = Depends(get_db)):
+    p = obtener_propio(db, Producto, prod_id, user, "Producto no encontrado")
+    # Los movimientos conservan su historia pero dejan de apuntar a un id que SQLite puede reutilizar
+    db.query(Movimiento).filter(Movimiento.producto_id == prod_id).update(
+        {"producto_id": None, "stock_aplicado": None}, synchronize_session=False)
     db.delete(p)
     db.commit()
     return {"ok": True}
 
-@app.patch("/api/movimientos/{mov_id}")
-def editar_movimiento(mov_id: int, data: MovimientoUpdate, db: Session = Depends(get_db)):
-    m = db.query(Movimiento).filter(Movimiento.id == mov_id).first()
-    if not m:
-        raise HTTPException(status_code=404, detail="Movimiento no encontrado")
-    for k, v in data.model_dump(exclude_unset=True).items():
-        setattr(m, k, v)
+
+# ====================== TIENDA VIRTUAL (pública, solo lectura) ======================
+@app.get("/api/tienda-codigo")
+def codigo_tienda(user: Usuario = Depends(usuario_actual), db: Session = Depends(get_db)):
+    """Código que va en el link de la tienda e identifica de quién es el catálogo."""
+    if not user.tienda_codigo:
+        user.tienda_codigo = secrets.token_urlsafe(8)
+        db.commit()
+    return {"codigo": user.tienda_codigo}
+
+
+@app.get("/api/tienda/{codigo}")
+def catalogo_tienda(codigo: str, db: Session = Depends(get_db)):
+    user = db.query(Usuario).filter(Usuario.tienda_codigo == codigo).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Tienda no encontrada")
+    prods = db.query(Producto).filter(es_propio(Producto, user)).order_by(Producto.nombre.asc()).all()
+    # Sin precio de costo: es información privada del negocio
+    return [{"id": p.id, "rubro": p.rubro, "nombre": p.nombre, "precio_venta": p.precio_venta, "stock": p.stock} for p in prods]
+
+
+# ====================== ADMINISTRACIÓN ======================
+@app.get("/api/admin/usuarios")
+def admin_listar_usuarios(admin: Usuario = Depends(require_admin), db: Session = Depends(get_db)):
+    users = db.query(Usuario).order_by(Usuario.id.asc()).all()
+    return [{**datos_usuario(u), "principal": u.email == ADMIN_EMAIL, "creado_en": fecha_iso(u.creado_en)} for u in users]
+
+
+@app.post("/api/admin/usuarios")
+def admin_crear_usuario(data: AdminUserCreate, admin: Usuario = Depends(require_admin), db: Session = Depends(get_db)):
+    u = _crear_usuario(db, data.nombre, data.email, data.password, "admin" if data.rol == "admin" else "usuario")
+    return {"id": u.id, "ok": True}
+
+
+def _quedaria_sin_admin(db: Session, u: Usuario) -> bool:
+    return u.rol == "admin" and db.query(func.count(Usuario.id)).filter(Usuario.rol == "admin", Usuario.id != u.id).scalar() == 0
+
+
+@app.patch("/api/admin/usuarios/{user_id}")
+def admin_actualizar_usuario(user_id: int, data: AdminUserUpdate, admin: Usuario = Depends(require_admin), db: Session = Depends(get_db)):
+    u = db.get(Usuario, user_id)
+    if not u:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    if data.rol in ("admin", "usuario") and data.rol != u.rol:
+        if u.email == ADMIN_EMAIL or _quedaria_sin_admin(db, u):
+            raise HTTPException(status_code=400, detail="No se puede quitar el rol al administrador principal")
+        u.rol = data.rol
+    if data.nombre is not None and data.nombre.strip():
+        u.nombre = data.nombre.strip()
+    if data.email is not None and data.email.strip():
+        nuevo_email = _validar_email(data.email)
+        if nuevo_email != u.email:
+            if db.query(Usuario).filter(Usuario.email == nuevo_email, Usuario.id != user_id).first():
+                raise HTTPException(status_code=400, detail="Ese correo ya está registrado")
+            # Los registros se vinculan por correo: acompañan el cambio para no perderse
+            for model in (Movimiento, Producto):
+                db.query(model).filter(model.usuario_email == u.email).update({"usuario_email": nuevo_email}, synchronize_session=False)
+            u.email = nuevo_email
+    if data.password:
+        u.password_hash = hash_password(_validar_password(data.password))
+    db.commit()
+    db.refresh(u)
+    resp = {"ok": True, "usuario": datos_usuario(u)}
+    if u.id == admin.id:
+        resp["token"] = crear_token(u)  # su sesión anterior dejó de valer si cambió la contraseña
+    return resp
+
+
+@app.delete("/api/admin/usuarios/{user_id}")
+def admin_eliminar_usuario(user_id: int, admin: Usuario = Depends(require_admin), db: Session = Depends(get_db)):
+    u = db.get(Usuario, user_id)
+    if not u:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    if u.id == admin.id or u.email == ADMIN_EMAIL:
+        raise HTTPException(status_code=400, detail="No puedes eliminar tu propia cuenta ni la del administrador principal")
+    # SQLite puede reutilizar el id: se desvincula para que otra cuenta nunca herede estos datos
+    for model in (Movimiento, Producto):
+        db.query(model).filter(model.user_id == u.id).update(
+            {"usuario_email": func.coalesce(model.usuario_email, u.email), "user_id": None}, synchronize_session=False)
+    db.delete(u)
     db.commit()
     return {"ok": True}
 
-@app.delete("/api/movimientos/{mov_id}")
-def borrar_movimiento(mov_id: int, db: Session = Depends(get_db)):
-    m = db.query(Movimiento).filter(Movimiento.id == mov_id).first()
-    if not m:
-        raise HTTPException(status_code=404, detail="Movimiento no encontrado")
-    db.delete(m)
+
+@app.post("/api/admin/cambiar-password")
+def admin_cambiar_password(data: CambiarPasswordIn, admin: Usuario = Depends(require_admin), db: Session = Depends(get_db)):
+    """Cambia la contraseña del usuario indicado en `email` o, si no se indica, la propia."""
+    email = (data.email or "").strip().lower()
+    u = db.query(Usuario).filter(Usuario.email == email).first() if email else admin
+    if not u:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    u.password_hash = hash_password(_validar_password(data.password))
     db.commit()
-    return {"ok": True}
+    db.refresh(u)
+    resp = {"ok": True, "mensaje": f"Contraseña de {u.email} actualizada"}
+    if u.id == admin.id:
+        resp["token"] = crear_token(u)
+    return resp
 
-import urllib.request
-import urllib.parse
-import re
 
-@app.get("/api/ruc/consultar")
-def consultar_ruc_py(q: str):
-    import json
-    q_clean = re.sub(r"[^0-9A-Za-z\-]", "", (q or "").strip())
-    if not q_clean:
-        raise HTTPException(status_code=400, detail="RUC o CI vacío")
+@app.post("/api/admin/borrar-datos-usuarios")
+def admin_borrar_datos(admin: Usuario = Depends(require_admin), db: Session = Depends(get_db)):
+    db.query(Movimiento).delete()
+    db.query(Producto).delete()
+    db.commit()
+    return {"ok": True, "mensaje": "Todos los datos de usuarios fueron eliminados"}
 
-    partes = q_clean.split("-")
-    base_num = re.sub(r"\D", "", partes[0])
-    dv_ingresado = partes[1] if len(partes) > 1 else None
 
-    if not base_num:
-        raise HTTPException(status_code=400, detail="Número de documento inválido")
+# ====================== RUC (PARAGUAY) ======================
+def calcular_dv_set(numero: str) -> str:
+    """Dígito verificador oficial de la SET (módulo 11)."""
+    total, k = 0, 2
+    for ch in reversed(numero):
+        if k > 11:
+            k = 2
+        total += int(ch) * k
+        k += 1
+    resto = total % 11
+    return str(11 - resto) if resto > 1 else "0"
 
-    # Cálculo oficial Dígito Verificador SET Paraguay (Módulo 11)
-    def calcular_dv_set(numero: str) -> str:
-        total = 0
-        k = 2
-        for ch in reversed(numero):
-            if k > 11:
-                k = 2
-            total += int(ch) * k
-            k += 1
-        resto = total % 11
-        return str(11 - resto) if resto > 1 else "0"
 
-    dv_calculado = calcular_dv_set(base_num)
-    ruc_completo = f"{base_num}-{dv_calculado}"
+def _items_turuc(data) -> list:
+    if isinstance(data, list):
+        return data
+    if not isinstance(data, dict):
+        return []
+    interno = data.get("data")
+    if isinstance(interno, dict):
+        if isinstance(interno.get("contribuyentes"), list):
+            return interno["contribuyentes"]
+        return [interno]
+    if isinstance(interno, list):
+        return interno
+    return [data]
 
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-        "Accept": "application/json, text/plain, */*",
-    }
 
-    # 1) Consultar API pública de TuRUC Paraguay (datos abiertos SET)
-    api_urls = [
-        f"https://turuc.com.py/api/contribuyente/search?search={urllib.parse.quote(base_num)}",
-        f"https://turuc.com.py/api/contribuyente?ruc={urllib.parse.quote(base_num)}",
-    ]
-    for url in api_urls:
+def _buscar_contribuyente(base_num: str) -> Optional[dict]:
+    q = urllib.parse.quote(base_num)
+    for url in (
+        f"https://turuc.com.py/api/contribuyente/search?search={q}",
+        f"https://turuc.com.py/api/contribuyente?ruc={q}",
+    ):
         try:
-            req = urllib.request.Request(url, headers=headers)
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=6) as resp:
-                raw = resp.read().decode("utf-8", errors="ignore")
-                data = json.loads(raw)
-                items = []
-                if isinstance(data, dict):
-                    if isinstance(data.get("data"), dict) and isinstance(data["data"].get("contribuyentes"), list):
-                        items = data["data"]["contribuyentes"]
-                    elif isinstance(data.get("data"), list):
-                        items = data["data"]
-                    elif data.get("razonSocial") or data.get("nombre"):
-                        items = [data]
-                elif isinstance(data, list):
-                    items = data
-
-                for it in items:
-                    ruc_it = str(it.get("ruc") or it.get("documento") or "")
-                    if base_num in ruc_it:
-                        dv_it = str(it.get("dv") if it.get("dv") is not None else dv_calculado)
-                        nombre_it = (it.get("razonSocial") or it.get("nombre") or "").strip()
-                        estado_it = (it.get("estado") or "ACTIVO").strip()
-                        ruc_fmt = ruc_it if "-" in ruc_it else f"{base_num}-{dv_it}"
-                        if nombre_it:
-                            return {
-                                "encontrado": True,
-                                "ruc": ruc_fmt,
-                                "dv_valido": (dv_ingresado is None or dv_ingresado == dv_it),
-                                "nombre": nombre_it,
-                                "estado": estado_it,
-                                "fuente": "SET / TuRUC"
-                            }
+                items = _items_turuc(json.loads(resp.read().decode("utf-8", errors="ignore")))
         except Exception:
             continue
+        for it in items:
+            if not isinstance(it, dict):
+                continue
+            # Coincidencia exacta: "1234" no debe traer los datos de "51234"
+            doc = re.sub(r"[^0-9\-]", "", str(it.get("ruc") or it.get("documento") or it.get("doc") or ""))
+            nombre = str(it.get("razonSocial") or it.get("nombre") or "").strip()
+            if doc.split("-")[0] == base_num and nombre:
+                return {
+                    "nombre": nombre,
+                    "estado": str(it.get("estado") or "ACTIVO").strip(),
+                    "direccion": str(it.get("direccion") or it.get("domicilio") or "").strip(),
+                }
+    return None
 
-    # 2) Si los servicios externos bloquean bots, devolver validación matemática oficial SET del RUC/DV
-    dv_ok = (dv_ingresado is None or dv_ingresado == dv_calculado)
+
+@app.get("/api/ruc/consultar")
+def consultar_ruc(q: str):
+    partes = re.sub(r"[^0-9A-Za-z\-]", "", q or "").split("-")
+    base_num = re.sub(r"[^0-9]", "", partes[0])
+    dv_ingresado = partes[1] if len(partes) > 1 and partes[1] else None
+    if not base_num or len(base_num) > 12:
+        raise HTTPException(status_code=400, detail="Número de documento inválido")
+
+    dv = calcular_dv_set(base_num)
+    ruc = f"{base_num}-{dv}"
+    dv_ok = dv_ingresado is None or dv_ingresado == dv
+    dato = _buscar_contribuyente(base_num)
+    if dato:
+        return {"encontrado": True, "ruc": ruc, "dv_valido": dv_ok, **dato, "fuente": "SET / TuRUC"}
+    # Sin respuesta del padrón: se devuelve al menos la validación matemática del DV
     return {
-        "encontrado": True,
-        "solo_dv": True,
-        "ruc": ruc_completo,
-        "dv_valido": dv_ok,
-        "nombre": "",
-        "estado": f"DV SET válido ({ruc_completo})" if dv_ok else f"DV incorrecto (corresponde {ruc_completo})",
+        "encontrado": True, "solo_dv": True, "ruc": ruc, "dv_valido": dv_ok, "nombre": "", "direccion": "",
+        "estado": f"DV válido ({ruc})" if dv_ok else f"DV incorrecto: corresponde {ruc}",
         "fuente": "Cálculo SET"
     }
 
-# --- COTIZACIÓN MAXICAMBIOS ---
-import json as _mc_json
-import os as _mc_os
-import time as _mc_time
-import re as _mc_re
-import html as _mc_html
-import urllib.request as _mc_req
-import urllib.parse as _mc_parse
 
-_MC_CACHE = {"ts": 0, "data": None}
-_MC_BACKUP_FILE = "/app/data/maxicambios_ultimo.json"
+@app.get("/api/ruc/{ruc_ci}")
+def consultar_ruc_simple(ruc_ci: str):
+    d = consultar_ruc(ruc_ci)
+    return {"ok": bool(d["nombre"]), "nombre": d["nombre"], "direccion": d["direccion"]}
+
+
+# ====================== COTIZACIÓN MAXICAMBIOS ======================
+_MC_CACHE = {"ts": 0, "data": None, "fallo": 0}
+_MC_BACKUP_FILE = os.path.join(DATA_DIR, "maxicambios_ultimo.json")
 
 def _cargar_respaldo_mc():
     try:
-        if _mc_os.path.exists(_MC_BACKUP_FILE):
+        if os.path.exists(_MC_BACKUP_FILE):
             with open(_MC_BACKUP_FILE, "r", encoding="utf-8") as fh:
-                d = _mc_json.load(fh)
+                d = json.load(fh)
                 if isinstance(d, dict) and d.get("monedas"):
                     return d
     except Exception:
@@ -574,22 +775,22 @@ def _cargar_respaldo_mc():
 
 def _guardar_respaldo_mc(payload: dict):
     try:
-        _mc_os.makedirs(_mc_os.path.dirname(_MC_BACKUP_FILE), exist_ok=True)
+        os.makedirs(os.path.dirname(_MC_BACKUP_FILE), exist_ok=True)
         with open(_MC_BACKUP_FILE, "w", encoding="utf-8") as fh:
-            _mc_json.dump(payload, fh, ensure_ascii=False, indent=2)
+            json.dump(payload, fh, ensure_ascii=False, indent=2)
     except Exception:
         pass
 
 def _limpiar_txt_mc(s: str) -> str:
-    txt = _mc_re.sub(r"<[^>]+>", " ", s)
-    return _mc_html.unescape(_mc_re.sub(r"\s+", " ", txt)).strip()
+    txt = re.sub(r"<[^>]+>", " ", s)
+    return html_lib.unescape(re.sub(r"\s+", " ", txt)).strip()
 
 def _parse_maxicambios_html(raw_html: str):
     actualizado_txt = ""
-    m_act = _mc_re.search(
+    m_act = re.search(
         r"(?:[ÚU]ltima\s+actualizaci[oó]n|Actualizado|Cotizaciones\s+del\s+d[ií]a)[^0-9A-Za-z]{0,30}([^<\n]{4,45})",
         raw_html,
-        flags=_mc_re.I,
+        flags=re.I,
     )
     if m_act:
         actualizado_txt = _limpiar_txt_mc(m_act.group(1))
@@ -597,11 +798,11 @@ def _parse_maxicambios_html(raw_html: str):
     monedas = []
     vistas = set()
 
-    rows = _mc_re.findall(r"<tr[^>]*>(.*?)</tr>", raw_html, flags=_mc_re.I | _mc_re.S)
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", raw_html, flags=re.I | re.S)
     for tr in rows:
         cols = [
             _limpiar_txt_mc(c)
-            for c in _mc_re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, flags=_mc_re.I | _mc_re.S)
+            for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, flags=re.I | re.S)
         ]
         cols = [c for c in cols if c]
         if len(cols) < 2:
@@ -613,7 +814,7 @@ def _parse_maxicambios_html(raw_html: str):
         nums = [
             c
             for c in cols
-            if _mc_re.search(
+            if re.search(
                 r"(?<!\w)\d{1,4}(?:\.\d{3})*(?:,\d+)?(?!\w)|(?<!\w)\d+(?:\.\d+)?(?!\w)",
                 c,
             )
@@ -634,10 +835,10 @@ def _parse_maxicambios_html(raw_html: str):
                 })
 
     if not monedas:
-        bloques = _mc_re.findall(
+        bloques = re.findall(
             r"(D[Oó]lar|Peso\s*Ar(?:gentino)?|Real|Peso\s*Uy|Euro|Libra|Yen|Franco|Sol)[^\d]{0,120}?(\d[\d.,]*)[^\d]{1,40}?(\d[\d.,]*)",
             raw_html,
-            flags=_mc_re.I | _mc_re.S,
+            flags=re.I | re.S,
         )
         for mon, comp, vent in bloques:
             mon_clean = _limpiar_txt_mc(mon).upper()
@@ -655,7 +856,7 @@ def _parse_maxicambios_html(raw_html: str):
     return actualizado_txt, monedas
 
 def _fetch_html_mc(url: str) -> str:
-    req = _mc_req.Request(
+    req = urllib.request.Request(
         url,
         headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
@@ -663,13 +864,13 @@ def _fetch_html_mc(url: str) -> str:
             "Accept-Language": "es-PY,es;q=0.9",
         },
     )
-    with _mc_req.urlopen(req, timeout=12) as resp:
+    with urllib.request.urlopen(req, timeout=12) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
 @app.get("/api/cotizacion/bcp")
 @app.get("/api/cotizacion/maxicambios")
 def obtener_cotizacion_maxicambios(forzar: bool = False):
-    ahora = _mc_time.time()
+    ahora = time.time()
     if not forzar and _MC_CACHE["data"] and (ahora - _MC_CACHE["ts"] < 900):
         return _MC_CACHE["data"]
 
@@ -678,12 +879,15 @@ def obtener_cotizacion_maxicambios(forzar: bool = False):
     monedas = []
 
     try:
+        if ahora - _MC_CACHE["fallo"] < 60:
+            raise RuntimeError("MaxiCambios no respondió hace menos de un minuto")
+        _MC_CACHE["fallo"] = ahora  # se limpia si esta consulta sale bien
         raw_main = _fetch_html_mc(base_url)
         actualizado_txt, monedas = _parse_maxicambios_html(raw_main)
 
         if not monedas:
-            for m_ifr in _mc_re.findall(r"<iframe[^>]+src=[\"\x27]([^\"\x27]+)[\"\x27]", raw_main, flags=_mc_re.I):
-                ifr_url = _mc_parse.urljoin(base_url, m_ifr)
+            for m_ifr in re.findall(r"<iframe[^>]+src=[\"\x27]([^\"\x27]+)[\"\x27]", raw_main, flags=re.I):
+                ifr_url = urllib.parse.urljoin(base_url, m_ifr)
                 if "maxicambios.com.py" in ifr_url:
                     raw_ifr = _fetch_html_mc(ifr_url)
                     act_ifr, mon_ifr = _parse_maxicambios_html(raw_ifr)
@@ -702,6 +906,7 @@ def obtener_cotizacion_maxicambios(forzar: bool = False):
                 "monedas": monedas,
             }
             _MC_CACHE["ts"] = ahora
+            _MC_CACHE["fallo"] = 0
             _MC_CACHE["data"] = payload
             _guardar_respaldo_mc(payload)
             return payload
@@ -734,67 +939,3 @@ def obtener_cotizacion_maxicambios(forzar: bool = False):
         "aviso": "No se pudo leer maxicambios.com.py ni hay respaldo previo",
         "monedas": [],
     }
-
-
-
-@app.get("/api/ruc/{ruc_ci}")
-def consultar_ruc_paraguay(ruc_ci: str):
-    import json, re, urllib.request
-    limpio = re.sub(r'[^0-9a-zA-Z-]', '', ruc_ci or '').strip()
-    if not limpio:
-        return {"ok": False, "nombre": ""}
-    urls = [
-        f"https://turuc.com.py/api/contribuyente/{limpio}",
-        f"https://ruc.com.py/api/ruc/{limpio}"
-    ]
-    for u in urls:
-        try:
-            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=6) as resp:
-                raw = resp.read().decode("utf-8", errors="ignore")
-                data = json.loads(raw) if raw.strip().startswith("{") else {}
-                d = data.get("data") or data.get("contribuyente") or data
-                if isinstance(d, dict):
-                    nombre = (
-                        d.get("razonSocial") or d.get("razon_social") or
-                        d.get("nombreRazonSocial") or d.get("nombre") or
-                        d.get("nombreComercial") or d.get("nombre_comercial") or ""
-                    ).strip()
-                    direccion = (d.get("direccion") or d.get("domicilio") or d.get("direccionFiscal") or "").strip()
-                    if nombre:
-                        return {"ok": True, "nombre": nombre, "direccion": direccion, "raw": d}
-        except Exception:
-            continue
-    return {"ok": False, "nombre": ""}
-
-
-@app.post("/api/admin/cambiar-password")
-def admin_cambiar_password(payload: dict, request: Request, authorization: Optional[str] = Header(default=None), db: Session = Depends(get_db)):
-    u_id, u_email, u_rol = _resolver_usuario_peticion(request, authorization, db)
-    if not u_email or (u_rol not in ("admin", "administrador")):
-        return JSONResponse(status_code=403, content={"detail": "Solo el administrador puede cambiar la contraseña"})
-    nueva = (payload or {}).get("password") or (payload or {}).get("nueva_password") or ""
-    if len(str(nueva)) < 6:
-        return JSONResponse(status_code=400, content={"detail": "La contraseña debe tener al menos 6 caracteres"})
-    admin = db.query(Usuario).filter(Usuario.email == u_email).first()
-    if not admin:
-        return JSONResponse(status_code=404, content={"detail": "Usuario administrador no encontrado"})
-    admin.password_hash = hash_password(str(nueva))
-    db.commit()
-    return {"ok": True, "mensaje": "Contraseña del administrador actualizada"}
-
-
-@app.post("/api/admin/borrar-datos-usuarios")
-def admin_borrar_datos(request: Request, authorization: Optional[str] = Header(default=None), db: Session = Depends(get_db)):
-    u_id, u_email, u_rol = _resolver_usuario_peticion(request, authorization, db)
-    if not u_email or (u_rol not in ("admin", "administrador")):
-        return JSONResponse(status_code=403, content={"detail": "Solo el administrador puede borrar datos"})
-    try:
-        db.query(Movimiento).delete()
-        db.query(Producto).delete()
-        db.commit()
-        return {"ok": True, "mensaje": "Todos los datos de usuarios fueron eliminados"}
-    except Exception as e:
-        db.rollback()
-        return JSONResponse(status_code=500, content={"detail": f"Error al borrar datos: {e}"})
-
