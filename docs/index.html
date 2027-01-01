@@ -657,7 +657,7 @@
 
   <script>
     /* ====================== CONFIG ====================== */
-    const API = 'https://treinta.duckdns.org/api';
+    const API = "https://treinta.duckdns.org/api";
     const C_VENTA = '#0d9488', C_GASTO = '#e11d48';
     const RUBROS = {
       'Productos': { nombre: 'Productos', corto: 'Productos', emoji: 'ðŸ“¦', bg: 'bg-indigo-100', card: 'bg-indigo-900' },
@@ -2465,7 +2465,7 @@
 
     try {
       const headers = (typeof authHeaders === 'function') ? authHeaders() : {};
-      const res = await fetch('/api/ruc/consultar?q=' + encodeURIComponent(limpio), { headers });
+      const res = await fetch("https://treinta.duckdns.org/api/ruc/consultar?q=' + encodeURIComponent(limpio), { headers });
       const data = await res.json();
       if (res.ok && data && data.encontrado) {
         if (data.ruc) rucEl.value = data.ruc;
