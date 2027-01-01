@@ -1,0 +1,67 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ===== Backups (NO subir) =====
+*.bak
+*.bak.*
+*.bak.*.*
+*.orig
+*.old
+*.save
+*~
+*.swp
+*.tmp
+
+# ===== Base de datos y datos locales (NO subir) =====
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/*.sqlite3
+data/*.json
+!data/.gitkeep
+
+# ===== Variables de entorno y secretos (NO subir) =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets*
+credentials*
+
+# ===== SSH keys (NO subir) =====
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.ppk
+conciliachain*
+
+# ===== Logs (NO subir) =====
+*.log
+logs/
+*.out
+
+# ===== Archivos huérfanos en la raíz =====
+/index.html
+/logo-mitreinta.jpg
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.sublime-*
+*~
