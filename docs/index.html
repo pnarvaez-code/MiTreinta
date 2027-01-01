@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MiTreinta" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><rect x='16' y='16' width='68' height='68' rx='16' fill='%23FBBF24'/><text x='50' y='63' font-size='42' font-weight='900' text-anchor='middle' fill='%230f172a' font-family='sans-serif'>MT</text></svg>" />
-  <title>MiTreinta â€” GestiÃ³n de Negocio</title>
+  <title>MiTreinta — Gestión de Negocio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -47,12 +47,12 @@
       <div class="logo-iniciales w-10 h-10 rounded-xl bg-marca text-slate-900 grid place-items-center font-black">MT</div>
       <div>
         <p class="nombre-negocio font-extrabold leading-tight">MiTreinta</p>
-        <p class="text-[11px] text-slate-400">GestiÃ³n de Negocio</p>
+        <p class="text-[11px] text-slate-400">Gestión de Negocio</p>
       </div>
     </div>
     <button onclick="abrirEditorDetalleMov(typeof m !== 'undefined' && m && m.id !== undefined ? m.id : (typeof id !== 'undefined' ? id : 0));" class="mx-4 mt-4 bg-marca text-slate-900 font-extrabold rounded-xl py-3">+ Registrar movimiento</button>
     <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-0.5 text-sm font-semibold"></nav>
-    <p class="px-5 py-3 text-[11px] text-slate-500">VersiÃ³n 2.0</p>
+    <p class="px-5 py-3 text-[11px] text-slate-500">Versión 2.0</p>
   </aside>
 
   <!-- ================= HEADER ================= -->
@@ -73,7 +73,7 @@
           <span id="estado-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           <span id="estado-txt">Conectado</span>
         </span>
-        <button type="button" onclick="abrirCotizacionBCP()" class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-sm transition shrink-0">ðŸ’± MaxiCambios</button>
+        <button type="button" onclick="abrirCotizacionBCP()" class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-sm transition shrink-0">💱 MaxiCambios</button>
           <button id="btn-logout" onclick="cerrarSesion()" class="hidden text-[11px] font-bold bg-rose-600/90 hover:bg-rose-600 px-2.5 py-1 rounded-full">Salir</button><button onclick="cargarTodo(true)" aria-label="Actualizar" class="w-8 h-8 grid place-items-center rounded-full bg-white/10 active:bg-white/20">
           <svg id="ico-refresh" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v6h6M20 20v-6h-6M5.5 15a7 7 0 0 0 12.3 2.2M18.5 9A7 7 0 0 0 6.2 6.8"/></svg>
         </button>
@@ -90,31 +90,31 @@
       <div class="space-y-4">
         <div id="bloque-periodo" class="flex gap-1.5 overflow-x-auto no-scrollbar">
           <button data-periodo="hoy" class="chip-periodo">Hoy</button>
-          <button data-periodo="semana" class="chip-periodo">7 dÃ­as</button>
+          <button data-periodo="semana" class="chip-periodo">7 días</button>
           <button data-periodo="mes" class="chip-periodo">Este mes</button>
           <button data-periodo="todo" class="chip-periodo">Todo</button>
         </div>
 
         <div class="rounded-3xl bg-gradient-to-br from-marca to-amber-500 p-5 shadow-lg shadow-amber-500/20 text-slate-900">
           <div class="flex items-center justify-between">
-            <p class="text-xs font-bold uppercase tracking-wide opacity-75">Balance Â· <span id="lbl-periodo">Todo</span></p>
+            <p class="text-xs font-bold uppercase tracking-wide opacity-75">Balance · <span id="lbl-periodo">Todo</span></p>
             <button onclick="toggleOcultar()" class="text-xs font-bold bg-slate-900/10 rounded-full px-2.5 py-1" id="btn-ocultar">Ocultar</button>
           </div>
           <p id="utilidad" class="text-4xl font-black mt-1 tracking-tight">Gs. 0</p>
-          <p class="text-xs font-semibold opacity-70 mt-0.5">Ventas cobradas âˆ’ gastos</p>
+          <p class="text-xs font-semibold opacity-70 mt-0.5">Ventas cobradas − gastos</p>
           <div class="grid grid-cols-2 gap-2 mt-4">
             <div class="bg-white/70 rounded-2xl p-3">
-              <p class="text-[11px] font-semibold text-slate-600 flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-teal-600 text-white grid place-items-center text-[10px]">â†‘</span> Ventas</p>
+              <p class="text-[11px] font-semibold text-slate-600 flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-teal-600 text-white grid place-items-center text-[10px]">↑</span> Ventas</p>
               <p id="ingresos" class="text-base font-extrabold text-teal-700 mt-0.5">Gs. 0</p>
             </div>
             <div class="bg-white/70 rounded-2xl p-3">
-              <p class="text-[11px] font-semibold text-slate-600 flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-rose-600 text-white grid place-items-center text-[10px]">â†“</span> Gastos</p>
+              <p class="text-[11px] font-semibold text-slate-600 flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-rose-600 text-white grid place-items-center text-[10px]">↓</span> Gastos</p>
               <p id="egresos" class="text-base font-extrabold text-rose-700 mt-0.5">Gs. 0</p>
             </div>
           </div>
           <button onclick="mostrarTab('fiados')" class="w-full mt-2 bg-slate-900 text-white rounded-2xl px-3 py-2.5 flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-300">Por cobrar (fiados)</span>
-            <span class="flex items-center gap-1"><span id="por-cobrar" class="text-sm font-extrabold text-amber-300">Gs. 0</span><span class="text-slate-400">â€º</span></span>
+            <span class="flex items-center gap-1"><span id="por-cobrar" class="text-sm font-extrabold text-amber-300">Gs. 0</span><span class="text-slate-400">›</span></span>
           </button>
         </div>
 
@@ -123,7 +123,7 @@
             <span class="w-7 h-7 rounded-full bg-white/20 grid place-items-center text-lg leading-none">+</span> Nueva venta
           </button>
           <button onclick="abrirRegistro('gasto')" class="bg-rose-600 active:bg-rose-700 text-white rounded-2xl py-4 font-extrabold shadow-sm flex items-center justify-center gap-2">
-            <span class="w-7 h-7 rounded-full bg-white/20 grid place-items-center text-lg leading-none">âˆ’</span> Nuevo gasto
+            <span class="w-7 h-7 rounded-full bg-white/20 grid place-items-center text-lg leading-none">−</span> Nuevo gasto
           </button>
         </div>
 
@@ -137,16 +137,16 @@
         <div id="alertas-inicio" class="space-y-2"></div>
 
         <div class="grid grid-cols-4 gap-2">
-          <button onclick="nuevaCotizacion()" class="acceso"><span class="acceso-ico bg-blue-50">ðŸ§¾</span>Cotizar</button>
-          <button onclick="mostrarTab('clientes')" class="acceso"><span class="acceso-ico bg-amber-50">ðŸ‘¥</span>Clientes</button>
-          <button onclick="mostrarTab('reportes')" class="acceso"><span class="acceso-ico bg-violet-50">ðŸ“Š</span>Reportes</button>
-          <button onclick="mostrarTab('tienda')" class="acceso"><span class="acceso-ico bg-teal-50">ðŸª</span>Tienda</button>
+          <button onclick="nuevaCotizacion()" class="acceso"><span class="acceso-ico bg-blue-50">🧾</span>Cotizar</button>
+          <button onclick="mostrarTab('clientes')" class="acceso"><span class="acceso-ico bg-amber-50">👥</span>Clientes</button>
+          <button onclick="mostrarTab('reportes')" class="acceso"><span class="acceso-ico bg-violet-50">📊</span>Reportes</button>
+          <button onclick="mostrarTab('tienda')" class="acceso"><span class="acceso-ico bg-teal-50">🏪</span>Tienda</button>
         </div>
 
         <div class="bg-white rounded-3xl p-4 shadow-sm">
           <div class="flex items-center justify-between mb-1">
-            <h2 class="text-sm font-extrabold">Ãšltimos movimientos</h2>
-            <button onclick="mostrarTab('movs')" class="text-xs font-bold text-amber-600">Ver todos â€º</button>
+            <h2 class="text-sm font-extrabold">Últimos movimientos</h2>
+            <button onclick="mostrarTab('movs')" class="text-xs font-bold text-amber-600">Ver todos ›</button>
           </div>
           <ul id="lista-ultimos" class="divide-y divide-slate-100"></ul>
         </div>
@@ -157,13 +157,13 @@
     <!-- ================= MOVIMIENTOS ================= -->
     <section id="tab-movs" class="vista hidden space-y-3">
       <div class="relative">
-        <input id="buscar-mov" type="search" placeholder="Buscar concepto o clienteâ€¦" oninput="renderMovimientos()" class="buscador" />
+        <input id="buscar-mov" type="search" placeholder="Buscar concepto o cliente…" oninput="renderMovimientos()" class="buscador" />
         <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
       </div>
       <div id="chips-rubro-movs" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
       <div id="chips-tipo-movs" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
       <div id="resumen-filtro" class="grid grid-cols-2 gap-2"></div>
-      <p class="text-[11px] text-slate-400 px-1">TocÃ¡ un movimiento para ver el comprobante.</p>
+      <p class="text-[11px] text-slate-400 px-1">Tocá un movimiento para ver el comprobante.</p>
       <div id="lista-movimientos" class="space-y-3"></div>
     </section>
 
@@ -198,19 +198,19 @@
         </div>
         <div>
           <label class="lbl">Concepto</label>
-          <input id="concepto" type="text" placeholder="Ej: Venta de producto, servicio, alquilerâ€¦" class="campo" />
+          <input id="concepto" type="text" placeholder="Ej: Venta de producto, servicio, alquiler…" class="campo" />
           <div id="atajos-rapidos" class="flex flex-wrap gap-1.5 mt-2"></div>
         </div>
         <div class="flex items-center justify-between">
           <label class="lbl !mb-0">Cantidad</label>
           <div class="flex items-center bg-slate-100 rounded-2xl">
-            <button type="button" onclick="cambiarCantidad(-1)" class="w-10 h-10 text-xl font-bold text-slate-600">âˆ’</button>
+            <button type="button" onclick="cambiarCantidad(-1)" class="w-10 h-10 text-xl font-bold text-slate-600">−</button>
             <input id="cantidad" type="number" value="1" min="1" inputmode="numeric" oninput="actualizarTotal()" class="w-12 text-center font-extrabold bg-transparent outline-none" />
             <button type="button" onclick="cambiarCantidad(1)" class="w-10 h-10 text-xl font-bold text-slate-600">+</button>
           </div>
         </div>
         <div>
-          <label class="lbl">MÃ©todo de pago</label>
+          <label class="lbl">Método de pago</label>
           <div id="chips-metodo" class="grid grid-cols-3 gap-1.5"></div>
         </div>
         <div id="bloque-estado">
@@ -222,14 +222,14 @@
         </div>
         <div id="campo-cliente">
           <label class="lbl" id="lbl-cliente">Cliente <span class="font-normal text-slate-400">(opcional)</span></label>
-          <input id="cliente" type="text" list="lista-clientes" placeholder="Ej: Carlos GÃ³mez" class="campo" />
+          <input id="cliente" type="text" list="lista-clientes" placeholder="Ej: Carlos Gómez" class="campo" />
           <datalist id="lista-clientes"></datalist>
         </div>
       </div>
 
       
           <div class="mt-3">
-            <label class="lbl">Fecha de la operaciÃ³n (opcional Â· por defecto hoy)</label>
+            <label class="lbl">Fecha de la operación (opcional · por defecto hoy)</label>
             <input id="reg-fecha-op" type="datetime-local" class="campo text-sm bg-white" />
           </div>
 
@@ -240,7 +240,7 @@
     <section id="tab-stock" class="vista hidden space-y-3">
       <div id="resumen-stock" class="grid grid-cols-3 gap-2"></div>
       <div class="relative">
-        <input id="buscar-prod" type="search" placeholder="Buscar productoâ€¦" oninput="renderProductos()" class="buscador" />
+        <input id="buscar-prod" type="search" placeholder="Buscar producto…" oninput="renderProductos()" class="buscador" />
         <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
       </div>
       <div id="chips-rubro-stock" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
@@ -248,7 +248,7 @@
       <details id="form-producto" class="bg-white rounded-3xl shadow-sm group">
         <summary class="list-none cursor-pointer p-4 flex items-center justify-between">
           <span class="font-extrabold text-sm flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-marca grid place-items-center text-slate-900">+</span> Crear producto</span>
-          <span class="text-slate-400 group-open:rotate-180 transition">âŒ„</span>
+          <span class="text-slate-400 group-open:rotate-180 transition">⌄</span>
         </summary>
         <div class="px-4 pb-4 space-y-3">
           <div>
@@ -261,7 +261,7 @@
           </div>
           <div>
             <label class="lbl">Nombre</label>
-            <input id="prod-nombre" type="text" placeholder="Ej: Producto A / Servicio tÃ©cnico" class="campo" />
+            <input id="prod-nombre" type="text" placeholder="Ej: Producto A / Servicio técnico" class="campo" />
           </div>
           <div class="grid grid-cols-3 gap-2">
             <div><label class="lbl">Precio venta</label><input id="prod-venta" type="text" inputmode="numeric" placeholder="0" class="campo" /></div>
@@ -270,7 +270,7 @@
           </div>
           <p id="margen-preview" class="text-xs font-semibold text-slate-500"></p>
                     <div>
-            <label class="lbl">Imagen del producto (catÃ¡logo)</label>
+            <label class="lbl">Imagen del producto (catálogo)</label>
             <input id="prod-imagen" type="file" accept="image/*" onchange="previsualizarImagenProducto(this)" class="campo text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-amber-100 file:text-amber-950 hover:file:bg-amber-200" />
             <div id="prod-img-preview-box" class="hidden mt-2 flex items-center gap-3 bg-slate-50 p-2 rounded-2xl border border-slate-200">
               <img id="prod-img-preview" src="" alt="Vista previa" class="w-14 h-14 rounded-xl object-cover bg-white border border-slate-200 shrink-0" />
@@ -288,12 +288,12 @@
         <div id="catalogo-productos-visual" class="mb-3 px-2 pt-2">
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">CatÃ¡logo de productos</h3>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Catálogo de productos</h3>
               <span id="catalogo-prod-contador" class="text-[11px] font-bold text-slate-400"></span>
             </div>
             <button type="button" id="btn-exportar-catalogo-pdf" onclick="exportarCatalogoClientesPDF()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-extrabold transition flex items-center gap-1.5">
-              <span>ðŸ“„</span>
-              <span>CatÃ¡logo PDF</span>
+              <span>📄</span>
+              <span>Catálogo PDF</span>
             </button>
           </div>
           <div id="catalogo-productos-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
@@ -315,36 +315,36 @@
     <!-- ================= CLIENTES ================= -->
     <section id="tab-clientes" class="vista hidden space-y-3">
       <div class="relative">
-        <input id="buscar-cli" type="search" placeholder="Buscar clienteâ€¦" oninput="renderClientes()" class="buscador" />
+        <input id="buscar-cli" type="search" placeholder="Buscar cliente…" oninput="renderClientes()" class="buscador" />
         <svg class="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
       </div>
       <details id="form-cliente" class="bg-white rounded-3xl shadow-sm group">
         <summary class="list-none cursor-pointer p-4 flex items-center justify-between">
           <span class="font-extrabold text-sm flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-marca grid place-items-center">+</span> Crear cliente</span>
-          <span class="text-slate-400 group-open:rotate-180 transition">âŒ„</span>
+          <span class="text-slate-400 group-open:rotate-180 transition">⌄</span>
         </summary>
         <div class="px-4 pb-4 space-y-3">
           <div class="grid grid-cols-2 gap-2">
-            <div><label class="lbl">Nombre</label><input id="cli-nombre" type="text" placeholder="Ej: Carlos GÃ³mez" class="campo" /></div>
+            <div><label class="lbl">Nombre</label><input id="cli-nombre" type="text" placeholder="Ej: Carlos Gómez" class="campo" /></div>
             <div><label class="lbl">Celular</label><input id="cli-tel" type="tel" placeholder="0981 123 456" class="campo" /></div>
           </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <label class="lbl !mb-0">RUC / CÃ©dula de identidad</label>
+                <label class="lbl !mb-0">RUC / Cédula de identidad</label>
                 <button type="button" onclick="verificarNuevoCliRuc()" id="btn-verif-nuevo-ruc" class="text-[11px] font-extrabold text-amber-700 hover:underline">Verificar RUC / DV</button>
               </div>
               <input id="nuevo-cli-ruc" type="text" onblur="verificarNuevoCliRuc()" placeholder="Ej: 5082656 o 5082656-5" class="campo mt-1" />
               <p id="nuevo-ruc-msg" class="text-[11px] text-slate-500 mt-1 min-h-[16px]"></p>
             </div>
             <div>
-              <label class="lbl">Correo electrÃ³nico</label>
+              <label class="lbl">Correo electrónico</label>
               <input id="nuevo-cli-email" type="email" placeholder="cliente@correo.com" class="campo" />
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
             <div>
-              <label class="lbl">DirecciÃ³n</label>
+              <label class="lbl">Dirección</label>
               <input id="nuevo-cli-dir" type="text" placeholder="Barrio, calle, referencia..." class="campo" />
             </div>
             <div>
@@ -359,8 +359,8 @@
                 <label class="lbl">Banco / Entidad</label>
                 <select id="nuevo-cli-banco" onchange="actualizarPreviewBanco('nuevo-cli-banco', 'preview-nuevo-banco')" class="campo">
                 <option value="">Seleccionar entidad (Paraguay)...</option>
-              <optgroup label="ðŸ¦ Bancos">
-                <option value="Banco ItaÃº Paraguay">Banco ItaÃº Paraguay</option>
+              <optgroup label="🏦 Bancos">
+                <option value="Banco Itaú Paraguay">Banco Itaú Paraguay</option>
                 <option value="Banco Continental">Banco Continental</option>
                 <option value="Banco GNB Paraguay">Banco GNB Paraguay</option>
                 <option value="Banco Familiar">Banco Familiar</option>
@@ -372,20 +372,20 @@
                 <option value="Interfisa Banco">Interfisa Banco</option>
                 <option value="Solar Banco">Solar Banco</option>
               </optgroup>
-              <optgroup label="ðŸ’¼ Financieras">
+              <optgroup label="💼 Financieras">
                 <option value="Tu Financiera">Tu Financiera</option>
                 <option value="Financiera Finlatina">Financiera Finlatina</option>
               </optgroup>
-              <optgroup label="ðŸ¤ Cooperativas">
+              <optgroup label="🤝 Cooperativas">
                 <option value="Cooperativa Universitaria">Cooperativa Universitaria</option>
                 <option value="Cooperativa Medalla Milagrosa">Cooperativa Medalla Milagrosa</option>
                 <option value="Cooperativa Luque">Cooperativa Luque</option>
                 <option value="Cooperativa 8 de Marzo">Cooperativa 8 de Marzo</option>
-                <option value="Cooperativa CapiatÃ¡">Cooperativa CapiatÃ¡</option>
+                <option value="Cooperativa Capiatá">Cooperativa Capiatá</option>
                 <option value="Cooperativa San Lorenzo">Cooperativa San Lorenzo</option>
                 <option value="Cabal Cooperativa">Cabal Cooperativa</option>
               </optgroup>
-              <optgroup label="ðŸ“± Billeteras / SIPAP">
+              <optgroup label="📱 Billeteras / SIPAP">
                 <option value="Mango">Mango</option>
                 <option value="Tigo Money">Tigo Money</option>
                 <option value="Personal Pay">Personal Pay</option>
@@ -419,7 +419,7 @@
       <details id="form-proveedor" class="bg-white rounded-3xl shadow-sm group">
         <summary class="list-none cursor-pointer p-4 flex items-center justify-between">
           <span class="font-extrabold text-sm flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-marca grid place-items-center">+</span> Crear proveedor</span>
-          <span class="text-slate-400 group-open:rotate-180 transition">âŒ„</span>
+          <span class="text-slate-400 group-open:rotate-180 transition">⌄</span>
         </summary>
         <div class="px-4 pb-4 space-y-3">
           <div class="grid grid-cols-2 gap-2">
@@ -427,14 +427,14 @@
             <div><label class="lbl">Celular</label><input id="prov-tel" type="tel" placeholder="0981 123 456" class="campo" /></div>
           </div>
           <div>
-            <label class="lbl">QuÃ© te provee</label>
+            <label class="lbl">Qué te provee</label>
             <select id="prov-rubro" class="campo">
               <option value="Productos">Productos</option>
               <option value="Servicios">Servicios</option>
               <option value="Otros">Otros</option>
             </select>
           </div>
-          <div><label class="lbl">Notas</label><input id="prov-notas" type="text" placeholder="Ej: entrega martes, pedir con 2 dÃ­as" class="campo" /></div>
+          <div><label class="lbl">Notas</label><input id="prov-notas" type="text" placeholder="Ej: entrega martes, pedir con 2 días" class="campo" /></div>
           <button onclick="guardarProveedor()" class="w-full bg-slate-900 text-white font-extrabold py-3 rounded-2xl">Guardar proveedor</button>
         </div>
       </details>
@@ -444,7 +444,7 @@
     <!-- ================= COTIZACIONES ================= -->
     <section id="tab-cotizaciones" class="vista hidden space-y-3">
       <div id="cot-lista-wrap" class="space-y-3">
-        <button onclick="nuevaCotizacion()" class="w-full bg-marca text-slate-900 font-extrabold py-3.5 rounded-2xl shadow-sm">+ Nueva cotizaciÃ³n</button>
+        <button onclick="nuevaCotizacion()" class="w-full bg-marca text-slate-900 font-extrabold py-3.5 rounded-2xl shadow-sm">+ Nueva cotización</button>
         <div id="lista-cotizaciones" class="space-y-2 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3"></div>
       </div>
       <div id="cot-editor" class="hidden space-y-3 lg:max-w-xl">
@@ -462,16 +462,16 @@
             </div>
           </div>
           <div>
-            <label class="lbl">O agregar Ã­tem manual</label>
+            <label class="lbl">O agregar ítem manual</label>
             <div class="flex gap-2">
-              <input id="cot-man-nombre" type="text" placeholder="Ãtem" class="campo flex-1" />
+              <input id="cot-man-nombre" type="text" placeholder="Ítem" class="campo flex-1" />
               <input id="cot-man-precio" type="text" inputmode="numeric" placeholder="Precio" class="campo !w-28" />
               <button onclick="cotAgregarManual()" class="px-4 rounded-2xl bg-slate-900 text-white font-bold">+</button>
             </div>
             <select id="cot-rubro" class="campo mt-2 text-xs">
-              <option value="Productos">Ãtems manuales: Productos</option>
-              <option value="Servicios">Ãtems manuales: Servicios</option>
-              <option value="Otros">Ãtems manuales: Otros</option>
+              <option value="Productos">Ítems manuales: Productos</option>
+              <option value="Servicios">Ítems manuales: Servicios</option>
+              <option value="Otros">Ítems manuales: Otros</option>
             </select>
           </div>
         </div>
@@ -483,7 +483,7 @@
           </div>
         </div>
         <div class="bg-white rounded-3xl p-4 shadow-sm grid grid-cols-3 gap-2">
-          <div><label class="lbl">VÃ¡lida (dÃ­as)</label><input id="cot-validez" type="number" value="7" min="1" class="campo" /></div>
+          <div><label class="lbl">Válida (días)</label><input id="cot-validez" type="number" value="7" min="1" class="campo" /></div>
           <div class="col-span-2"><label class="lbl">Notas</label><input id="cot-notas" type="text" placeholder="Ej: incluye delivery" class="campo" /></div>
         </div>
         <div class="grid grid-cols-2 gap-2">
@@ -497,13 +497,13 @@
     <section id="tab-reportes" class="vista hidden space-y-3">
       <div class="flex items-center justify-between gap-2">
         <div id="chips-rep-periodo" class="flex-1 min-w-0 flex gap-1.5 overflow-x-auto no-scrollbar"></div>
-        <button onclick="exportarExcel()" id="btn-excel" class="shrink-0 bg-teal-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-full">â¬‡ Excel</button>
+        <button onclick="exportarExcel()" id="btn-excel" class="shrink-0 bg-teal-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-full">⬇ Excel</button>
       </div>
       <div id="rep-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-2"></div>
       <div class="lg:grid lg:grid-cols-2 lg:gap-3 space-y-3 lg:space-y-0">
         <div class="bg-white rounded-3xl p-4 shadow-sm lg:col-span-2">
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-sm font-extrabold">Ventas y gastos por dÃ­a</h3>
+            <h3 class="text-sm font-extrabold">Ventas y gastos por día</h3>
             <div class="flex gap-3 text-[11px] font-semibold text-slate-600">
               <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm" style="background:#0d9488"></span>Ventas</span>
               <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm" style="background:#e11d48"></span>Gastos</span>
@@ -512,18 +512,18 @@
           <div id="rep-chart-dias" class="relative"></div>
         </div>
         <div class="bg-white rounded-3xl p-4 shadow-sm"><h3 class="text-sm font-extrabold mb-3">Ganancia por negocio</h3><div id="rep-rubros" class="space-y-3"></div></div>
-        <div class="bg-white rounded-3xl p-4 shadow-sm"><h3 class="text-sm font-extrabold mb-3">Ventas por mÃ©todo de pago</h3><div id="rep-metodos" class="space-y-3"></div></div>
-        <div class="bg-white rounded-3xl p-4 shadow-sm"><h3 class="text-sm font-extrabold mb-3">Lo mÃ¡s vendido</h3><div id="rep-top" class="space-y-3"></div></div>
-        <div class="bg-white rounded-3xl p-4 shadow-sm"><h3 class="text-sm font-extrabold mb-3">En quÃ© se va la plata</h3><div id="rep-gastos" class="space-y-3"></div></div>
+        <div class="bg-white rounded-3xl p-4 shadow-sm"><h3 class="text-sm font-extrabold mb-3">Ventas por método de pago</h3><div id="rep-metodos" class="space-y-3"></div></div>
+        <div class="bg-white rounded-3xl p-4 shadow-sm"><h3 class="text-sm font-extrabold mb-3">Lo más vendido</h3><div id="rep-top" class="space-y-3"></div></div>
+        <div class="bg-white rounded-3xl p-4 shadow-sm"><h3 class="text-sm font-extrabold mb-3">En qué se va la plata</h3><div id="rep-gastos" class="space-y-3"></div></div>
       </div>
     </section>
 
     <!-- ================= TIENDA ================= -->
     <section id="tab-tienda" class="vista hidden space-y-3 lg:max-w-xl">
       <div class="rounded-3xl bg-gradient-to-br from-teal-600 to-teal-800 text-white p-5">
-        <p class="text-3xl">ðŸª</p>
+        <p class="text-3xl">🏪</p>
         <h2 class="text-xl font-black mt-1">Tu tienda virtual</h2>
-        <p class="text-sm text-teal-50 mt-1">Un catÃ¡logo con tus productos del inventario. Tus clientes eligen y te mandan el pedido directo a tu WhatsApp.</p>
+        <p class="text-sm text-teal-50 mt-1">Un catálogo con tus productos del inventario. Tus clientes eligen y te mandan el pedido directo a tu WhatsApp.</p>
       </div>
       <div id="tienda-aviso"></div>
       <div class="bg-white rounded-3xl p-4 shadow-sm space-y-3">
@@ -557,7 +557,7 @@
       </div>
       <div class="bg-white rounded-3xl p-4 shadow-sm space-y-2">
         <h3 class="font-extrabold text-sm">Instalar como app</h3>
-        <p class="text-xs text-slate-500">En el celular: menÃº del navegador (â‹®) â†’ <b>Agregar a pantalla principal</b>. Se abre como una app normal.</p>
+        <p class="text-xs text-slate-500">En el celular: menú del navegador (⋮) → <b>Agregar a pantalla principal</b>. Se abre como una app normal.</p>
         <p class="text-xs text-slate-500">Clientes, proveedores, cotizaciones y ajustes se guardan en este dispositivo.</p>
       </div>
     </section>
@@ -568,11 +568,11 @@
       <details id="form-usuario-admin" class="bg-white rounded-3xl shadow-sm group">
         <summary class="list-none cursor-pointer p-4 flex items-center justify-between">
           <span class="font-extrabold text-sm flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-marca grid place-items-center text-slate-900">+</span> Crear usuario</span>
-          <span class="text-slate-400 group-open:rotate-180 transition">âŒ„</span>
+          <span class="text-slate-400 group-open:rotate-180 transition">⌄</span>
         </summary>
         <div class="px-4 pb-4 space-y-3">
           <div class="grid grid-cols-2 gap-2">
-            <div><label class="lbl">Nombre</label><input id="adm-nombre" type="text" placeholder="Ej: Juan PÃ©rez" class="campo" /></div>
+            <div><label class="lbl">Nombre</label><input id="adm-nombre" type="text" placeholder="Ej: Juan Pérez" class="campo" /></div>
             <div><label class="lbl">Rol</label>
               <select id="adm-rol" class="campo">
                 <option value="usuario">Usuario (Operador)</option>
@@ -583,7 +583,7 @@
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div><label class="lbl">Correo</label><input id="adm-email" type="email" placeholder="juan@negocio.com" class="campo" /></div>
-            <div><label class="lbl">ContraseÃ±a</label><input id="adm-pass" type="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" class="campo" /></div>
+            <div><label class="lbl">Contraseña</label><input id="adm-pass" type="password" placeholder="••••••••" class="campo" /></div>
           </div>
           <button type="button" onclick="crearUsuarioAdmin()" class="w-full bg-slate-900 text-white font-extrabold py-3 rounded-2xl">Guardar usuario</button>
         </div>
@@ -598,7 +598,7 @@
       </div>
     </section>
 
-    <!-- ================= MÃS ================= -->
+    <!-- ================= MÁS ================= -->
     <section id="tab-mas" class="vista hidden space-y-3">
       <div id="mas-grid" class="grid grid-cols-2 gap-3"></div>
     </section>
@@ -622,7 +622,7 @@
       </button>
       <button data-tab="mas" onclick="mostrarTab('mas')" class="nav-btn relative">
         <span id="badge-mas" class="hidden absolute top-0 right-[22%] min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] place-items-center"></span>
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>MÃ¡s
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Más
       </button>
     </div>
   </nav>
@@ -660,39 +660,39 @@
     const API = "https://treinta.duckdns.org/api";
     const C_VENTA = '#0d9488', C_GASTO = '#e11d48';
     const RUBROS = {
-      'Productos': { nombre: 'Productos', corto: 'Productos', emoji: 'ðŸ“¦', bg: 'bg-indigo-100', card: 'bg-indigo-900' },
-      'Servicios': { nombre: 'Servicios', corto: 'Servicios', emoji: 'ðŸ› ï¸', bg: 'bg-slate-200',  card: 'bg-slate-800' },
-      'Otros':     { nombre: 'Otros',     corto: 'Otros',     emoji: 'ðŸ’¼', bg: 'bg-emerald-100', card: 'bg-emerald-700' }
+      'Productos': { nombre: 'Productos', corto: 'Productos', emoji: '📦', bg: 'bg-indigo-100', card: 'bg-indigo-900' },
+      'Servicios': { nombre: 'Servicios', corto: 'Servicios', emoji: '🛠️', bg: 'bg-slate-200',  card: 'bg-slate-800' },
+      'Otros':     { nombre: 'Otros',     corto: 'Otros',     emoji: '💼', bg: 'bg-emerald-100', card: 'bg-emerald-700' }
     };
     const METODOS = ['Efectivo', 'Transferencia / Alias', 'QR / Tarjeta'];
     const METODO_CORTO = { 'Efectivo': 'Efectivo', 'Transferencia / Alias': 'Transferencia', 'QR / Tarjeta': 'QR / Tarjeta' };
     const atajosPorRubro = {
-      'Productos': { venta: ['Venta mostrador', 'Pedido delivery', 'Venta mayorista'], gasto: ['Compra de mercaderÃ­a', 'Envases / insumos'] },
-      'Servicios': { venta: ['Servicio prestado', 'Mantenimiento', 'AsesorÃ­a'], gasto: ['Herramientas', 'Transporte / combustible'] },
-      'Otros':     { venta: ['Ingreso extra', 'ComisiÃ³n'], gasto: ['Alquiler', 'Luz / Agua / Internet'] }
+      'Productos': { venta: ['Venta mostrador', 'Pedido delivery', 'Venta mayorista'], gasto: ['Compra de mercadería', 'Envases / insumos'] },
+      'Servicios': { venta: ['Servicio prestado', 'Mantenimiento', 'Asesoría'], gasto: ['Herramientas', 'Transporte / combustible'] },
+      'Otros':     { venta: ['Ingreso extra', 'Comisión'], gasto: ['Alquiler', 'Luz / Agua / Internet'] }
     };
     const SECCIONES = {
-      inicio:       { t: 'Inicio',        ico: 'ðŸ ' },
-      movs:         { t: 'Movimientos',   ico: 'ðŸ“‹' },
-      registrar:    { t: 'Registrar',     ico: 'âž•', oculto: true },
-      stock:        { t: 'Inventario',    ico: 'ðŸ“¦' },
-      fiados:       { t: 'Fiados',        ico: 'ðŸ’¸', mas: true, desc: 'CobrÃ¡ lo que te deben' },
-      clientes:     { t: 'Clientes',      ico: 'ðŸ‘¥', mas: true, desc: 'Contactos y compras' },
-      proveedores:  { t: 'Proveedores',   ico: 'ðŸšš', mas: true, desc: 'Pedidos por WhatsApp' },
-      cotizaciones: { t: 'Cotizaciones',  ico: 'ðŸ§¾', mas: true, desc: 'Presupuestos ilimitados' },
-      reportes:     { t: 'EstadÃ­sticas',  ico: 'ðŸ“Š', mas: true, desc: 'GrÃ¡ficos y Excel' },
-      tienda:       { t: 'Tienda virtual', ico: 'ðŸª', mas: true, desc: 'VendÃ© por WhatsApp' },
-      ajustes:      { t: 'Ajustes',       ico: 'âš™ï¸', mas: true, desc: 'Negocio y alertas' },
-      usuarios:     { t: 'Usuarios',      ico: 'ðŸ›¡ï¸', mas: true, desc: 'Gestionar accesos', adminOnly: true },
-      mas:          { t: 'MÃ¡s funciones', ico: 'â–¦', oculto: true }
+      inicio:       { t: 'Inicio',        ico: '🏠' },
+      movs:         { t: 'Movimientos',   ico: '📋' },
+      registrar:    { t: 'Registrar',     ico: '➕', oculto: true },
+      stock:        { t: 'Inventario',    ico: '📦' },
+      fiados:       { t: 'Fiados',        ico: '💸', mas: true, desc: 'Cobrá lo que te deben' },
+      clientes:     { t: 'Clientes',      ico: '👥', mas: true, desc: 'Contactos y compras' },
+      proveedores:  { t: 'Proveedores',   ico: '🚚', mas: true, desc: 'Pedidos por WhatsApp' },
+      cotizaciones: { t: 'Cotizaciones',  ico: '🧾', mas: true, desc: 'Presupuestos ilimitados' },
+      reportes:     { t: 'Estadísticas',  ico: '📊', mas: true, desc: 'Gráficos y Excel' },
+      tienda:       { t: 'Tienda virtual', ico: '🏪', mas: true, desc: 'Vendé por WhatsApp' },
+      ajustes:      { t: 'Ajustes',       ico: '⚙️', mas: true, desc: 'Negocio y alertas' },
+      usuarios:     { t: 'Usuarios',      ico: '🛡️', mas: true, desc: 'Gestionar accesos', adminOnly: true },
+      mas:          { t: 'Más funciones', ico: '▦', oculto: true }
     };
 
-    /* ====================== ALMACÃ‰N LOCAL ====================== */
+    /* ====================== ALMACÉN LOCAL ====================== */
     const LS = {
       get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } },
       set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
     };
-    let ajustes = Object.assign({ negocio: 'MiTreinta', whatsapp: '', umbral: 2, pie: 'Â¡Gracias por tu compra!' }, LS.get('mt_ajustes', {}));
+    let ajustes = Object.assign({ negocio: 'MiTreinta', whatsapp: '', umbral: 2, pie: '¡Gracias por tu compra!' }, LS.get('mt_ajustes', {}));
     let clientesLocal = LS.get('mt_clientes', {});      // { nombre: { telefono } }
     let proveedores = LS.get('mt_proveedores', []);     // [{ id, nombre, telefono, rubro, notas }]
     let cotizaciones = LS.get('mt_cotizaciones', []);   // [{ id, numero, cliente, telefono, items, fecha, validez, notas, estado }]
@@ -708,10 +708,10 @@
     /* ====================== UTILS ====================== */
     const $ = (id) => document.getElementById(id);
     const fmtGs = (n) => 'Gs. ' + Math.round(Number(n || 0)).toLocaleString('es-PY');
-    const fmtOcult = (n) => ocultarMontos ? 'Gs. â€¢â€¢â€¢â€¢â€¢' : fmtGs(n);
+    const fmtOcult = (n) => ocultarMontos ? 'Gs. •••••' : fmtGs(n);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const soloDigitos = (s) => Number(String(s || '').replace(/\D/g, '')) || 0;
-    const infoRubro = (r) => RUBROS[r] || { nombre: r || 'Otro', corto: r || 'Otro', emoji: 'â€¢', bg: 'bg-slate-100', card: 'bg-slate-700' };
+    const infoRubro = (r) => RUBROS[r] || { nombre: r || 'Otro', corto: r || 'Otro', emoji: '•', bg: 'bg-slate-100', card: 'bg-slate-700' };
     const esBajo = (p) => (Number(p.stock) || 0) <= Number(ajustes.umbral);
     const conStock = () => productosCache;
 
@@ -782,7 +782,7 @@
       $(contId).querySelectorAll('button').forEach(b => b.onclick = () => onClickFn(b.dataset.v));
     }
 
-    function vacio(titulo, sub = '', emoji = 'ðŸ“­') {
+    function vacio(titulo, sub = '', emoji = '📭') {
       return `<div class="py-8 text-center list-none">
         <p class="text-3xl mb-1">${emoji}</p>
         <p class="font-bold text-sm text-slate-600">${titulo}</p>
@@ -811,7 +811,7 @@
     }
     document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarSheet(); });
 
-    /* ====================== NAVEGACIÃ“N ====================== */
+    /* ====================== NAVEGACIÓN ====================== */
     function renderNavs() {
       $('sidebar-nav').innerHTML = Object.entries(SECCIONES).filter(([, s]) => !s.oculto && (!s.adminOnly || esAdmin())).map(([k, s]) =>
         `<button data-tab="${k}" onclick="mostrarTab('${k}')" class="side-btn"><span class="w-6 text-center">${s.ico}</span>${s.t}<span data-badge="${k}" class="ml-auto hidden text-[10px] bg-rose-600 text-white rounded-full px-1.5"></span></button>`
@@ -824,7 +824,7 @@
           <span data-badge="${k}" class="hidden absolute top-3 right-3 text-[10px] font-bold bg-rose-600 text-white rounded-full px-2 py-0.5"></span>
         </button>`
       ).join('') + `<button onclick="exportarExcel()" class="bg-white rounded-3xl p-4 shadow-sm text-left active:scale-[.98] transition">
-          <span class="w-12 h-12 rounded-2xl bg-amber-50 grid place-items-center text-2xl">â¬‡ï¸</span>
+          <span class="w-12 h-12 rounded-2xl bg-amber-50 grid place-items-center text-2xl">⬇️</span>
           <p class="font-extrabold mt-2">Descargar reporte</p><p class="text-xs text-slate-500">Excel con todo</p></button>`;
     }
 
@@ -897,7 +897,7 @@
       const actual = sel.value;
       const lista = productosCache.filter(p => p.rubro === rubroActual);
       sel.innerHTML = '<option value="">Movimiento manual / sin producto</option>' +
-        lista.map(p => `<option value="${esc(p.id)}">${esc(p.nombre)} Â· ${fmtGs(p.precio_venta)} Â· Stock ${esc(p.stock)}</option>`).join('');
+        lista.map(p => `<option value="${esc(p.id)}">${esc(p.nombre)} · ${fmtGs(p.precio_venta)} · Stock ${esc(p.stock)}</option>`).join('');
       if (lista.some(p => String(p.id) === actual)) sel.value = actual;
     }
     function productoSeleccionado() {
@@ -927,11 +927,11 @@
       const prev = $('total-preview');
       if (prod && cant > 1) {
         prev.classList.remove('hidden');
-        prev.innerHTML = `${cant} Ã— ${fmtGs(monto)} = <b class="text-slate-900">${fmtGs(monto * cant)}</b>`;
+        prev.innerHTML = `${cant} × ${fmtGs(monto)} = <b class="text-slate-900">${fmtGs(monto * cant)}</b>`;
       } else prev.classList.add('hidden');
       const aviso = $('aviso-stock');
       if (prod && tipoActual === 'venta' && cant > Number(prod.stock)) {
-        aviso.textContent = `AtenciÃ³n: solo hay ${prod.stock} en stock.`;
+        aviso.textContent = `Atención: solo hay ${prod.stock} en stock.`;
         aviso.classList.remove('hidden');
       } else aviso.classList.add('hidden');
     }
@@ -1008,7 +1008,7 @@
       if (r) r();
     }
 
-    /* ====================== CÃLCULOS ====================== */
+    /* ====================== CÁLCULOS ====================== */
     function calcular(movs) {
       const r = { ingresos: 0, egresos: 0, por_cobrar: 0, por_rubro: {}, nVentas: 0 };
       movs.forEach(m => {
@@ -1038,7 +1038,7 @@
       document.querySelectorAll('.chip-periodo').forEach(b => {
         b.className = 'chip-periodo chip ' + (b.dataset.periodo === periodo ? 'chip-on' : 'chip-off');
       });
-      $('lbl-periodo').textContent = { hoy: 'Hoy', semana: 'Ãšltimos 7 dÃ­as', mes: 'Este mes', todo: 'Todo' }[periodo];
+      $('lbl-periodo').textContent = { hoy: 'Hoy', semana: 'Últimos 7 días', mes: 'Este mes', todo: 'Todo' }[periodo];
       const d = periodo === 'todo' ? resumen : calcular(filtrarPeriodo(resumen.movimientos, periodo));
       $('utilidad').textContent = fmtOcult(d.utilidad);
       $('utilidad').classList.toggle('text-rose-800', Number(d.utilidad) < 0);
@@ -1062,15 +1062,15 @@
       const fiadosViejos = pendientesFiado().filter(m => { const f = fechaDe(m); return f && (Date.now() - f) > 7 * 86400000; });
       let al = '';
       if (bajos.length) al += `<button onclick="filtroRubroStock='BAJO';mostrarTab('stock')" class="w-full text-left bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3 flex items-center gap-3">
-          <span class="text-2xl">ðŸ””</span><span class="flex-1"><b class="text-sm text-rose-700">${bajos.length} producto${bajos.length > 1 ? 's' : ''} con stock bajo</b>
-          <span class="block text-xs text-rose-600 truncate">${esc(bajos.slice(0, 3).map(p => `${p.nombre} (${p.stock})`).join(' Â· '))}</span></span><span class="text-rose-400">â€º</span></button>`;
+          <span class="text-2xl">🔔</span><span class="flex-1"><b class="text-sm text-rose-700">${bajos.length} producto${bajos.length > 1 ? 's' : ''} con stock bajo</b>
+          <span class="block text-xs text-rose-600 truncate">${esc(bajos.slice(0, 3).map(p => `${p.nombre} (${p.stock})`).join(' · '))}</span></span><span class="text-rose-400">›</span></button>`;
       if (fiadosViejos.length) al += `<button onclick="mostrarTab('fiados')" class="w-full text-left bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex items-center gap-3">
-          <span class="text-2xl">â°</span><span class="flex-1"><b class="text-sm text-amber-800">${fiadosViejos.length} fiado${fiadosViejos.length > 1 ? 's' : ''} con mÃ¡s de 7 dÃ­as</b>
-          <span class="block text-xs text-amber-700">MandÃ¡ un recordatorio por WhatsApp</span></span><span class="text-amber-400">â€º</span></button>`;
+          <span class="text-2xl">⏰</span><span class="flex-1"><b class="text-sm text-amber-800">${fiadosViejos.length} fiado${fiadosViejos.length > 1 ? 's' : ''} con más de 7 días</b>
+          <span class="block text-xs text-amber-700">Mandá un recordatorio por WhatsApp</span></span><span class="text-amber-400">›</span></button>`;
       $('alertas-inicio').innerHTML = al;
 
       const ultimos = ordenar(resumen.movimientos).slice(0, 6);
-      $('lista-ultimos').innerHTML = ultimos.length ? ultimos.map(itemMovimiento).join('') : vacio('TodavÃ­a no hay movimientos', 'RegistrÃ¡ tu primera venta con el botÃ³n +');
+      $('lista-ultimos').innerHTML = ultimos.length ? ultimos.map(itemMovimiento).join('') : vacio('Todavía no hay movimientos', 'Registrá tu primera venta con el botón +');
     }
     function toggleOcultar() { ocultarMontos = !ocultarMontos; LS.set('mt_ocultar', ocultarMontos); renderBalance(); }
     function filtrarMovsRubro(r) { filtroRubroMov = r; mostrarTab('movs'); }
@@ -1084,12 +1084,12 @@
       return `<li data-mov="${esc(m.id)}" class="py-3 px-1 flex items-center gap-3 cursor-pointer active:bg-slate-50 rounded-xl">
         <div class="w-10 h-10 shrink-0 rounded-2xl ${info.bg} grid place-items-center text-lg">${info.emoji}</div>
         <div class="min-w-0 flex-1">
-          <p class="font-semibold text-sm truncate">${esc(m.concepto)}${m.cliente ? ` <span class="text-slate-400 font-normal">Â· ${esc(m.cliente)}</span>` : ''}</p>
+          <p class="font-semibold text-sm truncate">${esc(m.concepto)}${m.cliente ? ` <span class="text-slate-400 font-normal">· ${esc(m.cliente)}</span>` : ''}</p>
           <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5 whitespace-nowrap overflow-hidden">
-            <span>${esc(METODO_CORTO[m.metodo_pago] || m.metodo_pago || '')}</span>${f ? `<span>Â· ${horaDe(f)}</span>` : ''} ${estado}
+            <span>${esc(METODO_CORTO[m.metodo_pago] || m.metodo_pago || '')}</span>${f ? `<span>· ${horaDe(f)}</span>` : ''} ${estado}
           </p>
         </div>
-        <p class="font-extrabold text-sm whitespace-nowrap ${esVenta ? 'text-teal-700' : 'text-rose-600'}">${esVenta ? '+' : 'âˆ’'} ${fmtGs(m.monto)}</p>
+        <p class="font-extrabold text-sm whitespace-nowrap ${esVenta ? 'text-teal-700' : 'text-rose-600'}">${esVenta ? '+' : '−'} ${fmtGs(m.monto)}</p>
       </li>`;
     }
     function renderMovimientos() {
@@ -1107,7 +1107,7 @@
       $('resumen-filtro').innerHTML = `
         <div class="bg-white rounded-2xl p-3 shadow-sm"><p class="text-[11px] font-semibold text-slate-500">Ventas cobradas</p><p class="font-extrabold text-teal-700">${fmtGs(tot.ingresos)}</p></div>
         <div class="bg-white rounded-2xl p-3 shadow-sm"><p class="text-[11px] font-semibold text-slate-500">Gastos</p><p class="font-extrabold text-rose-600">${fmtGs(tot.egresos)}</p></div>`;
-      if (!lista.length) { $('lista-movimientos').innerHTML = `<div class="bg-white rounded-3xl shadow-sm">${vacio('Sin movimientos', 'ProbÃ¡ cambiando los filtros')}</div>`; return; }
+      if (!lista.length) { $('lista-movimientos').innerHTML = `<div class="bg-white rounded-3xl shadow-sm">${vacio('Sin movimientos', 'Probá cambiando los filtros')}</div>`; return; }
       const grupos = [];
       lista.forEach(m => {
         const etq = etiquetaDia(fechaDe(m));
@@ -1143,24 +1143,24 @@
       abrirSheet(`
         <div class="text-center">
           <div class="w-14 h-14 mx-auto rounded-2xl ${info.bg} grid place-items-center text-2xl">${info.emoji}</div>
-          <p class="text-xs font-bold uppercase text-slate-500 mt-2">${esVenta ? 'Venta' : 'Gasto'} Â· ${esc(info.nombre)}</p>
-          <p class="text-3xl font-black mt-1 ${esVenta ? 'text-teal-700' : 'text-rose-600'}">${esVenta ? '+' : 'âˆ’'} ${fmtGs(m.monto)}</p>
+          <p class="text-xs font-bold uppercase text-slate-500 mt-2">${esVenta ? 'Venta' : 'Gasto'} · ${esc(info.nombre)}</p>
+          <p class="text-3xl font-black mt-1 ${esVenta ? 'text-teal-700' : 'text-rose-600'}">${esVenta ? '+' : '−'} ${fmtGs(m.monto)}</p>
           <p class="font-semibold mt-1">${esc(m.concepto)}</p>
         </div>
         <div class="mt-4 bg-slate-50 rounded-2xl px-4 divide-y divide-slate-200 text-sm">
-          ${fila('NÂº', '#' + esc(m.id))}
+          ${fila('Nº', '#' + esc(m.id))}
           ${fila('Fecha', esc(fechaLarga(f)))}
-          ${fila('MÃ©todo de pago', esc(m.metodo_pago))}
+          ${fila('Método de pago', esc(m.metodo_pago))}
           ${fila('Estado', esVenta && !m.pagado ? '<span class="text-amber-600">Fiado (por cobrar)</span>' : 'Pagado')}
           ${fila('Cliente', esc(m.cliente))}
         </div>
         <div class="mt-4 space-y-2">
-          <button onclick="compartirComprobante('${esc(m.id)}')" class="btn-sheet bg-slate-900 text-white">ðŸ§¾ Descargar / compartir comprobante</button>
-          ${esVenta ? `<a href="${waLink(tel, textoComprobante(m))}" target="_blank" rel="noopener" class="btn-sheet bg-[#25D366] text-white">Enviar por WhatsApp${tel ? '' : ' (elegÃ­s el contacto)'}</a>` : ''}
-          ${esVenta && !m.pagado ? `<button onclick="cerrarSheet();saldar('${esc(m.id)}')" class="btn-sheet bg-marca">ðŸ’° Marcar como cobrado</button>` : ''}
+          <button onclick="compartirComprobante('${esc(m.id)}')" class="btn-sheet bg-slate-900 text-white">🧾 Descargar / compartir comprobante</button>
+          ${esVenta ? `<a href="${waLink(tel, textoComprobante(m))}" target="_blank" rel="noopener" class="btn-sheet bg-[#25D366] text-white">Enviar por WhatsApp${tel ? '' : ' (elegís el contacto)'}</a>` : ''}
+          ${esVenta && !m.pagado ? `<button onclick="cerrarSheet();saldar('${esc(m.id)}')" class="btn-sheet bg-marca">💰 Marcar como cobrado</button>` : ''}
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="editarMovimientoSheet('${esc(m.id)}')" class="btn-sheet bg-amber-100 text-amber-950">âœï¸ Editar</button>
-            <button onclick="borrarMovimientoSheet('${esc(m.id)}')" class="btn-sheet bg-rose-100 text-rose-700">ðŸ—‘ï¸ Borrar</button>
+            <button onclick="editarMovimientoSheet('${esc(m.id)}')" class="btn-sheet bg-amber-100 text-amber-950">✏️ Editar</button>
+            <button onclick="borrarMovimientoSheet('${esc(m.id)}')" class="btn-sheet bg-rose-100 text-rose-700">🗑️ Borrar</button>
           </div>
           <button onclick="cerrarSheet()" class="btn-sheet bg-slate-100">Cerrar</button>
         </div>`);
@@ -1173,7 +1173,7 @@
       const montoStr = prompt('Monto (Gs.):', String(Math.round(Number(m.monto) || 0)));
       if (montoStr === null) return;
       const monto = soloDigitos(montoStr);
-      if (!monto) return toast('Monto invÃ¡lido', 'error');
+      if (!monto) return toast('Monto inválido', 'error');
       const cliente = m.tipo === 'venta' ? (prompt('Cliente (opcional):', m.cliente || '') ?? '') : null;
 
       const res = await fetch(`/api/movimientos/${encodeURIComponent(id)}`, {
@@ -1187,12 +1187,12 @@
       });
       if (!res.ok) return toast('Error al editar movimiento', 'error');
       cerrarSheet();
-      toast('âœ… Movimiento actualizado');
+      toast('✅ Movimiento actualizado');
       cargarTodo();
     }
 
     async function borrarMovimientoSheet(id) {
-      if (!confirm('Â¿Borrar este movimiento?')) return;
+      if (!confirm('¿Borrar este movimiento?')) return;
       const res = await fetch(`/api/movimientos/${encodeURIComponent(id)}`, { method: 'DELETE' });
       if (!res.ok) return toast('Error al borrar movimiento', 'error');
       cerrarSheet();
@@ -1201,15 +1201,15 @@
     }
 
     function textoComprobante(m) {
-      return `*${ajustes.negocio}*\nComprobante #${m.id}${fechaDe(m) ? ' Â· ' + fechaLarga(fechaDe(m)) : ''}\n\n${m.concepto}: ${fmtGs(m.monto)}\nPago: ${m.metodo_pago}${!m.pagado ? '\n*Pendiente de pago*' : ''}\n\n${ajustes.pie}`;
+      return `*${ajustes.negocio}*\nComprobante #${m.id}${fechaDe(m) ? ' · ' + fechaLarga(fechaDe(m)) : ''}\n\n${m.concepto}: ${fmtGs(m.monto)}\nPago: ${m.metodo_pago}${!m.pagado ? '\n*Pendiente de pago*' : ''}\n\n${ajustes.pie}`;
     }
 
     /* ====================== COMPROBANTE / DOCUMENTO (imagen) ====================== */
     function recortar(ctx, txt, max) {
       txt = String(txt);
       if (ctx.measureText(txt).width <= max) return txt;
-      while (txt.length > 1 && ctx.measureText(txt + 'â€¦').width > max) txt = txt.slice(0, -1);
-      return txt + 'â€¦';
+      while (txt.length > 1 && ctx.measureText(txt + '…').width > max) txt = txt.slice(0, -1);
+      return txt + '…';
     }
     // doc = { titulo, numero, fecha, cliente, items:[{nombre,cant,precio}], lineas:[[k,v]], nota, estadoTxt }
     async function generarImagen(doc) {
@@ -1242,7 +1242,7 @@
         x.fillText(recortar(x, doc.cliente || 'Consumidor final', W - 2 * P), P, y + 30);
         y += 70;
       } else y = 200;
-      // Ã­tems
+      // ítems
       x.textAlign = 'left'; x.fillStyle = '#64748b'; x.font = F(700, 14);
       x.fillText('DETALLE', P, y); x.textAlign = 'right'; x.fillText('SUBTOTAL', W - P, y);
       y += 14; x.fillStyle = '#e2e8f0'; x.fillRect(P, y, W - 2 * P, 2); y += 8;
@@ -1251,7 +1251,7 @@
         x.textAlign = 'left'; x.fillStyle = '#0f172a'; x.font = F(600, 19);
         x.fillText(recortar(x, it.nombre, W - 2 * P - 200), P, y);
         x.fillStyle = '#64748b'; x.font = F(500, 15);
-        x.fillText(`${it.cant} Ã— ${fmtGs(it.precio)}`, P, y + 20);
+        x.fillText(`${it.cant} × ${fmtGs(it.precio)}`, P, y + 20);
         x.textAlign = 'right'; x.fillStyle = '#0f172a'; x.font = F(700, 19);
         x.fillText(fmtGs(it.cant * it.precio), W - P, y);
         y += 22;
@@ -1299,10 +1299,10 @@
       const cant = Number(m.cantidad) > 0 ? Number(m.cantidad) : 1;
       const blob = await generarImagen({
         titulo: m.tipo === 'venta' ? 'Comprobante de venta' : 'Comprobante de gasto',
-        numero: 'NÂº ' + m.id, fecha: fechaLarga(fechaDe(m)), cliente: m.cliente,
+        numero: 'Nº ' + m.id, fecha: fechaLarga(fechaDe(m)), cliente: m.cliente,
         sinCliente: m.tipo !== 'venta', sinPie: m.tipo !== 'venta',
         items: [{ nombre: m.concepto, cant, precio: (Number(m.monto) || 0) / cant }],
-        lineas: [['MÃ©todo de pago', m.metodo_pago || ''], ['Estado', m.tipo === 'venta' && !m.pagado ? 'Pendiente de pago' : 'Pagado']]
+        lineas: [['Método de pago', m.metodo_pago || ''], ['Estado', m.tipo === 'venta' && !m.pagado ? 'Pendiente de pago' : 'Pagado']]
       });
       compartirBlob(blob, `comprobante-${m.id}.png`, `${ajustes.negocio} - Comprobante ${m.id}`);
     }
@@ -1317,7 +1317,7 @@
         <div class="bg-white rounded-2xl p-3 shadow-sm"><p class="text-[11px] font-semibold text-slate-500">Productos</p><p class="text-lg font-black">${lista0.length}</p></div>
         <div class="bg-white rounded-2xl p-3 shadow-sm"><p class="text-[11px] font-semibold text-slate-500">Valor (costo)</p><p class="text-sm font-black mt-1">${fmtGs(valor)}</p></div>
         <div class="${bajos ? 'bg-rose-50 border border-rose-200' : 'bg-white'} rounded-2xl p-3 shadow-sm"><p class="text-[11px] font-semibold ${bajos ? 'text-rose-600' : 'text-slate-500'}">Stock bajo</p><p class="text-lg font-black ${bajos ? 'text-rose-600' : ''}">${bajos}</p></div>`;
-      chips('chips-rubro-stock', [{ v: 'TODOS', l: `Todos Â· ${unidades} u.` }, { v: 'Productos', l: 'ðŸ“¦ Productos' }, { v: 'Servicios', l: 'ðŸ› ï¸ Servicios' }, { v: 'Otros', l: 'ðŸ’¼ Otros' }, { v: 'BAJO', l: 'ðŸ”” Stock bajo' }],
+      chips('chips-rubro-stock', [{ v: 'TODOS', l: `Todos · ${unidades} u.` }, { v: 'Productos', l: '📦 Productos' }, { v: 'Servicios', l: '🛠️ Servicios' }, { v: 'Otros', l: '💼 Otros' }, { v: 'BAJO', l: '🔔 Stock bajo' }],
         filtroRubroStock, v => { filtroRubroStock = v; renderProductos(); });
       const q = $('buscar-prod').value.trim().toLowerCase();
       const lista = productosCache.filter(p =>
@@ -1333,7 +1333,7 @@
           <div class="w-11 h-11 shrink-0 rounded-2xl ${info.bg} grid place-items-center text-lg">${info.emoji}</div>
           <div class="min-w-0 flex-1">
             <p class="font-semibold text-sm truncate">${esc(p.nombre)}</p>
-            <p class="text-xs text-slate-500">Costo ${fmtGs(costo)}${margen !== null ? ` Â· <span class="text-emerald-700 font-semibold">${margen}% margen</span>` : ''}</p>
+            <p class="text-xs text-slate-500">Costo ${fmtGs(costo)}${margen !== null ? ` · <span class="text-emerald-700 font-semibold">${margen}% margen</span>` : ''}</p>
           </div>
           <div class="text-right space-y-1">
             <p class="font-extrabold text-sm">${fmtGs(venta)}</p>
@@ -1344,7 +1344,7 @@
             </div>
           </div>
         </li>`;
-      }).join('') : `<li class="lg:col-span-2">${vacio(productosCache.length ? 'NingÃºn producto coincide' : 'Sin productos cargados', productosCache.length ? '' : 'CreÃ¡ tu primer producto arriba')}</li>`;
+      }).join('') : `<li class="lg:col-span-2">${vacio(productosCache.length ? 'Ningún producto coincide' : 'Sin productos cargados', productosCache.length ? '' : 'Creá tu primer producto arriba')}</li>`;
     }
     async function editarProductoItem_orig(idOrObj) {
       const idVal = (idOrObj && typeof idOrObj === 'object') ? idOrObj.id : idOrObj;
@@ -1352,7 +1352,7 @@
     }
 
     async function borrarProductoItem(id, nombre) {
-      if (!confirm(`Â¿Borrar "${nombre}" del inventario?`)) return;
+      if (!confirm(`¿Borrar "${nombre}" del inventario?`)) return;
       const res = await fetch(`/api/productos/${id}`, { method: 'DELETE' });
       if (!res.ok) return toast('Error al borrar producto', 'error');
       toast('Producto borrado');
@@ -1381,7 +1381,7 @@
     async function activarNotificaciones() {
       if (!('Notification' in window)) return toast('Este navegador no permite notificaciones', 'error');
       const p = await Notification.requestPermission();
-      if (p === 'granted') { LS.set('mt_ult_alerta', ''); revisarAlertas(); toast('ðŸ”” Notificaciones activadas'); }
+      if (p === 'granted') { LS.set('mt_ult_alerta', ''); revisarAlertas(); toast('🔔 Notificaciones activadas'); }
       else toast('Permiso de notificaciones denegado', 'error');
       renderAjustes();
     }
@@ -1397,16 +1397,16 @@
         .sort((a, b) => b.total - a.total);
       const total = pendientes.reduce((s, m) => s + (Number(m.monto) || 0), 0);
       $('fiados-total').textContent = fmtGs(total);
-      $('fiados-sub').textContent = clientes.length ? `${clientes.length} cliente${clientes.length > 1 ? 's' : ''} Â· ${pendientes.length} venta${pendientes.length > 1 ? 's' : ''} pendientes` : 'Todo al dÃ­a';
+      $('fiados-sub').textContent = clientes.length ? `${clientes.length} cliente${clientes.length > 1 ? 's' : ''} · ${pendientes.length} venta${pendientes.length > 1 ? 's' : ''} pendientes` : 'Todo al día';
       $('lista-fiados').innerHTML = clientes.length ? clientes.map(c => {
         const tel = telCliente(c.nombre);
-        const msg = `Hola ${c.nombre}! Te recuerdo tu saldo pendiente en ${ajustes.negocio}:\n${c.items.map(m => `â€¢ ${m.concepto}: ${fmtGs(m.monto)}`).join('\n')}\n\nTotal: ${fmtGs(c.total)}\nÂ¡Gracias!`;
+        const msg = `Hola ${c.nombre}! Te recuerdo tu saldo pendiente en ${ajustes.negocio}:\n${c.items.map(m => `• ${m.concepto}: ${fmtGs(m.monto)}`).join('\n')}\n\nTotal: ${fmtGs(c.total)}\n¡Gracias!`;
         return `<div class="bg-white rounded-3xl shadow-sm p-4">
           <div class="flex items-center gap-3">
             <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-800 grid place-items-center font-black">${esc(c.nombre.trim().charAt(0).toUpperCase() || '?')}</div>
             <div class="flex-1 min-w-0">
               <p class="font-extrabold truncate">${esc(c.nombre)}</p>
-              <p class="text-xs text-slate-500">${c.items.length} pendiente${c.items.length > 1 ? 's' : ''}${tel ? ' Â· ' + esc(tel) : ''}</p>
+              <p class="text-xs text-slate-500">${c.items.length} pendiente${c.items.length > 1 ? 's' : ''}${tel ? ' · ' + esc(tel) : ''}</p>
             </div>
             <p class="font-black text-amber-600">${fmtGs(c.total)}</p>
           </div>
@@ -1415,7 +1415,7 @@
               <li class="py-2.5 flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <p class="text-sm font-semibold truncate">${esc(m.concepto)}</p>
-                  <p class="text-[11px] text-slate-500">${infoRubro(m.rubro).emoji} ${esc(infoRubro(m.rubro).nombre)}${fechaDe(m) ? ' Â· ' + etiquetaDia(fechaDe(m)) : ''}</p>
+                  <p class="text-[11px] text-slate-500">${infoRubro(m.rubro).emoji} ${esc(infoRubro(m.rubro).nombre)}${fechaDe(m) ? ' · ' + etiquetaDia(fechaDe(m)) : ''}</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <span class="text-sm font-bold">${fmtGs(m.monto)}</span>
@@ -1427,7 +1427,7 @@
             ${icoWa} Cobrar por WhatsApp
           </a>
         </div>`;
-      }).join('') : `<div class="bg-white rounded-3xl shadow-sm py-10 text-center lg:col-span-2"><p class="text-4xl">ðŸŽ‰</p><p class="font-extrabold mt-1">No hay fiados pendientes</p><p class="text-xs text-slate-400">Todos tus clientes estÃ¡n al dÃ­a</p></div>`;
+      }).join('') : `<div class="bg-white rounded-3xl shadow-sm py-10 text-center lg:col-span-2"><p class="text-4xl">🎉</p><p class="font-extrabold mt-1">No hay fiados pendientes</p><p class="text-xs text-slate-400">Todos tus clientes están al día</p></div>`;
     }
     const icoWa = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>`;
 
@@ -1456,7 +1456,7 @@
             <div class="w-11 h-11 rounded-full bg-slate-100 grid place-items-center font-black text-slate-700">${esc(c.nombre.charAt(0).toUpperCase())}</div>
             <div class="flex-1 min-w-0">
               <p class="font-extrabold truncate">${esc(c.nombre)}</p>
-              <p class="text-xs text-slate-500">${c.compras} compra${c.compras === 1 ? '' : 's'}${c.ultima ? ' Â· Ãºltima ' + etiquetaDia(c.ultima).toLowerCase() : ''}</p>
+              <p class="text-xs text-slate-500">${c.compras} compra${c.compras === 1 ? '' : 's'}${c.ultima ? ' · última ' + etiquetaDia(c.ultima).toLowerCase() : ''}</p>
             </div>
             <div class="text-right">
               <p class="text-sm font-extrabold">${fmtGs(c.comprado)}</p>
@@ -1464,21 +1464,21 @@
             </div>
           </div>
           <div class="mt-2 space-y-1 text-xs text-slate-600">
-            ${extraCli(c.nombre).ruc ? `<p class="truncate font-semibold text-slate-700">ðŸªª RUC / CI: ${esc(extraCli(c.nombre).ruc)}</p>` : ''}
-            ${extraCli(c.nombre).email ? `<p class="truncate">âœ‰ï¸ ${esc(extraCli(c.nombre).email)}</p>` : ''}
-            ${extraCli(c.nombre).direccion ? `<p class="truncate">ðŸ“ ${esc(extraCli(c.nombre).direccion)}</p>` : ''}
-            ${extraCli(c.nombre).notas ? `<p class="text-slate-500 line-clamp-2">ðŸ“ ${esc(extraCli(c.nombre).notas)}</p>` : ''}
+            ${extraCli(c.nombre).ruc ? `<p class="truncate font-semibold text-slate-700">🪪 RUC / CI: ${esc(extraCli(c.nombre).ruc)}</p>` : ''}
+            ${extraCli(c.nombre).email ? `<p class="truncate">✉️ ${esc(extraCli(c.nombre).email)}</p>` : ''}
+            ${extraCli(c.nombre).direccion ? `<p class="truncate">📍 ${esc(extraCli(c.nombre).direccion)}</p>` : ''}
+            ${extraCli(c.nombre).notas ? `<p class="text-slate-500 line-clamp-2">📝 ${esc(extraCli(c.nombre).notas)}</p>` : ''}
           </div>
           <div class="mt-3 space-y-2">
             <div class="mt-3"><input type="tel" value="${esc(tel)}" readonly placeholder="Sin celular" class="campo !py-2 text-sm w-full bg-slate-50 text-slate-700 cursor-default" /></div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="editarCliente('${esc(c.nombre)}')" class="flex-1 py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">Editar / MÃ¡s datos</button>
+              <button onclick="editarCliente('${esc(c.nombre)}')" class="flex-1 py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">Editar / Más datos</button>
               <button onclick="borrarCliente('${esc(c.nombre)}')" class="py-2 px-3 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">Borrar</button>
               ${tel ? `<a href="${waLink(tel, `Hola ${c.nombre}!`)}" target="_blank" rel="noopener" class="py-2 px-3.5 rounded-xl bg-[#25D366] text-white grid place-items-center">${icoWa}</a>` : ''}
             </div>
           </div>
         </div>`;
-      }).join('') : `<div class="bg-white rounded-3xl shadow-sm lg:col-span-2">${vacio('Sin clientes todavÃ­a', 'Se agregan solos cuando registrÃ¡s una venta con nombre de cliente', 'ðŸ‘¥')}</div>`;
+      }).join('') : `<div class="bg-white rounded-3xl shadow-sm lg:col-span-2">${vacio('Sin clientes todavía', 'Se agregan solos cuando registrás una venta con nombre de cliente', '👥')}</div>`;
     }
     function toggleBtnGuardarTel(idx) {
       const inp = $('tel-' + idx);
@@ -1512,14 +1512,14 @@
     const LOGOS_BANCO_IMG = {"itau": "/img/bancos/itau.png", "continental": "/img/bancos/continental.png", "gnb": "/img/bancos/gnb.ico", "familiar": "/img/bancos/familiar.png", "basa": "/img/bancos/basa.png", "sudameris": "/img/bancos/sudameris.png", "atlas": "/img/bancos/atlas.ico", "bnf": "/img/bancos/bnf.ico", "bancop": "/img/bancos/bancop.svg", "interfisa": "/img/bancos/interfisa.png"};
 
     const LOGOS_BANCO_PY = {
-      "Banco ItaÃº Paraguay": { key: "itau", sigla: "IT", bg: "#FF7200", fg: "#FFFFFF" },
+      "Banco Itaú Paraguay": { key: "itau", sigla: "IT", bg: "#FF7200", fg: "#FFFFFF" },
       "Banco Continental": { key: "continental", sigla: "BC", bg: "#003366", fg: "#FFFFFF" },
       "Banco GNB Paraguay": { key: "gnb", sigla: "GNB", bg: "#0055A5", fg: "#FFFFFF" },
       "Banco Familiar": { key: "familiar", sigla: "BF", bg: "#007A33", fg: "#FFFFFF" },
       "Banco Basa": { key: "basa", sigla: "BA", bg: "#003B73", fg: "#FFFFFF" },
       "Sudameris Bank": { key: "sudameris", sigla: "SB", bg: "#00664F", fg: "#FFFFFF" },
       "Banco Atlas": { key: "atlas", sigla: "AT", bg: "#0F294A", fg: "#FFFFFF" },
-      "Banco RÃ­o": { key: "rio", sigla: "RÃO", bg: "#0068B3", fg: "#FFFFFF" },
+      "Banco Río": { key: "rio", sigla: "RÍO", bg: "#0068B3", fg: "#FFFFFF" },
       "Banco Nacional de Fomento (BNF)": { key: "bnf", sigla: "BNF", bg: "#1B4D3E", fg: "#FFFFFF" },
       "Bancop": { key: "bancop", sigla: "BP", bg: "#004B87", fg: "#FFFFFF" },
       "Interfisa Banco": { key: "interfisa", sigla: "IF", bg: "#1E3A8A", fg: "#FFFFFF" },
@@ -1541,7 +1541,7 @@
       if (!banco) return '';
       const cfg = LOGOS_BANCO_PY[banco] || {
         key: '',
-        sigla: banco.replace(/[^A-Za-zÃÃ‰ÃÃ“ÃšÃ‘Ã¡Ã©Ã­Ã³ÃºÃ±]/g, '').slice(0, 3).toUpperCase() || 'PY',
+        sigla: banco.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g, '').slice(0, 3).toUpperCase() || 'PY',
         bg: '#334155',
         fg: '#FFFFFF'
       };
@@ -1577,7 +1577,7 @@
       const btn = $('btn-verif-ruc');
       const val = (inp?.value || '').trim();
       if (!val || val.replace(/\D/g, '').length < 5) {
-        if (manual) toast('Ingresa un RUC o CI vÃ¡lido', 'error');
+        if (manual) toast('Ingresa un RUC o CI válido', 'error');
         return;
       }
       if (btn) btn.textContent = 'Verificando...';
@@ -1597,17 +1597,17 @@
               msg.className = data.dv_valido
                 ? 'text-[11px] text-emerald-700 font-bold mt-1'
                 : 'text-[11px] text-amber-700 font-bold mt-1';
-              msg.textContent = `âœ“ RUC formateado: ${data.ruc} Â· ${data.estado}`;
+              msg.textContent = `✓ RUC formateado: ${data.ruc} · ${data.estado}`;
             } else {
               msg.className = 'text-[11px] text-emerald-700 font-bold mt-1';
-              msg.textContent = `âœ“ ${data.nombre} (${data.estado || 'ACTIVO'})`;
+              msg.textContent = `✓ ${data.nombre} (${data.estado || 'ACTIVO'})`;
             }
           }
-          toast(data.nombre ? `âœ… RUC verificado: ${data.nombre}` : `âœ… RUC verificado: ${data.ruc}`);
+          toast(data.nombre ? `✅ RUC verificado: ${data.nombre}` : `✅ RUC verificado: ${data.ruc}`);
         } else {
           if (msg) {
             msg.className = 'text-[11px] text-slate-500 mt-1';
-            msg.textContent = data.mensaje || 'Sin coincidencia automÃ¡tica en ruc.com.py';
+            msg.textContent = data.mensaje || 'Sin coincidencia automática en ruc.com.py';
           }
         }
       } catch (e) {
@@ -1628,7 +1628,7 @@
             <p class="text-xs font-bold text-slate-400 uppercase">Datos del cliente</p>
             <h3 class="text-lg font-black">${esc(nombreActual)}</h3>
           </div>
-          <button onclick="cerrarSheet()" class="w-8 h-8 rounded-full bg-slate-100 font-bold">âœ•</button>
+          <button onclick="cerrarSheet()" class="w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button>
         </div>
         <div class="space-y-3">
           <div>
@@ -1641,14 +1641,14 @@
               <input id="ed-cli-tel" type="tel" value="${esc(info.telefono)}" placeholder="0981 123 456" class="campo" />
             </div>
             <div>
-              <label class="lbl">Correo electrÃ³nico</label>
+              <label class="lbl">Correo electrónico</label>
               <input id="ed-cli-email" type="email" value="${esc(info.email)}" placeholder="cliente@correo.com" class="campo" />
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <label class="lbl !mb-0">RUC / CÃ©dula de identidad</label>
+                <label class="lbl !mb-0">RUC / Cédula de identidad</label>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="verificarRucAuto(true)" id="btn-verif-ruc" class="text-[11px] font-extrabold text-amber-700 hover:underline">Verificar ahora</button>
                   <button type="button" onclick="guardarSoloRucActual()" class="text-[11px] font-extrabold text-emerald-700 hover:underline">Guardar RUC</button>
@@ -1658,7 +1658,7 @@
               <p id="ruc-status-msg" class="text-[11px] text-slate-500 mt-1 min-h-[16px]"></p>
             </div>
             <div>
-              <label class="lbl">DirecciÃ³n</label>
+              <label class="lbl">Dirección</label>
               <input id="ed-cli-dir" type="text" value="${esc(info.direccion)}" placeholder="Barrio, calle, referencia..." class="campo" />
             </div>
           </div>
@@ -1669,8 +1669,8 @@
                 <label class="lbl">Banco / Entidad</label>
                 <select id="ed-cli-banco" onchange="actualizarPreviewBanco('ed-cli-banco', 'preview-ed-banco')" class="campo">
                 <option value="">Seleccionar entidad (Paraguay)...</option>
-              <optgroup label="ðŸ¦ Bancos">
-                <option value="Banco ItaÃº Paraguay">Banco ItaÃº Paraguay</option>
+              <optgroup label="🏦 Bancos">
+                <option value="Banco Itaú Paraguay">Banco Itaú Paraguay</option>
                 <option value="Banco Continental">Banco Continental</option>
                 <option value="Banco GNB Paraguay">Banco GNB Paraguay</option>
                 <option value="Banco Familiar">Banco Familiar</option>
@@ -1682,20 +1682,20 @@
                 <option value="Interfisa Banco">Interfisa Banco</option>
                 <option value="Solar Banco">Solar Banco</option>
               </optgroup>
-              <optgroup label="ðŸ’¼ Financieras">
+              <optgroup label="💼 Financieras">
                 <option value="Tu Financiera">Tu Financiera</option>
                 <option value="Financiera Finlatina">Financiera Finlatina</option>
               </optgroup>
-              <optgroup label="ðŸ¤ Cooperativas">
+              <optgroup label="🤝 Cooperativas">
                 <option value="Cooperativa Universitaria">Cooperativa Universitaria</option>
                 <option value="Cooperativa Medalla Milagrosa">Cooperativa Medalla Milagrosa</option>
                 <option value="Cooperativa Luque">Cooperativa Luque</option>
                 <option value="Cooperativa 8 de Marzo">Cooperativa 8 de Marzo</option>
-                <option value="Cooperativa CapiatÃ¡">Cooperativa CapiatÃ¡</option>
+                <option value="Cooperativa Capiatá">Cooperativa Capiatá</option>
                 <option value="Cooperativa San Lorenzo">Cooperativa San Lorenzo</option>
                 <option value="Cabal Cooperativa">Cabal Cooperativa</option>
               </optgroup>
-              <optgroup label="ðŸ“± Billeteras / SIPAP">
+              <optgroup label="📱 Billeteras / SIPAP">
                 <option value="Mango">Mango</option>
                 <option value="Tigo Money">Tigo Money</option>
                 <option value="Personal Pay">Personal Pay</option>
@@ -1746,15 +1746,15 @@
       const msg = $('ruc-status-msg');
       if (msg) {
         msg.className = 'text-[11px] text-emerald-700 font-bold mt-1';
-        msg.textContent = `ðŸ’¾ Guardado: ${rucVal || '(vacÃ­o)'}`;
+        msg.textContent = `💾 Guardado: ${rucVal || '(vacío)'}`;
       }
-      toast(`âœ… RUC guardado: ${rucVal}`);
+      toast(`✅ RUC guardado: ${rucVal}`);
       renderClientes();
     }
 
     async function guardarSheetCliente(nombreOriginal) {
       const limpioNombre = ($('ed-cli-nombre')?.value || '').trim();
-      if (!limpioNombre) return toast('El nombre no puede estar vacÃ­o', 'error');
+      if (!limpioNombre) return toast('El nombre no puede estar vacío', 'error');
       const rucEl = $('ed-cli-ruc');
       const ruc = (rucEl ? rucEl.value : '').trim();
       const telefono = ($('ed-cli-tel')?.value || '').trim();
@@ -1780,12 +1780,12 @@
       clientesLocal[limpioNombre] = { ruc, telefono, email, direccion, notas, banco, alias_banco, titular_banco };
       LS.set('mt_clientes', clientesLocal);
       cerrarSheet();
-      toast('âœ… Datos del cliente guardados');
+      toast('✅ Datos del cliente guardados');
       await cargarTodo();
     }
 
     async function borrarCliente(nombre) {
-      if (!confirm(`Â¿Borrar al cliente "${nombre}"?`)) return;
+      if (!confirm(`¿Borrar al cliente "${nombre}"?`)) return;
       delete clientesLocal[nombre];
       LS.set('mt_clientes', clientesLocal);
       const movsCli = (resumen?.movimientos || []).filter(m => m.cliente === nombre);
@@ -1823,8 +1823,8 @@
               ? 'text-[11px] text-amber-700 font-bold mt-1'
               : 'text-[11px] text-emerald-700 font-bold mt-1';
             msg.textContent = data.nombre
-              ? `âœ“ ${data.nombre} (${data.ruc})`
-              : `âœ“ ${data.estado || 'RUC listo: ' + data.ruc}`;
+              ? `✓ ${data.nombre} (${data.ruc})`
+              : `✓ ${data.estado || 'RUC listo: ' + data.ruc}`;
           }
         }
       } catch (e) {
@@ -1877,33 +1877,33 @@
         const info = infoRubro(p.rubro);
         const bajos = conStock().filter(x => x.rubro === p.rubro && esBajo(x));
         const msg = `Hola ${p.nombre}! Te escribo de ${ajustes.negocio}. Quisiera hacer un pedido` +
-          (bajos.length ? `:\n${bajos.map(x => `â€¢ ${x.nombre}`).join('\n')}` : '.') + '\nÂ¡Gracias!';
+          (bajos.length ? `:\n${bajos.map(x => `• ${x.nombre}`).join('\n')}` : '.') + '\n¡Gracias!';
         return `<div class="bg-white rounded-3xl shadow-sm p-4">
           <div class="flex items-center gap-3">
             <div class="w-11 h-11 rounded-2xl ${info.bg} grid place-items-center text-lg">${info.emoji}</div>
             <div class="flex-1 min-w-0">
               <p class="font-extrabold truncate">${esc(p.nombre)}</p>
-              <p class="text-xs text-slate-500 truncate">${esc(info.nombre)}${p.telefono ? ' Â· ' + esc(p.telefono) : ''}</p>
+              <p class="text-xs text-slate-500 truncate">${esc(info.nombre)}${p.telefono ? ' · ' + esc(p.telefono) : ''}</p>
             </div>
             <button onclick="borrarProveedor('${esc(p.id)}')" class="text-slate-400 text-xs font-bold px-2">Borrar</button>
           </div>
           ${p.notas ? `<p class="text-xs text-slate-500 mt-2 bg-slate-50 rounded-xl px-3 py-2">${esc(p.notas)}</p>` : ''}
-          ${bajos.length ? `<p class="text-xs text-rose-600 font-semibold mt-2">ðŸ”” ${bajos.length} producto${bajos.length > 1 ? 's' : ''} para reponer</p>` : ''}
+          ${bajos.length ? `<p class="text-xs text-rose-600 font-semibold mt-2">🔔 ${bajos.length} producto${bajos.length > 1 ? 's' : ''} para reponer</p>` : ''}
           <a href="${waLink(p.telefono, msg)}" target="_blank" rel="noopener" class="mt-3 w-full flex items-center justify-center gap-2 bg-[#25D366] text-white text-sm font-extrabold py-2.5 rounded-2xl">${icoWa} Hacer pedido</a>
         </div>`;
-      }).join('') : `<div class="bg-white rounded-3xl shadow-sm lg:col-span-2">${vacio('Sin proveedores', 'AgregÃ¡ a quiÃ©n le comprÃ¡s para pedir rÃ¡pido por WhatsApp', 'ðŸšš')}</div>`;
+      }).join('') : `<div class="bg-white rounded-3xl shadow-sm lg:col-span-2">${vacio('Sin proveedores', 'Agregá a quién le comprás para pedir rápido por WhatsApp', '🚚')}</div>`;
     }
     function guardarProveedor() {
       const nombre = $('prov-nombre').value.trim();
-      if (!nombre) return toast('EscribÃ­ el nombre', 'error');
+      if (!nombre) return toast('Escribí el nombre', 'error');
       proveedores.push({ id: Date.now().toString(36), nombre, telefono: $('prov-tel').value.trim(), rubro: $('prov-rubro').value, notas: $('prov-notas').value.trim() });
       LS.set('mt_proveedores', proveedores);
       ['prov-nombre', 'prov-tel', 'prov-notas'].forEach(i => $(i).value = '');
       $('form-proveedor').open = false;
-      toast('âœ… Proveedor guardado'); renderProveedores();
+      toast('✅ Proveedor guardado'); renderProveedores();
     }
     function borrarProveedor(id) {
-      if (!confirm('Â¿Borrar este proveedor?')) return;
+      if (!confirm('¿Borrar este proveedor?')) return;
       proveedores = proveedores.filter(p => p.id !== id);
       LS.set('mt_proveedores', proveedores); renderProveedores();
     }
@@ -1915,11 +1915,11 @@
       cotEdit = { items: [] };
       ['cot-cliente', 'cot-tel', 'cot-notas', 'cot-man-nombre', 'cot-man-precio'].forEach(i => $(i).value = '');
       $('cot-validez').value = 7;
-      $('cot-prod').innerHTML = conStock().map(p => `<option value="${esc(p.id)}">${infoRubro(p.rubro).emoji} ${esc(p.nombre)} Â· ${fmtGs(p.precio_venta)}</option>`).join('') || '<option value="">Sin productos</option>';
+      $('cot-prod').innerHTML = conStock().map(p => `<option value="${esc(p.id)}">${infoRubro(p.rubro).emoji} ${esc(p.nombre)} · ${fmtGs(p.precio_venta)}</option>`).join('') || '<option value="">Sin productos</option>';
       $('lista-clientes').innerHTML = nombresClientes().map(c => `<option value="${esc(c)}"></option>`).join('');
       $('cot-lista-wrap').classList.add('hidden');
       $('cot-editor').classList.remove('hidden');
-      $('titulo-vista').textContent = 'Nueva cotizaciÃ³n';
+      $('titulo-vista').textContent = 'Nueva cotización';
       renderCotItems();
     }
     function cerrarEditorCot() {
@@ -1940,7 +1940,7 @@
     }
     function cotAgregarManual() {
       const nombre = $('cot-man-nombre').value.trim(), precio = soloDigitos($('cot-man-precio').value);
-      if (!nombre || !precio) return toast('CompletÃ¡ Ã­tem y precio', 'error');
+      if (!nombre || !precio) return toast('Completá ítem y precio', 'error');
       cotEdit.items.push({ nombre, precio, cant: 1, producto_id: null, rubro: $('cot-rubro').value });
       $('cot-man-nombre').value = ''; $('cot-man-precio').value = '';
       renderCotItems();
@@ -1956,14 +1956,14 @@
         <li class="py-2.5 flex items-center gap-2">
           <div class="flex-1 min-w-0"><p class="text-sm font-semibold truncate">${esc(it.nombre)}</p><p class="text-xs text-slate-500">${fmtGs(it.precio)} c/u</p></div>
           <div class="flex items-center bg-slate-100 rounded-xl">
-            <button onclick="cotCambiar(${i},-1)" class="w-8 h-8 font-bold">âˆ’</button><span class="w-6 text-center text-sm font-extrabold">${it.cant}</span><button onclick="cotCambiar(${i},1)" class="w-8 h-8 font-bold">+</button>
+            <button onclick="cotCambiar(${i},-1)" class="w-8 h-8 font-bold">−</button><span class="w-6 text-center text-sm font-extrabold">${it.cant}</span><button onclick="cotCambiar(${i},1)" class="w-8 h-8 font-bold">+</button>
           </div>
           <span class="w-24 text-right text-sm font-extrabold">${fmtGs(it.cant * it.precio)}</span>
-        </li>`).join('') : '<li class="py-6 text-center text-sm text-slate-400">AgregÃ¡ productos o Ã­tems arriba</li>';
+        </li>`).join('') : '<li class="py-6 text-center text-sm text-slate-400">Agregá productos o ítems arriba</li>';
       $('cot-total').textContent = fmtGs(totalCot(cotEdit));
     }
     function guardarCotizacion() {
-      if (!cotEdit.items.length) return toast('AgregÃ¡ al menos un Ã­tem', 'error');
+      if (!cotEdit.items.length) return toast('Agregá al menos un ítem', 'error');
       const numero = (cotizaciones.reduce((mx, c) => Math.max(mx, c.numero), 0) || 0) + 1;
       const cliente = $('cot-cliente').value.trim(), telefono = $('cot-tel').value.trim();
       const cot = { id: Date.now().toString(36), numero, cliente, telefono, items: cotEdit.items, fecha: new Date().toISOString(),
@@ -1972,7 +1972,7 @@
       LS.set('mt_cotizaciones', cotizaciones);
       if (cliente && telefono && !telCliente(cliente)) { clientesLocal[cliente] = { telefono }; LS.set('mt_clientes', clientesLocal); }
       cerrarEditorCot(); renderCotizaciones();
-      toast('âœ… CotizaciÃ³n guardada');
+      toast('✅ Cotización guardada');
       abrirCotizacion(cot.id);
     }
     function renderCotizaciones() {
@@ -1980,55 +1980,55 @@
         const vencida = c.estado === 'pendiente' && (Date.now() - new Date(c.fecha)) > c.validez * 86400000;
         const est = c.estado === 'vendida' ? ['Vendida', 'bg-emerald-100 text-emerald-700'] : vencida ? ['Vencida', 'bg-slate-200 text-slate-600'] : ['Pendiente', 'bg-amber-100 text-amber-800'];
         return `<button onclick="abrirCotizacion('${c.id}')" class="w-full text-left bg-white rounded-3xl shadow-sm p-4 flex items-center gap-3 active:scale-[.99] transition">
-          <div class="w-11 h-11 rounded-2xl bg-blue-50 grid place-items-center text-lg">ðŸ§¾</div>
+          <div class="w-11 h-11 rounded-2xl bg-blue-50 grid place-items-center text-lg">🧾</div>
           <div class="flex-1 min-w-0">
-            <p class="font-extrabold truncate">NÂº ${c.numero} Â· ${esc(c.cliente || 'Sin cliente')}</p>
-            <p class="text-xs text-slate-500">${new Date(c.fecha).toLocaleDateString('es-PY')} Â· ${c.items.length} Ã­tem${c.items.length > 1 ? 's' : ''}</p>
+            <p class="font-extrabold truncate">Nº ${c.numero} · ${esc(c.cliente || 'Sin cliente')}</p>
+            <p class="text-xs text-slate-500">${new Date(c.fecha).toLocaleDateString('es-PY')} · ${c.items.length} ítem${c.items.length > 1 ? 's' : ''}</p>
           </div>
           <div class="text-right"><p class="font-extrabold text-sm">${fmtGs(totalCot(c))}</p><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${est[1]}">${est[0]}</span></div>
         </button>`;
-      }).join('') : `<div class="bg-white rounded-3xl shadow-sm lg:col-span-2">${vacio('Sin cotizaciones', 'ArmÃ¡ presupuestos para eventos, pedidos grandes o mayoristas', 'ðŸ§¾')}</div>`;
+      }).join('') : `<div class="bg-white rounded-3xl shadow-sm lg:col-span-2">${vacio('Sin cotizaciones', 'Armá presupuestos para eventos, pedidos grandes o mayoristas', '🧾')}</div>`;
     }
     function textoCotizacion(c) {
-      return `*${ajustes.negocio}* â€” CotizaciÃ³n NÂº ${c.numero}\n${c.cliente ? 'Para: ' + c.cliente + '\n' : ''}\n` +
-        c.items.map(it => `â€¢ ${it.cant} Ã— ${it.nombre} = ${fmtGs(it.cant * it.precio)}`).join('\n') +
-        `\n\n*Total: ${fmtGs(totalCot(c))}*\nVÃ¡lida por ${c.validez} dÃ­as.${c.notas ? '\n' + c.notas : ''}`;
+      return `*${ajustes.negocio}* — Cotización Nº ${c.numero}\n${c.cliente ? 'Para: ' + c.cliente + '\n' : ''}\n` +
+        c.items.map(it => `• ${it.cant} × ${it.nombre} = ${fmtGs(it.cant * it.precio)}`).join('\n') +
+        `\n\n*Total: ${fmtGs(totalCot(c))}*\nVálida por ${c.validez} días.${c.notas ? '\n' + c.notas : ''}`;
     }
     function abrirCotizacion(id) {
       const c = cotizaciones.find(x => x.id === id);
       if (!c) return;
       abrirSheet(`
-        <p class="text-xs font-bold uppercase text-slate-500">CotizaciÃ³n NÂº ${c.numero}</p>
+        <p class="text-xs font-bold uppercase text-slate-500">Cotización Nº ${c.numero}</p>
         <p class="text-xl font-black">${esc(c.cliente || 'Sin cliente')}</p>
         <ul class="mt-3 bg-slate-50 rounded-2xl px-4 divide-y divide-slate-200 text-sm">
-          ${c.items.map(it => `<li class="py-2 flex justify-between gap-2"><span class="truncate">${it.cant} Ã— ${esc(it.nombre)}</span><b>${fmtGs(it.cant * it.precio)}</b></li>`).join('')}
+          ${c.items.map(it => `<li class="py-2 flex justify-between gap-2"><span class="truncate">${it.cant} × ${esc(it.nombre)}</span><b>${fmtGs(it.cant * it.precio)}</b></li>`).join('')}
         </ul>
         <div class="flex justify-between items-center mt-3 px-1"><span class="font-bold text-slate-500">Total</span><span class="text-2xl font-black">${fmtGs(totalCot(c))}</span></div>
         <div class="mt-4 space-y-2">
-          <button onclick="imagenCotizacion('${c.id}')" class="btn-sheet bg-slate-900 text-white">ðŸ§¾ Descargar / compartir imagen</button>
+          <button onclick="imagenCotizacion('${c.id}')" class="btn-sheet bg-slate-900 text-white">🧾 Descargar / compartir imagen</button>
           <a href="${waLink(c.telefono || telCliente(c.cliente), textoCotizacion(c))}" target="_blank" rel="noopener" class="btn-sheet bg-[#25D366] text-white">${icoWa} Enviar por WhatsApp</a>
           ${c.estado !== 'vendida' ? `
-          <p class="text-xs font-bold text-slate-500 pt-2">Â¿El cliente aceptÃ³? Convertila en venta:</p>
+          <p class="text-xs font-bold text-slate-500 pt-2">¿El cliente aceptó? Convertila en venta:</p>
           <div class="grid grid-cols-2 gap-2">
             <button onclick="convertirCotizacion('${c.id}', true, this)" class="btn-sheet bg-teal-600 text-white">Cobrada</button>
             <button onclick="convertirCotizacion('${c.id}', false, this)" class="btn-sheet bg-marca">Fiada</button>
-          </div>` : '<p class="text-center text-sm font-bold text-emerald-700 py-2">âœ… Ya se convirtiÃ³ en venta</p>'}
-          <button onclick="borrarCotizacion('${c.id}')" class="btn-sheet text-rose-600">Eliminar cotizaciÃ³n</button>
+          </div>` : '<p class="text-center text-sm font-bold text-emerald-700 py-2">✅ Ya se convirtió en venta</p>'}
+          <button onclick="borrarCotizacion('${c.id}')" class="btn-sheet text-rose-600">Eliminar cotización</button>
         </div>`);
     }
     async function imagenCotizacion(id) {
       const c = cotizaciones.find(x => x.id === id);
       const vence = new Date(new Date(c.fecha).getTime() + c.validez * 86400000);
       const blob = await generarImagen({
-        titulo: 'CotizaciÃ³n', numero: 'NÂº ' + c.numero, fecha: new Date(c.fecha).toLocaleDateString('es-PY'),
-        cliente: c.cliente, items: c.items, lineas: [['VÃ¡lida hasta', vence.toLocaleDateString('es-PY')]], nota: c.notas
+        titulo: 'Cotización', numero: 'Nº ' + c.numero, fecha: new Date(c.fecha).toLocaleDateString('es-PY'),
+        cliente: c.cliente, items: c.items, lineas: [['Válida hasta', vence.toLocaleDateString('es-PY')]], nota: c.notas
       });
-      compartirBlob(blob, `cotizacion-${c.numero}.png`, `${ajustes.negocio} - CotizaciÃ³n ${c.numero}`);
+      compartirBlob(blob, `cotizacion-${c.numero}.png`, `${ajustes.negocio} - Cotización ${c.numero}`);
     }
     async function convertirCotizacion(id, pagado, btn) {
       const c = cotizaciones.find(x => x.id === id);
-      if (!pagado && !c.cliente) return toast('Para fiar, la cotizaciÃ³n necesita cliente', 'error');
-      btn.disabled = true; btn.textContent = 'Guardandoâ€¦';
+      if (!pagado && !c.cliente) return toast('Para fiar, la cotización necesita cliente', 'error');
+      btn.disabled = true; btn.textContent = 'Guardando…';
       try {
         for (const it of c.items) {
           const res = await fetch(`${API}/movimientos`, {
@@ -2040,19 +2040,19 @@
         }
         c.estado = 'vendida';
         LS.set('mt_cotizaciones', cotizaciones);
-        cerrarSheet(); toast('âœ… Venta registrada'); renderCotizaciones(); cargarTodo();
+        cerrarSheet(); toast('✅ Venta registrada'); renderCotizaciones(); cargarTodo();
       } catch (e) {
-        toast('Error al registrar. RevisÃ¡ movimientos antes de reintentar.', 'error');
+        toast('Error al registrar. Revisá movimientos antes de reintentar.', 'error');
         btn.disabled = false; btn.textContent = pagado ? 'Cobrada' : 'Fiada';
       }
     }
     function borrarCotizacion(id) {
-      if (!confirm('Â¿Eliminar esta cotizaciÃ³n?')) return;
+      if (!confirm('¿Eliminar esta cotización?')) return;
       cotizaciones = cotizaciones.filter(c => c.id !== id);
       LS.set('mt_cotizaciones', cotizaciones); cerrarSheet(); renderCotizaciones();
     }
 
-    /* ====================== REPORTES / ESTADÃSTICAS ====================== */
+    /* ====================== REPORTES / ESTADÍSTICAS ====================== */
     function barras(cont, filas, color, conSigno = false) {
       // filas: [{ etq, valor, sub }]
       const max = Math.max(1, ...filas.map(f => Math.abs(f.valor)));
@@ -2065,7 +2065,7 @@
     function renderReportes() {
       if (!resumen) return;
       const conFechas = hayFechas();
-      const ops = conFechas ? [{ v: '7', l: '7 dÃ­as' }, { v: '30', l: '30 dÃ­as' }, { v: 'mes', l: 'Este mes' }, { v: 'todo', l: 'Todo' }] : [{ v: 'todo', l: 'Todo' }];
+      const ops = conFechas ? [{ v: '7', l: '7 días' }, { v: '30', l: '30 días' }, { v: 'mes', l: 'Este mes' }, { v: 'todo', l: 'Todo' }] : [{ v: 'todo', l: 'Todo' }];
       if (!conFechas) periodoRep = 'todo';
       chips('chips-rep-periodo', ops, periodoRep, v => { periodoRep = v; renderReportes(); });
       const movs = filtrarPeriodo(resumen.movimientos, periodoRep);
@@ -2074,7 +2074,7 @@
       const kpi = (t, v, cls = '') => `<div class="bg-white rounded-2xl p-3 shadow-sm"><p class="text-[11px] font-semibold text-slate-500">${t}</p><p class="font-black ${cls}">${v}</p></div>`;
       $('rep-kpis').innerHTML = kpi('Ganancia', fmtGs(d.utilidad), d.utilidad < 0 ? 'text-rose-600' : '') +
         kpi('Ventas cobradas', fmtGs(d.ingresos), 'text-teal-700') + kpi('Gastos', fmtGs(d.egresos), 'text-rose-600') +
-        kpi('Ticket promedio', fmtGs(ticket) + ` <span class="text-[11px] text-slate-400 font-semibold">Â· ${d.nVentas} ventas</span>`);
+        kpi('Ticket promedio', fmtGs(ticket) + ` <span class="text-[11px] text-slate-400 font-semibold">· ${d.nVentas} ventas</span>`);
 
       chartDias(movs, conFechas);
 
@@ -2087,18 +2087,18 @@
       const agrupar = (tipo) => {
         const g = {};
         movs.filter(m => m.tipo === tipo).forEach(m => {
-          const k = m.concepto || 'â€”';
+          const k = m.concepto || '—';
           g[k] ||= { v: 0, n: 0 }; g[k].v += Number(m.monto) || 0; g[k].n += Number(m.cantidad) || 1;
         });
         return Object.entries(g).sort((a, b) => b[1].v - a[1].v).slice(0, 6);
       };
-      barras('rep-top', agrupar('venta').map(([k, o]) => ({ etq: esc(k), valor: o.v, sub: `Â· ${o.n} u.` })), C_VENTA);
+      barras('rep-top', agrupar('venta').map(([k, o]) => ({ etq: esc(k), valor: o.v, sub: `· ${o.n} u.` })), C_VENTA);
       barras('rep-gastos', agrupar('gasto').map(([k, o]) => ({ etq: esc(k), valor: o.v })), C_GASTO);
     }
     function chartDias(movs, conFechas) {
       const cont = $('rep-chart-dias');
-      if (!conFechas) { cont.innerHTML = '<p class="text-xs text-slate-400 py-6 text-center">Este grÃ¡fico aparece cuando el servidor guarda la fecha de cada movimiento.</p>'; return; }
-      // dÃ­as del periodo (mÃ¡x 31)
+      if (!conFechas) { cont.innerHTML = '<p class="text-xs text-slate-400 py-6 text-center">Este gráfico aparece cuando el servidor guarda la fecha de cada movimiento.</p>'; return; }
+      // días del periodo (máx 31)
       const fin = new Date(); fin.setHours(0, 0, 0, 0);
       let ini = inicioPeriodo(periodoRep);
       if (!ini) { const fs = movs.map(fechaDe).filter(Boolean); ini = fs.length ? new Date(Math.min(...fs)) : new Date(fin); ini.setHours(0, 0, 0, 0); }
@@ -2117,7 +2117,7 @@
       const bw = Math.max(2, Math.min(14, slot / 2 - 2));
       const y = (v) => pt + (H - pt - pb) * (1 - v / max);
       const abrev = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(Math.round(n));
-      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Ventas y gastos por dÃ­a">`;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Ventas y gastos por día">`;
       [0.5, 1].forEach(fr => { const yy = y(max * fr); svg += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="#e2e8f0" stroke-dasharray="3 4"/><text x="0" y="${yy + 3}" font-size="10" fill="#94a3b8">${abrev(max * fr)}</text>`; });
       svg += `<line x1="${pl}" x2="${W - pr}" y1="${y(0)}" y2="${y(0)}" stroke="#cbd5e1"/>`;
       const paso = Math.ceil(dias.length / 8);
@@ -2135,7 +2135,7 @@
         const mostrar = (ev) => {
           const d = dias[g.dataset.i];
           tip.innerHTML = `<b>${d.d.toLocaleDateString('es-PY', { weekday: 'short', day: 'numeric', month: 'short' })}</b><br>
-            <span style="color:#5eead4">â– </span> Ventas ${fmtGs(d.v)}<br><span style="color:#fda4af">â– </span> Gastos ${fmtGs(d.g)}`;
+            <span style="color:#5eead4">■</span> Ventas ${fmtGs(d.v)}<br><span style="color:#fda4af">■</span> Gastos ${fmtGs(d.g)}`;
           tip.classList.remove('hidden');
           const r = cont.getBoundingClientRect(), gx = g.getBoundingClientRect();
           tip.style.left = Math.min(r.width - 150, Math.max(0, gx.left - r.left + gx.width / 2 - 75)) + 'px';
@@ -2151,12 +2151,12 @@
 
     /* ====================== EXPORTAR EXCEL ====================== */
     async function exportarExcel() {
-      if (!resumen) return toast('EsperÃ¡ a que carguen los datos', 'error');
-      const btn = $('btn-excel'); if (btn) btn.textContent = 'â€¦';
+      if (!resumen) return toast('Esperá a que carguen los datos', 'error');
+      const btn = $('btn-excel'); if (btn) btn.textContent = '…';
       const movs = ordenar(resumen.movimientos).map(m => ({
-        'NÂº': m.id, 'Fecha': fechaDe(m) ? fechaLarga(fechaDe(m)) : '', 'Negocio': infoRubro(m.rubro).nombre,
+        'Nº': m.id, 'Fecha': fechaDe(m) ? fechaLarga(fechaDe(m)) : '', 'Negocio': infoRubro(m.rubro).nombre,
         'Tipo': m.tipo === 'venta' ? 'Venta' : 'Gasto', 'Concepto': m.concepto, 'Cliente': m.cliente || '',
-        'MÃ©todo de pago': m.metodo_pago || '', 'Estado': m.tipo === 'venta' && !m.pagado ? 'Fiado' : 'Pagado',
+        'Método de pago': m.metodo_pago || '', 'Estado': m.tipo === 'venta' && !m.pagado ? 'Fiado' : 'Pagado',
         'Monto (Gs.)': (m.tipo === 'venta' ? 1 : -1) * (Number(m.monto) || 0)
       }));
       const inv = productosCache.map(p => ({ 'Producto': p.nombre, 'Negocio': infoRubro(p.rubro).nombre, 'Precio venta': Number(p.precio_venta) || 0,
@@ -2179,16 +2179,16 @@
         hoja(inv, 'Inventario', [30, 16, 13, 13, 8, 18]);
         hoja(fia, 'Fiados', [20, 30, 16, 14, 18]);
         XLSX.writeFile(wb, `Reporte-${ajustes.negocio.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-')}-${hoy}.xlsx`);
-        toast('â¬‡ Reporte descargado');
+        toast('⬇ Reporte descargado');
       } catch (e) {
         // respaldo: CSV de movimientos
-        const cols = Object.keys(movs[0] || { 'NÂº': '' });
-        const csv = 'ï»¿' + [cols.join(';'), ...movs.map(r => cols.map(c => `"${String(r[c]).replace(/"/g, '""')}"`).join(';'))].join('\n');
+        const cols = Object.keys(movs[0] || { 'Nº': '' });
+        const csv = '﻿' + [cols.join(';'), ...movs.map(r => cols.map(c => `"${String(r[c]).replace(/"/g, '""')}"`).join(';'))].join('\n');
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
         a.download = `movimientos-${hoy}.csv`; a.click();
         toast('Descargado en CSV (se abre en Excel)');
-      } finally { if (btn) btn.textContent = 'â¬‡ Excel'; }
+      } finally { if (btn) btn.textContent = '⬇ Excel'; }
     }
 
     /* ====================== TIENDA ====================== */
@@ -2203,7 +2203,7 @@
       $('tienda-link').value = link;
       $('tienda-abrir').href = link;
       $('tienda-aviso').innerHTML = ajustes.whatsapp ? '' :
-        `<button onclick="mostrarTab('ajustes')" class="w-full text-left bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-sm"><b>Falta tu WhatsApp.</b> Cargalo en Ajustes para recibir los pedidos â€º</button>`;
+        `<button onclick="mostrarTab('ajustes')" class="w-full text-left bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-sm"><b>Falta tu WhatsApp.</b> Cargalo en Ajustes para recibir los pedidos ›</button>`;
       const visibles = conStock().filter(p => Number(p.stock) > 0).length;
       $('tienda-info').textContent = `${visibles} producto${visibles === 1 ? '' : 's'} con stock se muestran en la tienda. Los agotados aparecen como "Agotado". Los precios y el stock se actualizan solos desde tu inventario.`;
     }
@@ -2212,7 +2212,7 @@
       catch (e) { $('tienda-link').select(); document.execCommand('copy'); toast('Link copiado'); }
     }
     function compartirTienda() {
-      const txt = `Â¡MirÃ¡ el catÃ¡logo de ${ajustes.negocio} y hacÃ© tu pedido! ðŸ‘‰ ${linkTienda()}`;
+      const txt = `¡Mirá el catálogo de ${ajustes.negocio} y hacé tu pedido! 👉 ${linkTienda()}`;
       if (navigator.share) navigator.share({ text: txt }).catch(() => {});
       else window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
@@ -2221,7 +2221,7 @@
     function aplicarAjustes() {
       document.querySelectorAll('.nombre-negocio').forEach(el => el.textContent = ajustes.negocio);
       document.querySelectorAll('.logo-iniciales').forEach(el => el.textContent = iniciales(ajustes.negocio));
-      document.title = `${ajustes.negocio} â€” GestiÃ³n de Negocio`;
+      document.title = `${ajustes.negocio} — Gestión de Negocio`;
     }
     function renderAjustes() {
       $('aj-negocio').value = ajustes.negocio;
@@ -2230,7 +2230,7 @@
       $('aj-umbral').value = ajustes.umbral;
       const perm = 'Notification' in window ? Notification.permission : 'no';
       const b = $('btn-notif');
-      b.textContent = perm === 'granted' ? 'ðŸ”” Notificaciones activadas' : perm === 'denied' ? 'Bloqueadas en el navegador' : 'Activar notificaciones';
+      b.textContent = perm === 'granted' ? '🔔 Notificaciones activadas' : perm === 'denied' ? 'Bloqueadas en el navegador' : 'Activar notificaciones';
       b.disabled = perm === 'granted' || perm === 'denied' || perm === 'no';
       b.classList.toggle('opacity-60', b.disabled);
     }
@@ -2241,7 +2241,7 @@
       ajustes.umbral = Math.max(0, Number($('aj-umbral').value) || 0);
       LS.set('mt_ajustes', ajustes);
       aplicarAjustes();
-      toast('âœ… Ajustes guardados');
+      toast('✅ Ajustes guardados');
       cargarTodo();
     }
 
@@ -2249,11 +2249,11 @@
     async function guardarMovimiento() {
       const concepto = $('concepto').value.trim();
       const monto = soloDigitos($('monto').value);
-      if (!monto) { toast('IngresÃ¡ el valor', 'error'); $('monto').focus(); return; }
-      if (!concepto) { toast('IngresÃ¡ el concepto', 'error'); $('concepto').focus(); return; }
+      if (!monto) { toast('Ingresá el valor', 'error'); $('monto').focus(); return; }
+      if (!concepto) { toast('Ingresá el concepto', 'error'); $('concepto').focus(); return; }
       const esFiado = tipoActual === 'venta' && estadoPago === 'fiado';
       const nombreCli = $('cliente').value.trim();
-      if (esFiado && !nombreCli) { toast('EscribÃ­ el nombre del cliente', 'error'); $('cliente').focus(); return; }
+      if (esFiado && !nombreCli) { toast('Escribí el nombre del cliente', 'error'); $('cliente').focus(); return; }
       const prod = productoSeleccionado();
       const prodId = prod ? Number(prod.id) : null;
       const cantidad = Math.max(1, Number($('cantidad').value) || 1);
@@ -2271,11 +2271,11 @@
           })
         });
         if (!res.ok) throw new Error();
-        toast(tipoActual === 'venta' ? 'âœ… Venta registrada' : 'âœ… Gasto registrado');
+        toast(tipoActual === 'venta' ? '✅ Venta registrada' : '✅ Gasto registrado');
         limpiarFormulario();
         mostrarTab('inicio');
       } catch (e) {
-        toast('No se pudo guardar. RevisÃ¡ la conexiÃ³n.', 'error');
+        toast('No se pudo guardar. Revisá la conexión.', 'error');
       } finally {
         btn.disabled = false; btn.classList.remove('opacity-60');
       }
@@ -2285,7 +2285,7 @@
       const precio_venta = soloDigitos($('prod-venta').value);
       const precio_costo = soloDigitos($('prod-costo').value);
       const stock = Number($('prod-stock').value) || 0;
-      if (!nombre || !precio_venta) { toast('CompletÃ¡ nombre y precio de venta', 'error'); return; }
+      if (!nombre || !precio_venta) { toast('Completá nombre y precio de venta', 'error'); return; }
       const btn = $('btn-guardar-prod');
       btn.disabled = true; btn.classList.add('opacity-60');
       try {
@@ -2297,7 +2297,7 @@
         ['prod-nombre', 'prod-venta', 'prod-costo', 'prod-stock'].forEach(id => $(id).value = '');
         actualizarMargen();
         $('form-producto').open = false;
-        toast('âœ… Producto guardado');
+        toast('✅ Producto guardado');
         cargarTodo();
       } catch (e) {
         toast('No se pudo guardar el producto', 'error');
@@ -2306,11 +2306,11 @@
       }
     }
     async function saldar(id, btn) {
-      if (btn) { btn.disabled = true; btn.textContent = 'â€¦'; }
+      if (btn) { btn.disabled = true; btn.textContent = '…'; }
       try {
         const res = await fetch(`${API}/movimientos/${encodeURIComponent(id)}/saldar`, { method: 'PATCH' });
         if (!res.ok) throw new Error();
-        toast('ðŸ’° Marcado como cobrado');
+        toast('💰 Marcado como cobrado');
       } catch (e) {
         toast('No se pudo marcar como cobrado', 'error');
       }
@@ -2343,7 +2343,7 @@
         <p class="text-xs text-slate-500">Control general para tu negocio</p>
       </div>
       <div class="bg-slate-100 p-1 rounded-2xl grid grid-cols-2 gap-1 text-sm font-bold">
-        <button type="button" id="tab-auth-login" onclick="setAuthMode('login')" class="py-2 rounded-xl bg-white shadow text-slate-900">Iniciar sesiÃ³n</button>
+        <button type="button" id="tab-auth-login" onclick="setAuthMode('login')" class="py-2 rounded-xl bg-white shadow text-slate-900">Iniciar sesión</button>
         <button type="button" id="tab-auth-reg" onclick="setAuthMode('register')" class="py-2 rounded-xl text-slate-500">Registrarse</button>
       </div>
       <div class="space-y-3">
@@ -2356,9 +2356,9 @@
           <input id="auth-email" type="email" placeholder="correo@ejemplo.com" class="campo" />
         </div>
         <div>
-          <label class="lbl">ContraseÃ±a</label>
+          <label class="lbl">Contraseña</label>
           <div class="relative">
-            <input id="auth-pass" type="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" class="campo pr-12" />
+            <input id="auth-pass" type="password" placeholder="••••••••" class="campo pr-12" />
             <button type="button" onclick="togglePassVisibility()" id="btn-toggle-pass"
               class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-slate-900 px-1.5 py-1">
               Mostrar
@@ -2378,7 +2378,7 @@
   <div class="bg-white rounded-3xl shadow-xl w-full max-w-lg p-5 space-y-3 max-h-[90vh] overflow-y-auto">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
       <h3 class="font-extrabold text-base text-slate-900">Editar cliente</h3>
-      <button type="button" onclick="cerrarModalEditarCliente()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center">âœ•</button>
+      <button type="button" onclick="cerrarModalEditarCliente()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center">✕</button>
     </div>
     <input type="hidden" id="edit-cli-orig-nombre" />
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2388,7 +2388,7 @@
       </div>
       <div>
         <div class="flex items-center justify-between gap-2">
-          <label class="lbl !mb-0">RUC / CÃ©dula de identidad</label>
+          <label class="lbl !mb-0">RUC / Cédula de identidad</label>
           <button type="button" id="btn-sync-edit-ruc" onclick="sincronizarRucEditarCliente(true)" class="text-[11px] font-extrabold text-amber-700 hover:underline">Sincronizar RUC</button>
         </div>
         <input id="edit-cli-ruc" type="text" onchange="sincronizarRucEditarCliente(false)" onblur="sincronizarRucEditarCliente(false)" class="campo mt-1" />
@@ -2399,11 +2399,11 @@
         <input id="edit-cli-tel" type="tel" class="campo" />
       </div>
       <div>
-        <label class="lbl">Correo electrÃ³nico</label>
+        <label class="lbl">Correo electrónico</label>
         <input id="edit-cli-email" type="email" class="campo" />
       </div>
       <div class="sm:col-span-2">
-        <label class="lbl">DirecciÃ³n</label>
+        <label class="lbl">Dirección</label>
         <input id="edit-cli-dir" type="text" class="campo" />
       </div>
       <div class="sm:col-span-2">
@@ -2465,7 +2465,7 @@
 
     try {
       const headers = (typeof authHeaders === 'function') ? authHeaders() : {};
-      const res = await fetch("https://treinta.duckdns.org/api/ruc/consultar?q=" + encodeURIComponent(limpio), { headers });
+      const res = await fetch("https://treinta.duckdns.org/api/ruc/consultar?q=' + encodeURIComponent(limpio), { headers });
       const data = await res.json();
       if (res.ok && data && data.encontrado) {
         if (data.ruc) rucEl.value = data.ruc;
@@ -2479,12 +2479,12 @@
             ? 'text-[11px] text-amber-700 font-bold mt-1 min-h-[14px]'
             : 'text-[11px] text-emerald-700 font-bold mt-1 min-h-[14px]';
           msgEl.textContent = data.nombre
-            ? `âœ“ ${data.nombre} (${data.ruc || rucEl.value})`
-            : `âœ“ ${data.estado || 'RUC listo: ' + (data.ruc || rucEl.value)}`;
+            ? `✓ ${data.nombre} (${data.ruc || rucEl.value})`
+            : `✓ ${data.estado || 'RUC listo: ' + (data.ruc || rucEl.value)}`;
         }
       } else if (msgEl) {
         msgEl.className = 'text-[11px] text-amber-700 mt-1 min-h-[14px]';
-        msgEl.textContent = (data && (data.estado || data.detail)) || 'No se encontrÃ³ el RUC/CI';
+        msgEl.textContent = (data && (data.estado || data.detail)) || 'No se encontró el RUC/CI';
       }
     } catch (_) {
       if (msgEl) {
@@ -2715,12 +2715,12 @@
     const contador = document.getElementById('catalogo-prod-contador');
 
     if (contador) {
-      contador.textContent = lista.length ? `${lista.length} ${lista.length === 1 ? 'Ã­tem' : 'Ã­tems'}` : '';
+      contador.textContent = lista.length ? `${lista.length} ${lista.length === 1 ? 'ítem' : 'ítems'}` : '';
     }
 
     if (grid) {
       if (!lista.length) {
-        grid.innerHTML = '<div class="col-span-2 sm:col-span-3 md:col-span-4 text-xs text-slate-400 py-2">AÃºn no tenÃ©s productos en tu catÃ¡logo. CreÃ¡ uno arriba para verlo aquÃ­.</div>';
+        grid.innerHTML = '<div class="col-span-2 sm:col-span-3 md:col-span-4 text-xs text-slate-400 py-2">Aún no tenés productos en tu catálogo. Creá uno arriba para verlo aquí.</div>';
       } else {
         grid.innerHTML = lista.map((p) => {
           const imgSrc = obtenerImagenDeProducto(p);
@@ -2732,7 +2732,7 @@
           const stockNum = Number(p.stock ?? 0) || 0;
           const mediaHtml = imgSrc
             ? `<img src="${imgSrc}" alt="${nomEsc}" class="w-full h-28 object-contain p-1 rounded-xl bg-slate-50" />`
-            : `<div class="w-full h-28 rounded-xl bg-slate-100 flex flex-col items-center justify-center text-slate-400 text-xs font-semibold gap-1"><span>ðŸ“·</span><span>Sin foto</span></div>`;
+            : `<div class="w-full h-28 rounded-xl bg-slate-100 flex flex-col items-center justify-center text-slate-400 text-xs font-semibold gap-1"><span>📷</span><span>Sin foto</span></div>`;
 
           return `
             <div class="border border-slate-200/80 rounded-2xl p-2 bg-white flex flex-col justify-between gap-2 shadow-2xs">
@@ -2751,7 +2751,7 @@
       }
     }
 
-    // Inyectar miniaturas en los Ã­tems de #lista-productos si existen
+    // Inyectar miniaturas en los ítems de #lista-productos si existen
     const ul = document.getElementById('lista-productos');
     if (ul && lista.length) {
       const items = ul.querySelectorAll('li');
@@ -2781,7 +2781,7 @@
 
       if (fotoParaGuardar && nombreIngresado) {
         guardarImagenParaProducto(null, nombreIngresado, fotoParaGuardar);
-        // Intentar vincular tambiÃ©n con el ID reciÃ©n creado si aparece en productosCache
+        // Intentar vincular también con el ID recién creado si aparece en productosCache
         setTimeout(() => {
           const lista = Array.isArray(window.productosCache) ? window.productosCache : [];
           const match = lista.find(item => normalizarClaveProd(item.nombre) === normalizarClaveProd(nombreIngresado));
@@ -2801,7 +2801,7 @@
     window.guardarProducto = wrappedGuardar;
   }
 
-  // Refrescar catÃ¡logo cada vez que se ejecute render o cargarTodo
+  // Refrescar catálogo cada vez que se ejecute render o cargarTodo
   const origRender = window.render;
   if (typeof origRender === 'function' && !origRender.__mtCatWrapped) {
     const wrappedRender = function(...args) {
@@ -2825,7 +2825,7 @@
   <div class="bg-white rounded-3xl shadow-xl w-full max-w-lg p-5 space-y-3 max-h-[90vh] overflow-y-auto">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
       <h3 class="font-extrabold text-base text-slate-900">Editar producto</h3>
-      <button type="button" onclick="cerrarModalEditarProducto()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center">âœ•</button>
+      <button type="button" onclick="cerrarModalEditarProducto()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center">✕</button>
     </div>
     <input type="hidden" id="edit-prod-id" />
     <input type="hidden" id="edit-prod-orig-nombre" />
@@ -2855,7 +2855,7 @@
         <input id="edit-prod-stock" type="number" inputmode="numeric" class="campo" />
       </div>
       <div class="sm:col-span-2">
-        <label class="lbl">Imagen del producto (catÃ¡logo)</label>
+        <label class="lbl">Imagen del producto (catálogo)</label>
         <input id="edit-prod-imagen" type="file" accept="image/*" onchange="previsualizarImagenEditarProducto(this)" class="campo text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-amber-100 file:text-amber-950 hover:file:bg-amber-200" />
         <div id="edit-prod-img-box" class="hidden mt-2 flex items-center gap-3 bg-slate-50 p-2 rounded-2xl border border-slate-200">
           <img id="edit-prod-img-prev" src="" alt="Vista previa" class="w-14 h-14 rounded-xl object-cover bg-white border border-slate-200 shrink-0" />
@@ -3004,7 +3004,7 @@
     }
 
     if (!prod) {
-      if (typeof toast === 'function') toast('No se encontrÃ³ el producto para editar', 'error');
+      if (typeof toast === 'function') toast('No se encontró el producto para editar', 'error');
       return;
     }
 
@@ -3047,7 +3047,7 @@
     const stock = Number(document.getElementById('edit-prod-stock')?.value || 0) || 0;
 
     if (!nombre || !precio_venta) {
-      if (typeof toast === 'function') toast('CompletÃ¡ nombre y precio de venta', 'error');
+      if (typeof toast === 'function') toast('Completá nombre y precio de venta', 'error');
       return;
     }
 
@@ -3083,7 +3083,7 @@
       guardarImgs(map);
 
       window.cerrarModalEditarProducto();
-      if (typeof toast === 'function') toast('âœ… Producto actualizado');
+      if (typeof toast === 'function') toast('✅ Producto actualizado');
       if (typeof cargarTodo === 'function') await cargarTodo();
       else if (typeof render === 'function') render();
     } catch (_) {
@@ -3126,7 +3126,7 @@
     if (kn && map['nom:' + kn]) {
       return map['nom:' + kn];
     }
-    // BÃºsqueda parcial por nombre si coincide exactamente tras limpiar espacios
+    // Búsqueda parcial por nombre si coincide exactamente tras limpiar espacios
     for (const k of Object.keys(map)) {
       if (k.startsWith('nom:') && norm(k.slice(4)) === kn) {
         return map[k];
@@ -3162,7 +3162,7 @@
       const nomJs = nomProd.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
       const idJs = idProd !== null ? JSON.stringify(idProd) : 'null';
 
-      // Reemplazar Ã­cono/miniatura previa en el li si existe
+      // Reemplazar ícono/miniatura previa en el li si existe
       const prevThumb = li.querySelector('.mt-prod-thumb-wrap');
       if (prevThumb) prevThumb.remove();
 
@@ -3176,13 +3176,13 @@
       } else {
         wrap.innerHTML = `
           <button type="button" onclick="cambiarImagenProductoExistente(${idJs}, '${nomJs}')" title="Subir foto" class="w-12 h-12 rounded-xl bg-slate-100 hover:bg-amber-100 border border-dashed border-slate-300 flex flex-col items-center justify-center text-slate-500 hover:text-amber-900 transition">
-            <span class="text-sm leading-none">ðŸ“·</span>
+            <span class="text-sm leading-none">📷</span>
             <span class="text-[9px] font-bold mt-0.5">+ Foto</span>
           </button>
         `;
       }
 
-      // Ocultar Ã­cono de caja duplicado si la tarjeta ya tiene uno al inicio
+      // Ocultar ícono de caja duplicado si la tarjeta ya tiene uno al inicio
       const firstBox = li.firstElementChild;
       if (firstBox && !firstBox.classList.contains('mt-prod-thumb-wrap') && firstBox.children.length === 0 && (firstBox.offsetWidth <= 64)) {
         firstBox.style.display = 'none';
@@ -3267,7 +3267,7 @@
   <div class="bg-white rounded-3xl shadow-xl w-full max-w-lg p-5 space-y-3.5">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
       <h3 id="det-prod-titulo" class="font-extrabold text-base text-slate-900 truncate pr-2">Detalle del producto</h3>
-      <button type="button" onclick="cerrarModalDetalleProducto()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center shrink-0">âœ•</button>
+      <button type="button" onclick="cerrarModalDetalleProducto()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center shrink-0">✕</button>
     </div>
     <div id="det-prod-img-wrap" class="w-full h-64 rounded-2xl bg-slate-50 overflow-hidden flex items-center justify-center border border-slate-200/80 p-2"></div>
     <div class="grid grid-cols-2 gap-2.5 text-xs">
@@ -3383,7 +3383,7 @@
     if (imgWrap) {
       imgWrap.innerHTML = foto
         ? `<img src="${foto}" alt="${nom.replace(/"/g, '&quot;')}" class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl" />`
-        : `<div class="flex flex-col items-center justify-center text-slate-400 gap-1"><span class="text-3xl">ðŸ“¦</span><span class="text-xs font-semibold">Sin imagen cargada</span></div>`;
+        : `<div class="flex flex-col items-center justify-center text-slate-400 gap-1"><span class="text-3xl">📦</span><span class="text-xs font-semibold">Sin imagen cargada</span></div>`;
     }
     if (ventaEl) ventaEl.textContent = formatoGs(venta);
     if (costoEl) costoEl.textContent = formatoGs(costo);
@@ -3617,7 +3617,7 @@
   window.exportarCatalogoClientesPDF = async function() {
     const items = await obtenerProductosParaCatalogo();
     if (!items.length) {
-      if (typeof toast === 'function') toast('No hay productos cargados para generar el catÃ¡logo PDF', 'error');
+      if (typeof toast === 'function') toast('No hay productos cargados para generar el catálogo PDF', 'error');
       return;
     }
 
@@ -3658,7 +3658,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>CatÃ¡logo de Productos - ${escHtml(negocio)}</title>
+  <title>Catálogo de Productos - ${escHtml(negocio)}</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -3867,8 +3867,8 @@
   <header class="doc-header">
     <div>
       <div class="brand-tag">${escHtml(negocio)}</div>
-      <h1 class="doc-title">CatÃ¡logo de Productos</h1>
-      <p class="doc-sub">Listado comercial para clientes â€” Precios expresados en GuaranÃ­es</p>
+      <h1 class="doc-title">Catálogo de Productos</h1>
+      <p class="doc-sub">Listado comercial para clientes — Precios expresados en Guaraníes</p>
     </div>
     <div class="doc-meta">
       <strong>${items.length} ${items.length === 1 ? 'producto' : 'productos'}</strong>
@@ -3881,7 +3881,7 @@
   </main>
 
   <footer class="doc-footer">
-    <span>${escHtml(negocio)} â€¢ CatÃ¡logo generado desde Inventario</span>
+    <span>${escHtml(negocio)} • Catálogo generado desde Inventario</span>
     <span>Precios y disponibilidad sujetos a stock</span>
   </footer>
 
@@ -3909,7 +3909,7 @@
         setTimeout(dispararPrint, 350);
       }
     } else if (typeof toast === 'function') {
-      toast('HabilitÃ¡ las ventanas emergentes para abrir el catÃ¡logo PDF', 'error');
+      toast('Habilitá las ventanas emergentes para abrir el catálogo PDF', 'error');
     }
   };
 })();
@@ -3919,20 +3919,20 @@
   <div class="bg-white rounded-3xl shadow-xl w-full max-w-2xl p-5 space-y-4 max-h-[92vh] flex flex-col">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3 shrink-0">
       <div>
-        <h3 class="font-extrabold text-base text-slate-900">Editar catÃ¡logo para clientes (PDF)</h3>
-        <p class="text-xs text-slate-500">ElegÃ­ quÃ© productos incluir y ajustÃ¡ cÃ³mo se verÃ¡n en el documento</p>
+        <h3 class="font-extrabold text-base text-slate-900">Editar catálogo para clientes (PDF)</h3>
+        <p class="text-xs text-slate-500">Elegí qué productos incluir y ajustá cómo se verán en el documento</p>
       </div>
-      <button type="button" onclick="cerrarModalPrepararCatalogoPDF()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center shrink-0">âœ•</button>
+      <button type="button" onclick="cerrarModalPrepararCatalogoPDF()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center shrink-0">✕</button>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
       <div>
-        <label class="lbl">TÃ­tulo del documento</label>
-        <input id="cat-pdf-titulo" type="text" class="campo" value="CatÃ¡logo de Productos" />
+        <label class="lbl">Título del documento</label>
+        <input id="cat-pdf-titulo" type="text" class="campo" value="Catálogo de Productos" />
       </div>
       <div>
-        <label class="lbl">SubtÃ­tulo / mensaje comercial</label>
-        <input id="cat-pdf-subtitulo" type="text" class="campo" value="Listado comercial para clientes â€” Precios expresados en GuaranÃ­es" />
+        <label class="lbl">Subtítulo / mensaje comercial</label>
+        <input id="cat-pdf-subtitulo" type="text" class="campo" value="Listado comercial para clientes — Precios expresados en Guaraníes" />
       </div>
     </div>
 
@@ -3948,7 +3948,7 @@
 
     <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 shrink-0">
       <button type="button" onclick="cerrarModalPrepararCatalogoPDF()" class="flex-1 py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">Cancelar</button>
-      <button type="button" onclick="confirmarYGenerarCatalogoPDF()" class="flex-1 py-2.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm">ðŸ“„ Generar PDF</button>
+      <button type="button" onclick="confirmarYGenerarCatalogoPDF()" class="flex-1 py-2.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm">📄 Generar PDF</button>
     </div>
   </div>
 </div>
@@ -4112,7 +4112,7 @@
     if (!cont) return;
 
     if (!borradorCatalogoPDF.length) {
-      cont.innerHTML = '<div class="text-xs text-slate-400 py-6 text-center">No hay productos para editar en el catÃ¡logo.</div>';
+      cont.innerHTML = '<div class="text-xs text-slate-400 py-6 text-center">No hay productos para editar en el catálogo.</div>';
       actualizarContadorSeleccion();
       return;
     }
@@ -4228,14 +4228,14 @@
   window.exportarCatalogoClientesPDF = async function() {
     const base = await cargarBaseProductos();
     if (!base.length) {
-      if (typeof toast === 'function') toast('No hay productos cargados para generar el catÃ¡logo PDF', 'error');
+      if (typeof toast === 'function') toast('No hay productos cargados para generar el catálogo PDF', 'error');
       return;
     }
     borradorCatalogoPDF = base;
     const tituloEl = document.getElementById('cat-pdf-titulo');
     const subEl = document.getElementById('cat-pdf-subtitulo');
-    if (tituloEl && !tituloEl.value.trim()) tituloEl.value = 'CatÃ¡logo de Productos';
-    if (subEl && !subEl.value.trim()) subEl.value = 'Listado comercial para clientes â€” Precios expresados en GuaranÃ­es';
+    if (tituloEl && !tituloEl.value.trim()) tituloEl.value = 'Catálogo de Productos';
+    if (subEl && !subEl.value.trim()) subEl.value = 'Listado comercial para clientes — Precios expresados en Guaraníes';
     renderListaBorradorPDF();
     const m = document.getElementById('modal-preparar-catalogo-pdf');
     if (m) m.classList.remove('hidden');
@@ -4244,12 +4244,12 @@
   window.confirmarYGenerarCatalogoPDF = function() {
     const seleccionados = borradorCatalogoPDF.filter(x => x.incluido);
     if (!seleccionados.length) {
-      if (typeof toast === 'function') toast('SeleccionÃ¡ al menos un producto para el catÃ¡logo PDF', 'error');
+      if (typeof toast === 'function') toast('Seleccioná al menos un producto para el catálogo PDF', 'error');
       return;
     }
 
     const negocio = obtenerNombreNegocio();
-    const tituloDoc = (document.getElementById('cat-pdf-titulo')?.value || '').trim() || 'CatÃ¡logo de Productos';
+    const tituloDoc = (document.getElementById('cat-pdf-titulo')?.value || '').trim() || 'Catálogo de Productos';
     const subtituloDoc = (document.getElementById('cat-pdf-subtitulo')?.value || '').trim() || 'Listado comercial para clientes';
 
     function obtenerLogoAppUrl() {
@@ -4530,7 +4530,7 @@
   </main>
 
   <footer class="doc-footer">
-    <span>${escHtml(negocio)} â€¢ CatÃ¡logo generado desde Inventario</span>
+    <span>${escHtml(negocio)} • Catálogo generado desde Inventario</span>
     <span>Precios y disponibilidad sujetos a stock</span>
   </footer>
 
@@ -4559,7 +4559,7 @@
         setTimeout(dispararPrint, 350);
       }
     } else if (typeof toast === 'function') {
-      toast('HabilitÃ¡ las ventanas emergentes para abrir el catÃ¡logo PDF', 'error');
+      toast('Habilitá las ventanas emergentes para abrir el catálogo PDF', 'error');
     }
   };
 })();
@@ -4657,7 +4657,7 @@
         } else {
           wrap.innerHTML = `
             <button type="button" onclick="cambiarImagenProductoExistente(${idJs}, '${nomJs}')" title="Subir foto" class="w-12 h-12 rounded-xl bg-slate-100 hover:bg-amber-100 border border-dashed border-slate-300 flex flex-col items-center justify-center text-slate-500 hover:text-amber-900 transition">
-              <span class="text-sm leading-none">ðŸ“·</span>
+              <span class="text-sm leading-none">📷</span>
               <span class="text-[9px] font-bold mt-0.5">+ Foto</span>
             </button>
           `;
@@ -4665,7 +4665,7 @@
       });
     }
 
-    // Sincronizar tambiÃ©n el modal de detalle si estÃ¡ abierto
+    // Sincronizar también el modal de detalle si está abierto
     const detModal = document.getElementById('modal-detalle-producto');
     const detWrap = document.getElementById('det-prod-img-wrap');
     const detTit = document.getElementById('det-prod-titulo');
@@ -4712,7 +4712,7 @@
   <div class="bg-white rounded-3xl shadow-xl w-full max-w-md p-5 space-y-3.5 max-h-[92vh] overflow-y-auto">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
       <h3 class="font-extrabold text-base text-slate-900">Editar movimiento</h3>
-      <button type="button" onclick="cerrarModalEditarMovimiento()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center">âœ•</button>
+      <button type="button" onclick="cerrarModalEditarMovimiento()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center">✕</button>
     </div>
     <input type="hidden" id="edit-mov-id" />
     <div class="grid grid-cols-2 gap-2.5">
@@ -4734,12 +4734,12 @@
         <input id="edit-mov-monto" type="number" min="0" class="campo" />
       </div>
       <div>
-        <label class="lbl">MÃ©todo de pago</label>
+        <label class="lbl">Método de pago</label>
         <input id="edit-mov-metodo" type="text" class="campo" placeholder="Efectivo" />
       </div>
     </div>
     <div>
-      <label class="lbl">DescripciÃ³n / Concepto</label>
+      <label class="lbl">Descripción / Concepto</label>
       <input id="edit-mov-desc" type="text" class="campo" />
     </div>
     <div class="grid grid-cols-2 gap-2.5">
@@ -4777,12 +4777,12 @@
     const texto = cont.innerText || '';
     const lineas = texto.split('\n').map(s => s.trim()).filter(Boolean);
 
-    const mNum = texto.match(/N[ÂºoÂ°]?\s*#?\s*(\d+)/i);
+    const mNum = texto.match(/N[ºo°]?\s*#?\s*(\d+)/i);
     const idGuess = mNum ? Number(mNum[1]) : null;
 
-    let tipo = /ingreso/i.test(texto) && !/gasto/i.test(texto.split('NÂº')[0] || '') ? 'ingreso' : 'gasto';
+    let tipo = /ingreso/i.test(texto) && !/gasto/i.test(texto.split('Nº')[0] || '') ? 'ingreso' : 'gasto';
     let rubro = 'Productos';
-    const mTipoRubro = texto.match(/(GASTO|INGRESO)\s*[Â·â€¢\-â€“]\s*([A-Za-zÃÃ‰ÃÃ“ÃšÃ¡Ã©Ã­Ã³ÃºÃ‘Ã±0-9 _/]+)/i);
+    const mTipoRubro = texto.match(/(GASTO|INGRESO)\s*[·•\-–]\s*([A-Za-zÁÉÍÓÚáéíóúÑñ0-9 _/]+)/i);
     if (mTipoRubro) {
       tipo = mTipoRubro[1].toLowerCase() === 'ingreso' ? 'ingreso' : 'gasto';
       rubro = mTipoRubro[2].trim();
@@ -4807,13 +4807,13 @@
     for (const ln of lineas) {
       const cleanLn = ln.replace(/^[^\p{L}\p{N}]+/gu, '').trim();
       if (!cleanLn) continue;
-      if (/^(GASTO|INGRESO|N[ÂºoÂ°]?|No\.|Fecha|M[Ã©e]todo de pago|Estado|Descargar|Compartir|Editar|Borrar|Cerrar)/i.test(cleanLn)) continue;
+      if (/^(GASTO|INGRESO|N[ºo°]?|No\.|Fecha|M[ée]todo de pago|Estado|Descargar|Compartir|Editar|Borrar|Cerrar)/i.test(cleanLn)) continue;
       if (/^[-+]?\s*Gs\.?/i.test(cleanLn)) continue;
       if (/^\d{1,2}\/\d{1,2}\/\d{4}/.test(cleanLn)) continue;
       if (cleanLn.length >= 2) { desc = cleanLn; break; }
     }
 
-    const mMetodo = texto.match(/M[Ã©e]todo de pago\s*\n?\s*([^\n]+)/i);
+    const mMetodo = texto.match(/M[ée]todo de pago\s*\n?\s*([^\n]+)/i);
     const metodo = mMetodo ? mMetodo[1].trim() : 'Efectivo';
 
     const mEstado = texto.match(/Estado\s*\n?\s*([^\n]+)/i);
@@ -5078,11 +5078,11 @@
         <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-2">
           <div>
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Gastos anuales</h3>
-            <p class="text-[11px] text-slate-400">AÃ±o ${anioActual}</p>
+            <p class="text-[11px] text-slate-400">Año ${anioActual}</p>
           </div>
           <span class="text-base font-black text-rose-600">- ${escHtml(formatoGs(totalAnio))}</span>
         </div>
-        ${renderListaGastos(gastosAnio, 'Sin gastos registrados en el aÃ±o actual')}
+        ${renderListaGastos(gastosAnio, 'Sin gastos registrados en el año actual')}
       </section>
     `;
   };
@@ -5092,18 +5092,18 @@
 })();
 </script>
 <div id="mt-i18n-bar" class="fixed bottom-3 right-3 z-[900] flex items-center gap-1.5 bg-slate-900/95 text-white border border-slate-700/80 rounded-2xl px-2.5 py-1.5 shadow-lg text-xs">
-  <span title="Idioma / Language">ðŸŒ</span>
+  <span title="Idioma / Language">🌐</span>
   <select id="mt-lang-select" onchange="cambiarIdiomaApp(this.value)" class="bg-transparent text-white font-bold text-xs focus:outline-none cursor-pointer pr-1">
-    <option value="es" class="bg-slate-900 text-white">EspaÃ±ol (ES)</option>
-    <option value="gn" class="bg-slate-900 text-white">GuaranÃ­ (GN)</option>
+    <option value="es" class="bg-slate-900 text-white">Español (ES)</option>
+    <option value="gn" class="bg-slate-900 text-white">Guaraní (GN)</option>
     <option value="en" class="bg-slate-900 text-white">English (EN)</option>
-    <option value="pt" class="bg-slate-900 text-white">PortuguÃªs (PT)</option>
-    <option value="fr" class="bg-slate-900 text-white">FranÃ§ais (FR)</option>
+    <option value="pt" class="bg-slate-900 text-white">Português (PT)</option>
+    <option value="fr" class="bg-slate-900 text-white">Français (FR)</option>
     <option value="de" class="bg-slate-900 text-white">Deutsch (DE)</option>
     <option value="it" class="bg-slate-900 text-white">Italiano (IT)</option>
-    <option value="ja" class="bg-slate-900 text-white">æ—¥æœ¬èªž (JA)</option>
-    <option value="ko" class="bg-slate-900 text-white">í•œêµ­ì–´ (KO)</option>
-    <option value="zh" class="bg-slate-900 text-white">ä¸­æ–‡ (ZH)</option>
+    <option value="ja" class="bg-slate-900 text-white">日本語 (JA)</option>
+    <option value="ko" class="bg-slate-900 text-white">한국어 (KO)</option>
+    <option value="zh" class="bg-slate-900 text-white">中文 (ZH)</option>
   </select>
 </div>
 
@@ -5119,13 +5119,13 @@
     "Clientes": "Clientes",
     "Proveedores": "Proveedores",
     "Cotizaciones": "Cotizaciones",
-    "EstadÃ­sticas": "EstadÃ­sticas",
+    "Estadísticas": "Estadísticas",
     "Tienda virtual": "Tienda virtual",
     "Ajustes": "Ajustes",
     "+ Registrar movimiento": "+ Registrar movimiento",
     "Conectado": "Conectado",
     "Salir": "Salir",
-    "GestiÃ³n de Negocio": "GestiÃ³n de Negocio",
+    "Gestión de Negocio": "Gestión de Negocio",
     "Balance": "Balance",
     "Ocultar": "Ocultar",
     "Mostrar": "Mostrar",
@@ -5134,27 +5134,27 @@
     "Tienda": "Tienda",
     "Ver todos": "Ver todos",
     "Ver todos >": "Ver todos >",
-    "7 dÃ­as": "7 dÃ­as",
-    "30 dÃ­as": "30 dÃ­as",
+    "7 días": "7 días",
+    "30 días": "30 días",
     "Este mes": "Este mes",
     "Todo": "Todo",
     "Ganancia": "Ganancia",
     "Ventas cobradas": "Ventas cobradas",
     "Gastos": "Gastos",
     "Ticket promedio": "Ticket promedio",
-    "Ventas y gastos por dÃ­a": "Ventas y gastos por dÃ­a",
+    "Ventas y gastos por día": "Ventas y gastos por día",
     "Ganancia por negocio": "Ganancia por negocio",
-    "Ventas por mÃ©todo de pago": "Ventas por mÃ©todo de pago",
-    "Lo mÃ¡s vendido": "Lo mÃ¡s vendido",
-    "En quÃ© se va la plata": "En quÃ© se va la plata",
+    "Ventas por método de pago": "Ventas por método de pago",
+    "Lo más vendido": "Lo más vendido",
+    "En qué se va la plata": "En qué se va la plata",
     "Productos": "Productos",
     "Servicios": "Servicios",
     "Otros": "Otros",
     "Buscar producto...": "Buscar producto...",
     "Buscar concepto o cliente...": "Buscar concepto o cliente...",
     "Crear producto": "Crear producto",
-    "CatÃ¡logo de productos": "CatÃ¡logo de productos",
-    "CatÃ¡logo PDF": "CatÃ¡logo PDF",
+    "Catálogo de productos": "Catálogo de productos",
+    "Catálogo PDF": "Catálogo PDF",
     "Generar PDF": "Generar PDF",
     "Precio venta": "Precio venta",
     "Precio costo": "Precio costo",
@@ -5166,7 +5166,7 @@
     "Cerrar": "Cerrar",
     "Cancelar": "Cancelar",
     "Guardar cambios": "Guardar cambios",
-    "MÃ©todo de pago": "MÃ©todo de pago",
+    "Método de pago": "Método de pago",
     "Estado": "Estado",
     "Fecha": "Fecha",
     "Pagado": "Pagado",
@@ -5174,7 +5174,7 @@
     "Efectivo": "Efectivo",
     "Descargar / compartir comprobante": "Descargar / compartir comprobante",
     "Editar movimiento": "Editar movimiento",
-    "DescripciÃ³n / Concepto": "DescripciÃ³n / Concepto",
+    "Descripción / Concepto": "Descripción / Concepto",
     "Monto (Gs.)": "Monto (Gs.)",
     "Gasto": "Gasto",
     "Ingreso": "Ingreso",
@@ -5192,13 +5192,13 @@
       "Clientes": "Clients",
       "Proveedores": "Suppliers",
       "Cotizaciones": "Quotes",
-      "EstadÃ­sticas": "Statistics",
+      "Estadísticas": "Statistics",
       "Tienda virtual": "Online Store",
       "Ajustes": "Settings",
       "+ Registrar movimiento": "+ Log transaction",
       "Conectado": "Connected",
       "Salir": "Sign out",
-      "GestiÃ³n de Negocio": "Business Management",
+      "Gestión de Negocio": "Business Management",
       "Balance": "Balance",
       "Ocultar": "Hide",
       "Mostrar": "Show",
@@ -5207,27 +5207,27 @@
       "Tienda": "Store",
       "Ver todos": "See all",
       "Ver todos >": "See all >",
-      "7 dÃ­as": "7 days",
-      "30 dÃ­as": "30 days",
+      "7 días": "7 days",
+      "30 días": "30 days",
       "Este mes": "This month",
       "Todo": "All",
       "Ganancia": "Profit",
       "Ventas cobradas": "Collected sales",
       "Gastos": "Expenses",
       "Ticket promedio": "Average ticket",
-      "Ventas y gastos por dÃ­a": "Sales and expenses per day",
+      "Ventas y gastos por día": "Sales and expenses per day",
       "Ganancia por negocio": "Profit per business",
-      "Ventas por mÃ©todo de pago": "Sales by payment method",
-      "Lo mÃ¡s vendido": "Top selling",
-      "En quÃ© se va la plata": "Where money goes",
+      "Ventas por método de pago": "Sales by payment method",
+      "Lo más vendido": "Top selling",
+      "En qué se va la plata": "Where money goes",
       "Productos": "Products",
       "Servicios": "Services",
       "Otros": "Others",
       "Buscar producto...": "Search product...",
       "Buscar concepto o cliente...": "Search concept or client...",
       "Crear producto": "Create product",
-      "CatÃ¡logo de productos": "Product catalog",
-      "CatÃ¡logo PDF": "PDF Catalog",
+      "Catálogo de productos": "Product catalog",
+      "Catálogo PDF": "PDF Catalog",
       "Generar PDF": "Generate PDF",
       "Precio venta": "Sale price",
       "Precio costo": "Cost price",
@@ -5239,7 +5239,7 @@
       "Cerrar": "Close",
       "Cancelar": "Cancel",
       "Guardar cambios": "Save changes",
-      "MÃ©todo de pago": "Payment method",
+      "Método de pago": "Payment method",
       "Estado": "Status",
       "Fecha": "Date",
       "Pagado": "Paid",
@@ -5247,7 +5247,7 @@
       "Efectivo": "Cash",
       "Descargar / compartir comprobante": "Download / share receipt",
       "Editar movimiento": "Edit transaction",
-      "DescripciÃ³n / Concepto": "Description / Concept",
+      "Descripción / Concepto": "Description / Concept",
       "Monto (Gs.)": "Amount (Gs.)",
       "Gasto": "Expense",
       "Ingreso": "Income",
@@ -5255,69 +5255,69 @@
       "Gastos anuales": "Annual expenses"
     },
     pt: {
-      "Inicio": "InÃ­cio",
-      "Movimientos": "MovimentaÃ§Ãµes",
+      "Inicio": "Início",
+      "Movimientos": "Movimentações",
       "Inventario": "Estoque",
       "Fiados": "A Prazo",
       "Clientes": "Clientes",
       "Proveedores": "Fornecedores",
-      "Cotizaciones": "OrÃ§amentos",
-      "EstadÃ­sticas": "EstatÃ­sticas",
+      "Cotizaciones": "Orçamentos",
+      "Estadísticas": "Estatísticas",
       "Tienda virtual": "Loja virtual",
-      "Ajustes": "ConfiguraÃ§Ãµes",
-      "+ Registrar movimiento": "+ Registrar movimentaÃ§Ã£o",
+      "Ajustes": "Configurações",
+      "+ Registrar movimiento": "+ Registrar movimentação",
       "Conectado": "Conectado",
       "Salir": "Sair",
-      "GestiÃ³n de Negocio": "GestÃ£o de NegÃ³cios",
+      "Gestión de Negocio": "Gestão de Negócios",
       "Balance": "Saldo",
       "Ocultar": "Ocultar",
       "Mostrar": "Mostrar",
-      "Cotizar": "OrÃ§ar",
-      "Reportes": "RelatÃ³rios",
+      "Cotizar": "Orçar",
+      "Reportes": "Relatórios",
       "Tienda": "Loja",
       "Ver todos": "Ver todos",
       "Ver todos >": "Ver todos >",
-      "7 dÃ­as": "7 dias",
-      "30 dÃ­as": "30 dias",
-      "Este mes": "Este mÃªs",
+      "7 días": "7 dias",
+      "30 días": "30 dias",
+      "Este mes": "Este mês",
       "Todo": "Tudo",
       "Ganancia": "Lucro",
       "Ventas cobradas": "Vendas recebidas",
       "Gastos": "Despesas",
-      "Ticket promedio": "Ticket mÃ©dio",
-      "Ventas y gastos por dÃ­a": "Vendas e despesas por dia",
-      "Ganancia por negocio": "Lucro por negÃ³cio",
-      "Ventas por mÃ©todo de pago": "Vendas por mÃ©todo de pagamento",
-      "Lo mÃ¡s vendido": "Mais vendidos",
-      "En quÃ© se va la plata": "Para onde vai o dinheiro",
+      "Ticket promedio": "Ticket médio",
+      "Ventas y gastos por día": "Vendas e despesas por dia",
+      "Ganancia por negocio": "Lucro por negócio",
+      "Ventas por método de pago": "Vendas por método de pagamento",
+      "Lo más vendido": "Mais vendidos",
+      "En qué se va la plata": "Para onde vai o dinheiro",
       "Productos": "Produtos",
-      "Servicios": "ServiÃ§os",
+      "Servicios": "Serviços",
       "Otros": "Outros",
       "Buscar producto...": "Buscar produto...",
       "Buscar concepto o cliente...": "Buscar conceito ou cliente...",
       "Crear producto": "Criar produto",
-      "CatÃ¡logo de productos": "CatÃ¡logo de produtos",
-      "CatÃ¡logo PDF": "CatÃ¡logo PDF",
+      "Catálogo de productos": "Catálogo de produtos",
+      "Catálogo PDF": "Catálogo PDF",
       "Generar PDF": "Gerar PDF",
-      "Precio venta": "PreÃ§o de venda",
-      "Precio costo": "PreÃ§o de custo",
-      "Stock disponible": "Estoque disponÃ­vel",
-      "Negocio / Rubro": "NegÃ³cio / Categoria",
+      "Precio venta": "Preço de venda",
+      "Precio costo": "Preço de custo",
+      "Stock disponible": "Estoque disponível",
+      "Negocio / Rubro": "Negócio / Categoria",
       "Cambiar foto": "Alterar foto",
       "Editar": "Editar",
       "Borrar": "Excluir",
       "Cerrar": "Fechar",
       "Cancelar": "Cancelar",
-      "Guardar cambios": "Salvar alteraÃ§Ãµes",
-      "MÃ©todo de pago": "MÃ©todo de pagamento",
+      "Guardar cambios": "Salvar alterações",
+      "Método de pago": "Método de pagamento",
       "Estado": "Status",
       "Fecha": "Data",
       "Pagado": "Pago",
       "Pendiente": "Pendente",
       "Efectivo": "Dinheiro",
       "Descargar / compartir comprobante": "Baixar / compartilhar comprovante",
-      "Editar movimiento": "Editar movimentaÃ§Ã£o",
-      "DescripciÃ³n / Concepto": "DescriÃ§Ã£o / Conceito",
+      "Editar movimiento": "Editar movimentação",
+      "Descripción / Concepto": "Descrição / Conceito",
       "Monto (Gs.)": "Valor (Gs.)",
       "Gasto": "Despesa",
       "Ingreso": "Receita",
@@ -5325,90 +5325,90 @@
       "Gastos anuales": "Despesas anuais"
     },
     gn: {
-      "Inicio": "Ã‘epyrÅ©ha",
-      "Movimientos": "Jeku'ekuÃ©ra",
-      "Inventario": "Mba'erepy Ã±ongatuha",
-      "Fiados": "Ã‘embo'ovapy",
-      "Clientes": "Jogua hÃ¡rakuÃ©ra",
-      "Proveedores": "Me'áº½hÃ¡rakuÃ©ra",
-      "Cotizaciones": "Tepy Ã±emombe'u",
-      "EstadÃ­sticas": "Papapykuaa",
-      "Tienda virtual": "Ã‘emuha Ã±andutÃ­pe",
-      "Ajustes": "Ã‘emoÄ©porÃ£",
-      "+ Registrar movimiento": "+ MohuÃ£ jeku'e",
-      "Conectado": "OÄ©mbÃ¡va",
-      "Salir": "Sáº½",
-      "GestiÃ³n de Negocio": "Ã‘emu Ã±angareko",
+      "Inicio": "Ñepyrũha",
+      "Movimientos": "Jeku'ekuéra",
+      "Inventario": "Mba'erepy ñongatuha",
+      "Fiados": "Ñembo'ovapy",
+      "Clientes": "Jogua hárakuéra",
+      "Proveedores": "Me'ẽhárakuéra",
+      "Cotizaciones": "Tepy ñemombe'u",
+      "Estadísticas": "Papapykuaa",
+      "Tienda virtual": "Ñemuha ñandutípe",
+      "Ajustes": "Ñemoĩporã",
+      "+ Registrar movimiento": "+ Mohuã jeku'e",
+      "Conectado": "Oĩmbáva",
+      "Salir": "Sẽ",
+      "Gestión de Negocio": "Ñemu ñangareko",
       "Balance": "Mbuepy",
-      "Ocultar": "MokaÃ±y",
+      "Ocultar": "Mokañy",
       "Mostrar": "Hechauka",
       "Cotizar": "Mbohepy",
       "Reportes": "Marandu'i",
-      "Tienda": "Ã‘emuha",
-      "Ver todos": "Hecha paváº½",
-      "Ver todos >": "Hecha paváº½ >",
-      "7 dÃ­as": "7 Ã¡ra",
-      "30 dÃ­as": "30 Ã¡ra",
+      "Tienda": "Ñemuha",
+      "Ver todos": "Hecha pavẽ",
+      "Ver todos >": "Hecha pavẽ >",
+      "7 días": "7 ára",
+      "30 días": "30 ára",
       "Este mes": "Ko jasy",
-      "Todo": "Paváº½",
-      "Ganancia": "Noháº½ngue",
-      "Ventas cobradas": "Ã‘emu ojehepyma",
-      "Gastos": "Ka'ikuÃ©ra",
+      "Todo": "Pavẽ",
+      "Ganancia": "Nohẽngue",
+      "Ventas cobradas": "Ñemu ojehepyma",
+      "Gastos": "Ka'ikuéra",
       "Ticket promedio": "Mbyte tepy",
-      "Ventas y gastos por dÃ­a": "Ã‘emu ha ka'i Ã¡ra rupive",
-      "Ganancia por negocio": "Noháº½ngue Ã±emu rupive",
-      "Ventas por mÃ©todo de pago": "Ã‘emu jehepy rupi",
-      "Lo mÃ¡s vendido": "OÃ±evendevÃ©va",
-      "En quÃ© se va la plata": "Mba'Ã©pepa oho viru",
-      "Productos": "Mba'erepykuÃ©ra",
-      "Servicios": "Mba'epytyvÃµ",
-      "Otros": "AmbuÃ©va",
+      "Ventas y gastos por día": "Ñemu ha ka'i ára rupive",
+      "Ganancia por negocio": "Nohẽngue ñemu rupive",
+      "Ventas por método de pago": "Ñemu jehepy rupi",
+      "Lo más vendido": "Oñevendevéva",
+      "En qué se va la plata": "Mba'épepa oho viru",
+      "Productos": "Mba'erepykuéra",
+      "Servicios": "Mba'epytyvõ",
+      "Otros": "Ambuéva",
       "Buscar producto...": "Heka mba'erepy...",
-      "Buscar concepto o cliente...": "Heka mba'e tÃ©rÃ£ jogua hÃ¡ra...",
+      "Buscar concepto o cliente...": "Heka mba'e térã jogua hára...",
       "Crear producto": "Japo mba'erepy",
-      "CatÃ¡logo de productos": "Mba'erepy rysÃ½i",
-      "CatÃ¡logo PDF": "PDF RysÃ½i",
+      "Catálogo de productos": "Mba'erepy rysýi",
+      "Catálogo PDF": "PDF Rysýi",
       "Generar PDF": "Japo PDF",
-      "Precio venta": "Ã‘emu repy",
+      "Precio venta": "Ñemu repy",
       "Precio costo": "Jeporu repy",
-      "Stock disponible": "OÄ©va gueteri",
-      "Negocio / Rubro": "Ã‘emu / Pa'Å©",
-      "Cambiar foto": "Moambue ta'Ã£nga",
+      "Stock disponible": "Oĩva gueteri",
+      "Negocio / Rubro": "Ñemu / Pa'ũ",
+      "Cambiar foto": "Moambue ta'ãnga",
       "Editar": "Moambue",
       "Borrar": "Mbogue",
       "Cerrar": "Mboty",
       "Cancelar": "Heja",
-      "Guardar cambios": "Ã‘ongatu moambuepy",
-      "MÃ©todo de pago": "Mba'Ã©ichapa ojehepy",
+      "Guardar cambios": "Ñongatu moambuepy",
+      "Método de pago": "Mba'éichapa ojehepy",
       "Estado": "Teko",
-      "Fecha": "Ãra",
+      "Fecha": "Ára",
       "Pagado": "Ojehepyma",
-      "Pendiente": "Oha'Ã£rÃµva",
-      "Efectivo": "Viru aÃ±etegua",
-      "Descargar / compartir comprobante": "Mboguejy / moherakuÃ£ kuatia'i",
+      "Pendiente": "Oha'ãrõva",
+      "Efectivo": "Viru añetegua",
+      "Descargar / compartir comprobante": "Mboguejy / moherakuã kuatia'i",
       "Editar movimiento": "Moambue jeku'e",
-      "DescripciÃ³n / Concepto": "Mba'e rehepa",
+      "Descripción / Concepto": "Mba'e rehepa",
       "Monto (Gs.)": "Hetakue (Gs.)",
       "Gasto": "Ka'i",
       "Ingreso": "Viru oike",
-      "Gastos mensuales": "Jasy ka'ikuÃ©ra",
-      "Gastos anuales": "Ary ka'ikuÃ©ra"
+      "Gastos mensuales": "Jasy ka'ikuéra",
+      "Gastos anuales": "Ary ka'ikuéra"
     },
     fr: {
       "Inicio": "Accueil",
       "Movimientos": "Transactions",
       "Inventario": "Inventaire",
-      "Fiados": "CrÃ©dit clients",
+      "Fiados": "Crédit clients",
       "Clientes": "Clients",
       "Proveedores": "Fournisseurs",
       "Cotizaciones": "Devis",
-      "EstadÃ­sticas": "Statistiques",
+      "Estadísticas": "Statistiques",
       "Tienda virtual": "Boutique en ligne",
-      "Ajustes": "ParamÃ¨tres",
+      "Ajustes": "Paramètres",
       "+ Registrar movimiento": "+ Ajouter transaction",
-      "Conectado": "ConnectÃ©",
-      "Salir": "DÃ©connexion",
-      "GestiÃ³n de Negocio": "Gestion d'entreprise",
+      "Conectado": "Connecté",
+      "Salir": "Déconnexion",
+      "Gestión de Negocio": "Gestion d'entreprise",
       "Balance": "Solde",
       "Ocultar": "Masquer",
       "Mostrar": "Afficher",
@@ -5417,68 +5417,68 @@
       "Tienda": "Boutique",
       "Ver todos": "Voir tout",
       "Ver todos >": "Voir tout >",
-      "7 dÃ­as": "7 jours",
-      "30 dÃ­as": "30 jours",
+      "7 días": "7 jours",
+      "30 días": "30 jours",
       "Este mes": "Ce mois-ci",
       "Todo": "Tout",
-      "Ganancia": "BÃ©nÃ©fice",
-      "Ventas cobradas": "Ventes encaissÃ©es",
-      "Gastos": "DÃ©penses",
+      "Ganancia": "Bénéfice",
+      "Ventas cobradas": "Ventes encaissées",
+      "Gastos": "Dépenses",
       "Ticket promedio": "Panier moyen",
-      "Ventas y gastos por dÃ­a": "Ventes et dÃ©penses par jour",
-      "Ganancia por negocio": "BÃ©nÃ©fice par activitÃ©",
-      "Ventas por mÃ©todo de pago": "Ventes par mode de paiement",
-      "Lo mÃ¡s vendido": "Meilleures ventes",
-      "En quÃ© se va la plata": "OÃ¹ va l'argent",
+      "Ventas y gastos por día": "Ventes et dépenses par jour",
+      "Ganancia por negocio": "Bénéfice par activité",
+      "Ventas por método de pago": "Ventes par mode de paiement",
+      "Lo más vendido": "Meilleures ventes",
+      "En qué se va la plata": "Où va l'argent",
       "Productos": "Produits",
       "Servicios": "Services",
       "Otros": "Autres",
       "Buscar producto...": "Rechercher un produit...",
-      "Buscar concepto o cliente...": "Rechercher un libellÃ© ou client...",
-      "Crear producto": "CrÃ©er un produit",
-      "CatÃ¡logo de productos": "Catalogue produits",
-      "CatÃ¡logo PDF": "Catalogue PDF",
-      "Generar PDF": "GÃ©nÃ©rer PDF",
+      "Buscar concepto o cliente...": "Rechercher un libellé ou client...",
+      "Crear producto": "Créer un produit",
+      "Catálogo de productos": "Catalogue produits",
+      "Catálogo PDF": "Catalogue PDF",
+      "Generar PDF": "Générer PDF",
       "Precio venta": "Prix de vente",
       "Precio costo": "Prix de revient",
       "Stock disponible": "Stock disponible",
-      "Negocio / Rubro": "ActivitÃ© / CatÃ©gorie",
+      "Negocio / Rubro": "Activité / Catégorie",
       "Cambiar foto": "Changer photo",
       "Editar": "Modifier",
       "Borrar": "Supprimer",
       "Cerrar": "Fermer",
       "Cancelar": "Annuler",
       "Guardar cambios": "Enregistrer",
-      "MÃ©todo de pago": "Mode de paiement",
+      "Método de pago": "Mode de paiement",
       "Estado": "Statut",
       "Fecha": "Date",
-      "Pagado": "PayÃ©",
+      "Pagado": "Payé",
       "Pendiente": "En attente",
-      "Efectivo": "EspÃ¨ces",
-      "Descargar / compartir comprobante": "TÃ©lÃ©charger / partager le reÃ§u",
+      "Efectivo": "Espèces",
+      "Descargar / compartir comprobante": "Télécharger / partager le reçu",
       "Editar movimiento": "Modifier la transaction",
-      "DescripciÃ³n / Concepto": "Description / LibellÃ©",
+      "Descripción / Concepto": "Description / Libellé",
       "Monto (Gs.)": "Montant (Gs.)",
-      "Gasto": "DÃ©pense",
+      "Gasto": "Dépense",
       "Ingreso": "Recette",
-      "Gastos mensuales": "DÃ©penses mensuelles",
-      "Gastos anuales": "DÃ©penses annuelles"
+      "Gastos mensuales": "Dépenses mensuelles",
+      "Gastos anuales": "Dépenses annuelles"
     },
     de: {
       "Inicio": "Start",
       "Movimientos": "Buchungen",
       "Inventario": "Inventar",
-      "Fiados": "KreditverkÃ¤ufe",
+      "Fiados": "Kreditverkäufe",
       "Clientes": "Kunden",
       "Proveedores": "Lieferanten",
       "Cotizaciones": "Angebote",
-      "EstadÃ­sticas": "Statistiken",
+      "Estadísticas": "Statistiken",
       "Tienda virtual": "Onlineshop",
       "Ajustes": "Einstellungen",
       "+ Registrar movimiento": "+ Buchung erfassen",
       "Conectado": "Verbunden",
       "Salir": "Abmelden",
-      "GestiÃ³n de Negocio": "UnternehmensfÃ¼hrung",
+      "Gestión de Negocio": "Unternehmensführung",
       "Balance": "Saldo",
       "Ocultar": "Ausblenden",
       "Mostrar": "Einblenden",
@@ -5487,39 +5487,39 @@
       "Tienda": "Shop",
       "Ver todos": "Alle anzeigen",
       "Ver todos >": "Alle anzeigen >",
-      "7 dÃ­as": "7 Tage",
-      "30 dÃ­as": "30 Tage",
+      "7 días": "7 Tage",
+      "30 días": "30 Tage",
       "Este mes": "Dieser Monat",
       "Todo": "Alle",
       "Ganancia": "Gewinn",
-      "Ventas cobradas": "Vereinnahmte UmsÃ¤tze",
+      "Ventas cobradas": "Vereinnahmte Umsätze",
       "Gastos": "Ausgaben",
       "Ticket promedio": "Durchschnittswert",
-      "Ventas y gastos por dÃ­a": "UmsÃ¤tze und Ausgaben pro Tag",
+      "Ventas y gastos por día": "Umsätze und Ausgaben pro Tag",
       "Ganancia por negocio": "Gewinn nach Bereich",
-      "Ventas por mÃ©todo de pago": "UmsÃ¤tze nach Zahlungsart",
-      "Lo mÃ¡s vendido": "Meistverkauft",
-      "En quÃ© se va la plata": "Wohin das Geld flieÃŸt",
+      "Ventas por método de pago": "Umsätze nach Zahlungsart",
+      "Lo más vendido": "Meistverkauft",
+      "En qué se va la plata": "Wohin das Geld fließt",
       "Productos": "Produkte",
       "Servicios": "Dienstleistungen",
       "Otros": "Sonstiges",
       "Buscar producto...": "Produkt suchen...",
       "Buscar concepto o cliente...": "Begriff oder Kunde suchen...",
       "Crear producto": "Produkt anlegen",
-      "CatÃ¡logo de productos": "Produktkatalog",
-      "CatÃ¡logo PDF": "PDF-Katalog",
+      "Catálogo de productos": "Produktkatalog",
+      "Catálogo PDF": "PDF-Katalog",
       "Generar PDF": "PDF erstellen",
       "Precio venta": "Verkaufspreis",
       "Precio costo": "Einkaufspreis",
-      "Stock disponible": "VerfÃ¼gbarer Bestand",
+      "Stock disponible": "Verfügbarer Bestand",
       "Negocio / Rubro": "Bereich / Kategorie",
-      "Cambiar foto": "Foto Ã¤ndern",
+      "Cambiar foto": "Foto ändern",
       "Editar": "Bearbeiten",
-      "Borrar": "LÃ¶schen",
-      "Cerrar": "SchlieÃŸen",
+      "Borrar": "Löschen",
+      "Cerrar": "Schließen",
       "Cancelar": "Abbrechen",
-      "Guardar cambios": "Ã„nderungen speichern",
-      "MÃ©todo de pago": "Zahlungsart",
+      "Guardar cambios": "Änderungen speichern",
+      "Método de pago": "Zahlungsart",
       "Estado": "Status",
       "Fecha": "Datum",
       "Pagado": "Bezahlt",
@@ -5527,12 +5527,12 @@
       "Efectivo": "Bar",
       "Descargar / compartir comprobante": "Beleg herunterladen / teilen",
       "Editar movimiento": "Buchung bearbeiten",
-      "DescripciÃ³n / Concepto": "Beschreibung / Betreff",
+      "Descripción / Concepto": "Beschreibung / Betreff",
       "Monto (Gs.)": "Betrag (Gs.)",
       "Gasto": "Ausgabe",
       "Ingreso": "Einnahme",
       "Gastos mensuales": "Monatliche Ausgaben",
-      "Gastos anuales": "JÃ¤hrliche Ausgaben"
+      "Gastos anuales": "Jährliche Ausgaben"
     },
     it: {
       "Inicio": "Home",
@@ -5542,13 +5542,13 @@
       "Clientes": "Clienti",
       "Proveedores": "Fornitori",
       "Cotizaciones": "Preventivi",
-      "EstadÃ­sticas": "Statistiche",
+      "Estadísticas": "Statistiche",
       "Tienda virtual": "Negozio online",
       "Ajustes": "Impostazioni",
       "+ Registrar movimiento": "+ Registra movimento",
       "Conectado": "Connesso",
       "Salir": "Esci",
-      "GestiÃ³n de Negocio": "Gestione Aziendale",
+      "Gestión de Negocio": "Gestione Aziendale",
       "Balance": "Saldo",
       "Ocultar": "Nascondi",
       "Mostrar": "Mostra",
@@ -5557,39 +5557,39 @@
       "Tienda": "Negozio",
       "Ver todos": "Vedi tutti",
       "Ver todos >": "Vedi tutti >",
-      "7 dÃ­as": "7 giorni",
-      "30 dÃ­as": "30 giorni",
+      "7 días": "7 giorni",
+      "30 días": "30 giorni",
       "Este mes": "Questo mese",
       "Todo": "Tutto",
       "Ganancia": "Utile",
       "Ventas cobradas": "Vendite incassate",
       "Gastos": "Spese",
       "Ticket promedio": "Scontrino medio",
-      "Ventas y gastos por dÃ­a": "Vendite e spese al giorno",
-      "Ganancia por negocio": "Utile per attivitÃ ",
-      "Ventas por mÃ©todo de pago": "Vendite per metodo di pagamento",
-      "Lo mÃ¡s vendido": "PiÃ¹ venduti",
-      "En quÃ© se va la plata": "Dove vanno i soldi",
+      "Ventas y gastos por día": "Vendite e spese al giorno",
+      "Ganancia por negocio": "Utile per attività",
+      "Ventas por método de pago": "Vendite per metodo di pagamento",
+      "Lo más vendido": "Più venduti",
+      "En qué se va la plata": "Dove vanno i soldi",
       "Productos": "Prodotti",
       "Servicios": "Servizi",
       "Otros": "Altro",
       "Buscar producto...": "Cerca prodotto...",
       "Buscar concepto o cliente...": "Cerca causale o cliente...",
       "Crear producto": "Crea prodotto",
-      "CatÃ¡logo de productos": "Catalogo prodotti",
-      "CatÃ¡logo PDF": "Catalogo PDF",
+      "Catálogo de productos": "Catalogo prodotti",
+      "Catálogo PDF": "Catalogo PDF",
       "Generar PDF": "Genera PDF",
       "Precio venta": "Prezzo vendita",
       "Precio costo": "Prezzo costo",
       "Stock disponible": "Scorte disponibili",
-      "Negocio / Rubro": "AttivitÃ  / Categoria",
+      "Negocio / Rubro": "Attività / Categoria",
       "Cambiar foto": "Cambia foto",
       "Editar": "Modifica",
       "Borrar": "Elimina",
       "Cerrar": "Chiudi",
       "Cancelar": "Annulla",
       "Guardar cambios": "Salva modifiche",
-      "MÃ©todo de pago": "Metodo di pagamento",
+      "Método de pago": "Metodo di pagamento",
       "Estado": "Stato",
       "Fecha": "Data",
       "Pagado": "Pagato",
@@ -5597,7 +5597,7 @@
       "Efectivo": "Contanti",
       "Descargar / compartir comprobante": "Scarica / condividi ricevuta",
       "Editar movimiento": "Modifica movimento",
-      "DescripciÃ³n / Concepto": "Descrizione / Causale",
+      "Descripción / Concepto": "Descrizione / Causale",
       "Monto (Gs.)": "Importo (Gs.)",
       "Gasto": "Spesa",
       "Ingreso": "Entrata",
@@ -5605,214 +5605,214 @@
       "Gastos anuales": "Spese annuali"
     },
     ja: {
-      "Inicio": "ãƒ›ãƒ¼ãƒ ",
-      "Movimientos": "å–å¼•å±¥æ­´",
-      "Inventario": "åœ¨åº«ç®¡ç†",
-      "Fiados": "æŽ›ã‘å£²ã‚Š",
-      "Clientes": "é¡§å®¢",
-      "Proveedores": "ä»•å…¥å…ˆ",
-      "Cotizaciones": "è¦‹ç©ã‚‚ã‚Š",
-      "EstadÃ­sticas": "çµ±è¨ˆ",
-      "Tienda virtual": "ã‚ªãƒ³ãƒ©ã‚¤ãƒ³ã‚¹ãƒˆã‚¢",
-      "Ajustes": "è¨­å®š",
-      "+ Registrar movimiento": "+ å–å¼•ã‚’è¨˜éŒ²",
-      "Conectado": "æŽ¥ç¶šæ¸ˆã¿",
-      "Salir": "ãƒ­ã‚°ã‚¢ã‚¦ãƒˆ",
-      "GestiÃ³n de Negocio": "ãƒ“ã‚¸ãƒã‚¹ç®¡ç†",
-      "Balance": "æ®‹é«˜",
-      "Ocultar": "éžè¡¨ç¤º",
-      "Mostrar": "è¡¨ç¤º",
-      "Cotizar": "è¦‹ç©ä½œæˆ",
-      "Reportes": "ãƒ¬ãƒãƒ¼ãƒˆ",
-      "Tienda": "ã‚¹ãƒˆã‚¢",
-      "Ver todos": "ã™ã¹ã¦è¦‹ã‚‹",
-      "Ver todos >": "ã™ã¹ã¦è¦‹ã‚‹ >",
-      "7 dÃ­as": "7æ—¥é–“",
-      "30 dÃ­as": "30æ—¥é–“",
-      "Este mes": "ä»Šæœˆ",
-      "Todo": "ã™ã¹ã¦",
-      "Ganancia": "åˆ©ç›Š",
-      "Ventas cobradas": "å›žåŽæ¸ˆã¿å£²ä¸Š",
-      "Gastos": "çµŒè²»",
-      "Ticket promedio": "å¹³å‡å˜ä¾¡",
-      "Ventas y gastos por dÃ­a": "æ—¥åˆ¥ã®å£²ä¸Šã¨çµŒè²»",
-      "Ganancia por negocio": "äº‹æ¥­åˆ¥ã®åˆ©ç›Š",
-      "Ventas por mÃ©todo de pago": "æ”¯æ‰•ã„æ–¹æ³•åˆ¥ã®å£²ä¸Š",
-      "Lo mÃ¡s vendido": "å£²ã‚Œç­‹å•†å“",
-      "En quÃ© se va la plata": "ä¸»ãªæ”¯å‡ºå…ˆ",
-      "Productos": "å•†å“",
-      "Servicios": "ã‚µãƒ¼ãƒ“ã‚¹",
-      "Otros": "ãã®ä»–",
-      "Buscar producto...": "å•†å“ã‚’æ¤œç´¢...",
-      "Buscar concepto o cliente...": "é …ç›®ã‚„é¡§å®¢ã‚’æ¤œç´¢...",
-      "Crear producto": "å•†å“ã‚’ä½œæˆ",
-      "CatÃ¡logo de productos": "å•†å“ã‚«ã‚¿ãƒ­ã‚°",
-      "CatÃ¡logo PDF": "PDFã‚«ã‚¿ãƒ­ã‚°",
-      "Generar PDF": "PDFã‚’ç”Ÿæˆ",
-      "Precio venta": "è²©å£²ä¾¡æ ¼",
-      "Precio costo": "åŽŸä¾¡",
-      "Stock disponible": "åœ¨åº«æ•°",
-      "Negocio / Rubro": "äº‹æ¥­ / ã‚«ãƒ†ã‚´ãƒª",
-      "Cambiar foto": "å†™çœŸã‚’å¤‰æ›´",
-      "Editar": "ç·¨é›†",
-      "Borrar": "å‰Šé™¤",
-      "Cerrar": "é–‰ã˜ã‚‹",
-      "Cancelar": "ã‚­ãƒ£ãƒ³ã‚»ãƒ«",
-      "Guardar cambios": "å¤‰æ›´ã‚’ä¿å­˜",
-      "MÃ©todo de pago": "æ”¯æ‰•ã„æ–¹æ³•",
-      "Estado": "çŠ¶æ…‹",
-      "Fecha": "æ—¥ä»˜",
-      "Pagado": "æ”¯æ‰•æ¸ˆ",
-      "Pendiente": "æœªæ‰•ã„",
-      "Efectivo": "ç¾é‡‘",
-      "Descargar / compartir comprobante": "é ˜åŽæ›¸ã‚’ãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ / å…±æœ‰",
-      "Editar movimiento": "å–å¼•ã‚’ç·¨é›†",
-      "DescripciÃ³n / Concepto": "èª¬æ˜Ž / é …ç›®",
-      "Monto (Gs.)": "é‡‘é¡ (Gs.)",
-      "Gasto": "æ”¯å‡º",
-      "Ingreso": "åŽå…¥",
-      "Gastos mensuales": "æœˆé–“çµŒè²»",
-      "Gastos anuales": "å¹´é–“çµŒè²»"
+      "Inicio": "ホーム",
+      "Movimientos": "取引履歴",
+      "Inventario": "在庫管理",
+      "Fiados": "掛け売り",
+      "Clientes": "顧客",
+      "Proveedores": "仕入先",
+      "Cotizaciones": "見積もり",
+      "Estadísticas": "統計",
+      "Tienda virtual": "オンラインストア",
+      "Ajustes": "設定",
+      "+ Registrar movimiento": "+ 取引を記録",
+      "Conectado": "接続済み",
+      "Salir": "ログアウト",
+      "Gestión de Negocio": "ビジネス管理",
+      "Balance": "残高",
+      "Ocultar": "非表示",
+      "Mostrar": "表示",
+      "Cotizar": "見積作成",
+      "Reportes": "レポート",
+      "Tienda": "ストア",
+      "Ver todos": "すべて見る",
+      "Ver todos >": "すべて見る >",
+      "7 días": "7日間",
+      "30 días": "30日間",
+      "Este mes": "今月",
+      "Todo": "すべて",
+      "Ganancia": "利益",
+      "Ventas cobradas": "回収済み売上",
+      "Gastos": "経費",
+      "Ticket promedio": "平均単価",
+      "Ventas y gastos por día": "日別の売上と経費",
+      "Ganancia por negocio": "事業別の利益",
+      "Ventas por método de pago": "支払い方法別の売上",
+      "Lo más vendido": "売れ筋商品",
+      "En qué se va la plata": "主な支出先",
+      "Productos": "商品",
+      "Servicios": "サービス",
+      "Otros": "その他",
+      "Buscar producto...": "商品を検索...",
+      "Buscar concepto o cliente...": "項目や顧客を検索...",
+      "Crear producto": "商品を作成",
+      "Catálogo de productos": "商品カタログ",
+      "Catálogo PDF": "PDFカタログ",
+      "Generar PDF": "PDFを生成",
+      "Precio venta": "販売価格",
+      "Precio costo": "原価",
+      "Stock disponible": "在庫数",
+      "Negocio / Rubro": "事業 / カテゴリ",
+      "Cambiar foto": "写真を変更",
+      "Editar": "編集",
+      "Borrar": "削除",
+      "Cerrar": "閉じる",
+      "Cancelar": "キャンセル",
+      "Guardar cambios": "変更を保存",
+      "Método de pago": "支払い方法",
+      "Estado": "状態",
+      "Fecha": "日付",
+      "Pagado": "支払済",
+      "Pendiente": "未払い",
+      "Efectivo": "現金",
+      "Descargar / compartir comprobante": "領収書をダウンロード / 共有",
+      "Editar movimiento": "取引を編集",
+      "Descripción / Concepto": "説明 / 項目",
+      "Monto (Gs.)": "金額 (Gs.)",
+      "Gasto": "支出",
+      "Ingreso": "収入",
+      "Gastos mensuales": "月間経費",
+      "Gastos anuales": "年間経費"
     },
     ko: {
-      "Inicio": "í™ˆ",
-      "Movimientos": "ê±°ëž˜ ë‚´ì—­",
-      "Inventario": "ìž¬ê³  ê´€ë¦¬",
-      "Fiados": "ì™¸ìƒ ê±°ëž˜",
-      "Clientes": "ê³ ê°",
-      "Proveedores": "ê³µê¸‰ì—…ì²´",
-      "Cotizaciones": "ê²¬ì ",
-      "EstadÃ­sticas": "í†µê³„",
-      "Tienda virtual": "ì˜¨ë¼ì¸ ìŠ¤í† ì–´",
-      "Ajustes": "ì„¤ì •",
-      "+ Registrar movimiento": "+ ê±°ëž˜ ë“±ë¡",
-      "Conectado": "ì—°ê²°ë¨",
-      "Salir": "ë‚˜ê°€ê¸°",
-      "GestiÃ³n de Negocio": "ë¹„ì¦ˆë‹ˆìŠ¤ ê´€ë¦¬",
-      "Balance": "ìž”ì•¡",
-      "Ocultar": "ìˆ¨ê¸°ê¸°",
-      "Mostrar": "í‘œì‹œ",
-      "Cotizar": "ê²¬ì ë‚´ê¸°",
-      "Reportes": "ë³´ê³ ì„œ",
-      "Tienda": "ìŠ¤í† ì–´",
-      "Ver todos": "ëª¨ë‘ ë³´ê¸°",
-      "Ver todos >": "ëª¨ë‘ ë³´ê¸° >",
-      "7 dÃ­as": "7ì¼",
-      "30 dÃ­as": "30ì¼",
-      "Este mes": "ì´ë²ˆ ë‹¬",
-      "Todo": "ì „ì²´",
-      "Ganancia": "ìˆœì´ìµ",
-      "Ventas cobradas": "ìˆ˜ê¸ˆëœ ë§¤ì¶œ",
-      "Gastos": "ì§€ì¶œ",
-      "Ticket promedio": "í‰ê·  ê°ë‹¨ê°€",
-      "Ventas y gastos por dÃ­a": "ì¼ë³„ ë§¤ì¶œ ë° ì§€ì¶œ",
-      "Ganancia por negocio": "ì‚¬ì—…ë³„ ìˆ˜ìµ",
-      "Ventas por mÃ©todo de pago": "ê²°ì œ ìˆ˜ë‹¨ë³„ ë§¤ì¶œ",
-      "Lo mÃ¡s vendido": "ì¸ê¸° íŒë§¤ ìƒí’ˆ",
-      "En quÃ© se va la plata": "ì£¼ìš” ì§€ì¶œ ë‚´ì—­",
-      "Productos": "ìƒí’ˆ",
-      "Servicios": "ì„œë¹„ìŠ¤",
-      "Otros": "ê¸°íƒ€",
-      "Buscar producto...": "ìƒí’ˆ ê²€ìƒ‰...",
-      "Buscar concepto o cliente...": "í•­ëª© ë˜ëŠ” ê³ ê° ê²€ìƒ‰...",
-      "Crear producto": "ìƒí’ˆ ë“±ë¡",
-      "CatÃ¡logo de productos": "ìƒí’ˆ ì¹´íƒˆë¡œê·¸",
-      "CatÃ¡logo PDF": "PDF ì¹´íƒˆë¡œê·¸",
-      "Generar PDF": "PDF ìƒì„±",
-      "Precio venta": "íŒë§¤ê°€",
-      "Precio costo": "ì›ê°€",
-      "Stock disponible": "ê°€ìš© ìž¬ê³ ",
-      "Negocio / Rubro": "ì‚¬ì—… / ë¶„ë¥˜",
-      "Cambiar foto": "ì‚¬ì§„ ë³€ê²½",
-      "Editar": "ìˆ˜ì •",
-      "Borrar": "ì‚­ì œ",
-      "Cerrar": "ë‹«ê¸°",
-      "Cancelar": "ì·¨ì†Œ",
-      "Guardar cambios": "ë³€ê²½ì‚¬í•­ ì €ìž¥",
-      "MÃ©todo de pago": "ê²°ì œ ìˆ˜ë‹¨",
-      "Estado": "ìƒíƒœ",
-      "Fecha": "ë‚ ì§œ",
-      "Pagado": "ê²°ì œì™„ë£Œ",
-      "Pendiente": "ëŒ€ê¸°ì¤‘",
-      "Efectivo": "í˜„ê¸ˆ",
-      "Descargar / compartir comprobante": "ì˜ìˆ˜ì¦ ë‹¤ìš´ë¡œë“œ / ê³µìœ ",
-      "Editar movimiento": "ê±°ëž˜ ìˆ˜ì •",
-      "DescripciÃ³n / Concepto": "ì„¤ëª… / í•­ëª©",
-      "Monto (Gs.)": "ê¸ˆì•¡ (Gs.)",
-      "Gasto": "ì§€ì¶œ",
-      "Ingreso": "ìˆ˜ìž…",
-      "Gastos mensuales": "ì›”ê°„ ì§€ì¶œ",
-      "Gastos anuales": "ì—°ê°„ ì§€ì¶œ"
+      "Inicio": "홈",
+      "Movimientos": "거래 내역",
+      "Inventario": "재고 관리",
+      "Fiados": "외상 거래",
+      "Clientes": "고객",
+      "Proveedores": "공급업체",
+      "Cotizaciones": "견적",
+      "Estadísticas": "통계",
+      "Tienda virtual": "온라인 스토어",
+      "Ajustes": "설정",
+      "+ Registrar movimiento": "+ 거래 등록",
+      "Conectado": "연결됨",
+      "Salir": "나가기",
+      "Gestión de Negocio": "비즈니스 관리",
+      "Balance": "잔액",
+      "Ocultar": "숨기기",
+      "Mostrar": "표시",
+      "Cotizar": "견적내기",
+      "Reportes": "보고서",
+      "Tienda": "스토어",
+      "Ver todos": "모두 보기",
+      "Ver todos >": "모두 보기 >",
+      "7 días": "7일",
+      "30 días": "30일",
+      "Este mes": "이번 달",
+      "Todo": "전체",
+      "Ganancia": "순이익",
+      "Ventas cobradas": "수금된 매출",
+      "Gastos": "지출",
+      "Ticket promedio": "평균 객단가",
+      "Ventas y gastos por día": "일별 매출 및 지출",
+      "Ganancia por negocio": "사업별 수익",
+      "Ventas por método de pago": "결제 수단별 매출",
+      "Lo más vendido": "인기 판매 상품",
+      "En qué se va la plata": "주요 지출 내역",
+      "Productos": "상품",
+      "Servicios": "서비스",
+      "Otros": "기타",
+      "Buscar producto...": "상품 검색...",
+      "Buscar concepto o cliente...": "항목 또는 고객 검색...",
+      "Crear producto": "상품 등록",
+      "Catálogo de productos": "상품 카탈로그",
+      "Catálogo PDF": "PDF 카탈로그",
+      "Generar PDF": "PDF 생성",
+      "Precio venta": "판매가",
+      "Precio costo": "원가",
+      "Stock disponible": "가용 재고",
+      "Negocio / Rubro": "사업 / 분류",
+      "Cambiar foto": "사진 변경",
+      "Editar": "수정",
+      "Borrar": "삭제",
+      "Cerrar": "닫기",
+      "Cancelar": "취소",
+      "Guardar cambios": "변경사항 저장",
+      "Método de pago": "결제 수단",
+      "Estado": "상태",
+      "Fecha": "날짜",
+      "Pagado": "결제완료",
+      "Pendiente": "대기중",
+      "Efectivo": "현금",
+      "Descargar / compartir comprobante": "영수증 다운로드 / 공유",
+      "Editar movimiento": "거래 수정",
+      "Descripción / Concepto": "설명 / 항목",
+      "Monto (Gs.)": "금액 (Gs.)",
+      "Gasto": "지출",
+      "Ingreso": "수입",
+      "Gastos mensuales": "월간 지출",
+      "Gastos anuales": "연간 지출"
     },
     zh: {
-      "Inicio": "é¦–é¡µ",
-      "Movimientos": "æ”¶æ”¯æ˜Žç»†",
-      "Inventario": "åº“å­˜ç®¡ç†",
-      "Fiados": "èµŠè´¦ç®¡ç†",
-      "Clientes": "å®¢æˆ·",
-      "Proveedores": "ä¾›åº”å•†",
-      "Cotizaciones": "æŠ¥ä»·",
-      "EstadÃ­sticas": "ç»Ÿè®¡",
-      "Tienda virtual": "çº¿ä¸Šå•†åº—",
-      "Ajustes": "è®¾ç½®",
-      "+ Registrar movimiento": "+ è®°å½•æ”¶æ”¯",
-      "Conectado": "å·²è¿žæŽ¥",
-      "Salir": "é€€å‡º",
-      "GestiÃ³n de Negocio": "ä¸šåŠ¡ç®¡ç†",
-      "Balance": "ä½™é¢",
-      "Ocultar": "éšè—",
-      "Mostrar": "æ˜¾ç¤º",
-      "Cotizar": "æŠ¥ä»·",
-      "Reportes": "æŠ¥è¡¨",
-      "Tienda": "å•†åº—",
-      "Ver todos": "æŸ¥çœ‹å…¨éƒ¨",
-      "Ver todos >": "æŸ¥çœ‹å…¨éƒ¨ >",
-      "7 dÃ­as": "7å¤©",
-      "30 dÃ­as": "30å¤©",
-      "Este mes": "æœ¬æœˆ",
-      "Todo": "å…¨éƒ¨",
-      "Ganancia": "åˆ©æ¶¦",
-      "Ventas cobradas": "å·²æ”¶æ¬¾é”€å”®é¢",
-      "Gastos": "æ”¯å‡º",
-      "Ticket promedio": "å®¢å•ä»·",
-      "Ventas y gastos por dÃ­a": "æ¯æ—¥é”€å”®é¢ä¸Žæ”¯å‡º",
-      "Ganancia por negocio": "å„ä¸šåŠ¡åˆ©æ¶¦",
-      "Ventas por mÃ©todo de pago": "å„æ”¯ä»˜æ–¹å¼é”€å”®é¢",
-      "Lo mÃ¡s vendido": "çƒ­é”€å•†å“",
-      "En quÃ© se va la plata": "ä¸»è¦èµ„é‡‘åŽ»å‘",
-      "Productos": "å•†å“",
-      "Servicios": "æœåŠ¡",
-      "Otros": "å…¶ä»–",
-      "Buscar producto...": "æœç´¢å•†å“...",
-      "Buscar concepto o cliente...": "æœç´¢é¡¹ç›®æˆ–å®¢æˆ·...",
-      "Crear producto": "åˆ›å»ºå•†å“",
-      "CatÃ¡logo de productos": "å•†å“ç›®å½•",
-      "CatÃ¡logo PDF": "PDF ç›®å½•",
-      "Generar PDF": "ç”Ÿæˆ PDF",
-      "Precio venta": "å”®ä»·",
-      "Precio costo": "æˆæœ¬ä»·",
-      "Stock disponible": "å¯ç”¨åº“å­˜",
-      "Negocio / Rubro": "ä¸šåŠ¡ / ç±»åˆ«",
-      "Cambiar foto": "æ›´æ¢å›¾ç‰‡",
-      "Editar": "ç¼–è¾‘",
-      "Borrar": "åˆ é™¤",
-      "Cerrar": "å…³é—­",
-      "Cancelar": "å–æ¶ˆ",
-      "Guardar cambios": "ä¿å­˜æ›´æ”¹",
-      "MÃ©todo de pago": "æ”¯ä»˜æ–¹å¼",
-      "Estado": "çŠ¶æ€",
-      "Fecha": "æ—¥æœŸ",
-      "Pagado": "å·²æ”¯ä»˜",
-      "Pendiente": "å¾…å¤„ç†",
-      "Efectivo": "çŽ°é‡‘",
-      "Descargar / compartir comprobante": "ä¸‹è½½ / åˆ†äº«å‡­è¯",
-      "Editar movimiento": "ç¼–è¾‘è®°å½•",
-      "DescripciÃ³n / Concepto": "æè¿° / é¡¹ç›®",
-      "Monto (Gs.)": "é‡‘é¢ (Gs.)",
-      "Gasto": "æ”¯å‡º",
-      "Ingreso": "æ”¶å…¥",
-      "Gastos mensuales": "æ¯æœˆæ”¯å‡º",
-      "Gastos anuales": "æ¯å¹´æ”¯å‡º"
+      "Inicio": "首页",
+      "Movimientos": "收支明细",
+      "Inventario": "库存管理",
+      "Fiados": "赊账管理",
+      "Clientes": "客户",
+      "Proveedores": "供应商",
+      "Cotizaciones": "报价",
+      "Estadísticas": "统计",
+      "Tienda virtual": "线上商店",
+      "Ajustes": "设置",
+      "+ Registrar movimiento": "+ 记录收支",
+      "Conectado": "已连接",
+      "Salir": "退出",
+      "Gestión de Negocio": "业务管理",
+      "Balance": "余额",
+      "Ocultar": "隐藏",
+      "Mostrar": "显示",
+      "Cotizar": "报价",
+      "Reportes": "报表",
+      "Tienda": "商店",
+      "Ver todos": "查看全部",
+      "Ver todos >": "查看全部 >",
+      "7 días": "7天",
+      "30 días": "30天",
+      "Este mes": "本月",
+      "Todo": "全部",
+      "Ganancia": "利润",
+      "Ventas cobradas": "已收款销售额",
+      "Gastos": "支出",
+      "Ticket promedio": "客单价",
+      "Ventas y gastos por día": "每日销售额与支出",
+      "Ganancia por negocio": "各业务利润",
+      "Ventas por método de pago": "各支付方式销售额",
+      "Lo más vendido": "热销商品",
+      "En qué se va la plata": "主要资金去向",
+      "Productos": "商品",
+      "Servicios": "服务",
+      "Otros": "其他",
+      "Buscar producto...": "搜索商品...",
+      "Buscar concepto o cliente...": "搜索项目或客户...",
+      "Crear producto": "创建商品",
+      "Catálogo de productos": "商品目录",
+      "Catálogo PDF": "PDF 目录",
+      "Generar PDF": "生成 PDF",
+      "Precio venta": "售价",
+      "Precio costo": "成本价",
+      "Stock disponible": "可用库存",
+      "Negocio / Rubro": "业务 / 类别",
+      "Cambiar foto": "更换图片",
+      "Editar": "编辑",
+      "Borrar": "删除",
+      "Cerrar": "关闭",
+      "Cancelar": "取消",
+      "Guardar cambios": "保存更改",
+      "Método de pago": "支付方式",
+      "Estado": "状态",
+      "Fecha": "日期",
+      "Pagado": "已支付",
+      "Pendiente": "待处理",
+      "Efectivo": "现金",
+      "Descargar / compartir comprobante": "下载 / 分享凭证",
+      "Editar movimiento": "编辑记录",
+      "Descripción / Concepto": "描述 / 项目",
+      "Monto (Gs.)": "金额 (Gs.)",
+      "Gasto": "支出",
+      "Ingreso": "收入",
+      "Gastos mensuales": "每月支出",
+      "Gastos anuales": "每年支出"
     }
   };
 
@@ -5836,7 +5836,7 @@
       if (kEs.toLowerCase() === lower) return val;
     }
 
-    // Buscar coincidencia parcial para etiquetas con contador o sufijo (ej. "Balance Â· Todo")
+    // Buscar coincidencia parcial para etiquetas con contador o sufijo (ej. "Balance · Todo")
     for (const [kEs, val] of Object.entries(tabla || {})) {
       if (kEs.length >= 4 && textoLimpio.includes(kEs)) {
         return textoLimpio.replace(kEs, val);
@@ -5935,7 +5935,7 @@
     const pendientesRemotos = [];
     for (const tn of textNodes) {
       if (!tn.__mtOrigEs) {
-        // Si ya habÃ­a un texto antes de traducir, guardar el original en espaÃ±ol
+        // Si ya había un texto antes de traducir, guardar el original en español
         tn.__mtOrigEs = tn.nodeValue;
       }
       const baseTexto = lang === 'es' ? tn.__mtOrigEs : tn.__mtOrigEs;
@@ -6120,11 +6120,11 @@
     if (!cont) {
       let el = btn.parentElement, depth = 0;
       while (el && el !== document.body && depth < 10) {
-        if (/m[eÃ©]todo de pago/i.test(el.innerText || '')) { cont = el; break; }
+        if (/m[eé]todo de pago/i.test(el.innerText || '')) { cont = el; break; }
         el = el.parentElement; depth++;
       }
     }
-    if (!cont) { console.warn("[MT] No encontrÃ© contenedor de movimiento"); return; }
+    if (!cont) { console.warn("[MT] No encontré contenedor de movimiento"); return; }
 
     const texto = cont.innerText || "";
     let mov = null;
@@ -6134,19 +6134,19 @@
     if (idAttr) mov = buscarPorId(idAttr);
     if (!mov) mov = buscarPorDesc(texto);
     if (!mov) {
-      const mNum = texto.match(/N[ÂºoÂ°]?\s*#?\s*(\d+)/i);
+      const mNum = texto.match(/N[ºo°]?\s*#?\s*(\d+)/i);
       const mGs  = texto.match(/[-+]?\s*Gs\.?\s*([0-9.,]+)/i);
-      const mMet = texto.match(/M[eÃ©]todo de pago\s*\n?\s*([^\n]+)/i);
+      const mMet = texto.match(/M[eé]todo de pago\s*\n?\s*([^\n]+)/i);
       const mEst = texto.match(/Estado\s*\n?\s*([^\n]+)/i);
       let desc = "";
       for (const ln of texto.split("\n").map(s => s.trim()).filter(Boolean)) {
-        if (/^(GASTO|INGRESO|N[ÂºoÂ°]|No\.|Fecha|M[eÃ©]todo|Estado|Descargar|Editar|Borrar|Cerrar)/i.test(ln)) continue;
+        if (/^(GASTO|INGRESO|N[ºo°]|No\.|Fecha|M[eé]todo|Estado|Descargar|Editar|Borrar|Cerrar)/i.test(ln)) continue;
         if (/^[-+]?\s*Gs\.?/i.test(ln)) continue;
         if (ln.length >= 3) { desc = ln; break; }
       }
       mov = {
         id: mNum ? Number(mNum[1]) : null,
-        tipo: /ingreso/i.test((texto.split(/N[ÂºoÂ°]/)[0] || "")) ? "ingreso" : "gasto",
+        tipo: /ingreso/i.test((texto.split(/N[ºo°]/)[0] || "")) ? "ingreso" : "gasto",
         rubro: "Productos",
         monto: mGs ? (Number(mGs[1].replace(/\D/g, "")) || 0) : 0,
         descripcion: desc,
@@ -6154,7 +6154,7 @@
         estado: mEst ? mEst[1].trim() : "Pagado"
       };
     }
-    console.log("[MT] Abriendo ediciÃ³n de movimiento:", mov);
+    console.log("[MT] Abriendo edición de movimiento:", mov);
     if (typeof window.abrirEditarMovimiento === "function") {
       window.abrirEditarMovimiento(mov);
     } else {
@@ -6172,7 +6172,7 @@
 
     let cont = btn.parentElement, esMov = false, d = 0;
     while (cont && cont !== document.body && d < 10) {
-      if (/m[eÃ©]todo de pago|comprobante/i.test(cont.innerText || "")) { esMov = true; break; }
+      if (/m[eé]todo de pago|comprobante/i.test(cont.innerText || "")) { esMov = true; break; }
       cont = cont.parentElement; d++;
     }
     if (!esMov) return;
@@ -6187,7 +6187,7 @@
     if (i >= 0) window.movimientosCache[i] = Object.assign({}, window.movimientosCache[i], mov);
     else window.movimientosCache.push(mov);
   };
-  console.log("[MT] Hook robusto de ediciÃ³n de movimientos instalado âœ…");
+  console.log("[MT] Hook robusto de edición de movimientos instalado ✅");
 })();
 </script>
 
@@ -6195,16 +6195,16 @@
 <div id="modal-admin-password" class="fixed inset-0 z-[9999] hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this)cerrarModalAdminPassword()">
   <div class="bg-white rounded-3xl shadow-xl w-full max-w-md p-5 space-y-4">
     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-      <h3 class="font-extrabold text-base text-slate-900">Cambiar contraseÃ±a del administrador</h3>
-      <button type="button" onclick="cerrarModalAdminPassword()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center">âœ•</button>
+      <h3 class="font-extrabold text-base text-slate-900">Cambiar contraseña del administrador</h3>
+      <button type="button" onclick="cerrarModalAdminPassword()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold grid place-items-center">✕</button>
     </div>
     <div>
-      <label class="lbl">Nueva contraseÃ±a (mÃ­nimo 6 caracteres)</label>
-      <input id="admin-nueva-pass" type="password" class="campo" placeholder="Nueva contraseÃ±a" />
+      <label class="lbl">Nueva contraseña (mínimo 6 caracteres)</label>
+      <input id="admin-nueva-pass" type="password" class="campo" placeholder="Nueva contraseña" />
     </div>
     <div>
-      <label class="lbl">Repetir contraseÃ±a</label>
-      <input id="admin-repetir-pass" type="password" class="campo" placeholder="Repetir contraseÃ±a" />
+      <label class="lbl">Repetir contraseña</label>
+      <input id="admin-repetir-pass" type="password" class="campo" placeholder="Repetir contraseña" />
     </div>
     <div class="flex gap-2 pt-2">
       <button type="button" onclick="cerrarModalAdminPassword()" class="flex-1 py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">Cancelar</button>
@@ -6240,7 +6240,7 @@
 
   window.__abrirModalClave = function(email) {
     var m = document.getElementById("modal-admin-password");
-    if (!m) { alert("Modal de contraseÃ±a no encontrado. RecargÃ¡ la pÃ¡gina."); return; }
+    if (!m) { alert("Modal de contraseña no encontrado. Recargá la página."); return; }
     m.classList.remove("hidden");
     m.dataset.emailObjetivo = email || "";
     var i1 = document.getElementById("admin-nueva-pass");
@@ -6252,8 +6252,8 @@
   window.guardarAdminPassword = async function() {
     var p1 = (document.getElementById("admin-nueva-pass")?.value || "").trim();
     var p2 = (document.getElementById("admin-repetir-pass")?.value || "").trim();
-    if (p1.length < 6) { if (typeof toast === "function") toast("La contraseÃ±a debe tener al menos 6 caracteres", "error"); return; }
-    if (p1 !== p2) { if (typeof toast === "function") toast("Las contraseÃ±as no coinciden", "error"); return; }
+    if (p1.length < 6) { if (typeof toast === "function") toast("La contraseña debe tener al menos 6 caracteres", "error"); return; }
+    if (p1 !== p2) { if (typeof toast === "function") toast("Las contraseñas no coinciden", "error"); return; }
     var baseApi = (typeof API !== "undefined") ? API : "/api";
     var headers = Object.assign({ "Content-Type": "application/json" }, (typeof authHeaders === "function") ? authHeaders() : {});
     var emailObjetivo = (document.getElementById("modal-admin-password")?.dataset?.emailObjetivo || "").trim();
@@ -6264,21 +6264,21 @@
         body: JSON.stringify({ password: p1, email: emailObjetivo })
       });
       if (r.ok) {
-        if (typeof toast === "function") toast("ContraseÃ±a actualizada");
+        if (typeof toast === "function") toast("Contraseña actualizada");
         window.cerrarModalAdminPassword();
       } else {
         var d = await r.json().catch(function() { return {}; });
-        if (typeof toast === "function") toast(d.detail || "No se pudo cambiar la contraseÃ±a", "error");
+        if (typeof toast === "function") toast(d.detail || "No se pudo cambiar la contraseña", "error");
       }
     } catch (e) {
-      if (typeof toast === "function") toast("Error de conexiÃ³n", "error");
+      if (typeof toast === "function") toast("Error de conexión", "error");
     }
   };
 
   var promptOriginal = window.prompt;
   window.prompt = function(mensaje, defaultValue) {
     var msg = String(mensaje || "");
-    if (/contraseÃ±a|password|clave/i.test(msg)) {
+    if (/contraseña|password|clave/i.test(msg)) {
       var mEmail = msg.match(/([\w.+-]+@[\w.-]+\.[a-zA-Z]{2,})/);
       var email = mEmail ? mEmail[1] : "";
       window.__abrirModalClave(email);
@@ -6287,11 +6287,8 @@
     return promptOriginal.call(window, mensaje, defaultValue);
   };
 
-  console.log("[MT] Handlers del modal de contraseÃ±a listos âœ…");
+  console.log("[MT] Handlers del modal de contraseña listos ✅");
 })();
 </script>
 </body>
 </html>
-
-
-
